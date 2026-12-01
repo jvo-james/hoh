@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#211b18">
+  <meta name="description" content="Explore extensions, wigs, coloured hair and human braiding hair at House of Hair.">
+  <title>Shop | House of Hair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="styles.css">
+  <script src="images.js" defer></script><script src="script.js" defer></script>
+</head>
+<body id="top">
+  <div class="announcement"><span>100% human hair</span><i></i><span>Made to be worn again</span><i></i><span>Styled your way</span></div>
+  <header class="site-header"><div class="header-inner">
+    <button class="icon-button menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <a class="wordmark" href="index.html">HOUSE <span>OF</span> HAIR</a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="active" href="shop.html">Shop all</a><a href="shop.html?category=extensions">Extensions</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=color">Colour</a><a href="shop.html?category=braiding">Braiding hair</a></nav>
+    <div class="header-actions"><a class="custom-link" href="custom-order.html">Custom order</a><button class="icon-button cart-toggle" aria-label="Open shopping bag"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count">0</span></button></div>
+  </div><div class="mobile-nav" aria-hidden="true"><a href="shop.html">Shop all</a><a href="shop.html?category=extensions">Extensions</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=color">Colour</a><a href="shop.html?category=braiding">Braiding hair</a><a href="custom-order.html">Custom order</a></div></header>
+  <main>
+    <section class="shop-hero page-wrap"><div><span class="eyebrow">THE HOUSE COLLECTION</span><h1>Find your<br><em>kind of hair.</em></h1></div><p>Explore the collection by category, texture or the look you have in mind.</p></section>
+    <section class="catalogue page-wrap" id="catalogue">
+      <div class="catalogue-toolbar"><div class="filter-tabs" data-filter-tabs>
+        <button class="filter-tab is-active" data-filter="all">All hair <span data-count-all>11</span></button>
+        <button class="filter-tab" data-filter="extensions">Extensions</button><button class="filter-tab" data-filter="wigs">Wigs</button><button class="filter-tab" data-filter="color">Colour</button><button class="filter-tab" data-filter="braiding">Braiding hair</button>
+      </div><label class="sort-control"><span>Sort</span><select data-sort><option value="featured">Featured</option><option value="name">Name A–Z</option><option value="price-low">Price: low to high</option></select></label></div>
+      <div class="catalogue-meta"><span data-results-label>10 pieces</span><span>100% human hair</span></div>
+      <div class="product-grid shop-product-grid" data-shop-products></div>
+      <div class="empty-state" data-empty-state hidden><p>No pieces in this category just yet.</p><button class="button button-outline" data-clear-filter>View all hair</button></div>
+    </section>
+    <section class="hair-note"><div class="page-wrap hair-note-inner"><div><span class="eyebrow">A LITTLE HOUSE NOTE</span><h2>Hair only.<br><em>Always your way.</em></h2></div><p>Every order is for the hair itself. Take your bundles, unit or braiding hair to your own stylist to create the finish you want.</p><a class="under-link" href="custom-order.html">Need something specific? <i class="fa-solid fa-arrow-right"></i></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-main page-wrap"><div class="footer-brand"><a class="wordmark footer-wordmark" href="index.html">HOUSE <span>OF</span> HAIR</a><p>Good hair, chosen well.</p></div><div class="footer-col"><span class="footer-heading">EXPLORE</span><a href="shop.html">Shop all</a><a href="shop.html?category=extensions">Extensions</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=color">Colour</a><a href="shop.html?category=braiding">Braiding hair</a></div><div class="footer-col"><span class="footer-heading">NEED A HAND?</span><a href="custom-order.html">Custom order</a><a href="index.html#client-looks">Client looks</a><a href="custom-order.html">Get in touch</a></div><div class="footer-note"><span class="eyebrow">A NOTE ON YOUR ORDER</span><p>We supply the hair. Your stylist brings the look to life. Every time.</p></div></div><div class="footer-bottom page-wrap"><span>© <span data-year></span> House of Hair</span><span>100% human hair. Styled your way.</span><a href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div></footer>
+  <div class="drawer-scrim" data-drawer-scrim></div><aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true" data-cart-drawer><div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your bag <span class="cart-count">0</span></h2></div><button class="icon-button drawer-close" aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button></div><div class="cart-items" data-cart-items></div><div class="drawer-bottom"><div class="cart-total"><span>Subtotal</span><strong data-cart-total>$0</strong></div><p>Shipping and final pricing can be confirmed with your order.</p><a class="button button-dark button-full" href="custom-order.html?source=cart">Continue to order <i class="fa-solid fa-arrow-right"></i></a></div></aside><div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>
