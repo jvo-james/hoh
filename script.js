@@ -90,7 +90,7 @@
   function fillImages() {
     document.querySelectorAll('img[data-image]').forEach((img) => {
       const src = getImage(img.dataset.image);
-      if (src) img.src = src;
+      if (src) { img.src = src; img.decoding = 'async'; if (img.classList.contains('hero-image')) img.fetchPriority = 'high'; }
     });
   }
 

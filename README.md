@@ -1,34 +1,43 @@
-# House of Hair
+# House of Hair — storefront and complete media library
 
-A mobile-first storefront prototype for House of Hair. The visual direction is an independent beauty-label campaign: ink, acid lime and warm paper, oversized condensed headlines and full-bleed hair photography.
-
-## Files
-
-- `index.html` - homepage and client look gallery
-- `shop.html` - searchable category catalogue
-- `product.html` - product details, image gallery and option selectors
-- `custom-order.html` - custom product request form
-- `styles.css` - complete responsive visual system
-- `script.js` - catalogue, variants, shopping bag and order-request interactions
-- `images.js` - central image directory
-- `images/` - add your own photos and video clips here
+A mobile-first static storefront for House of Hair. The site has a homepage, product catalogue, product detail pages, a custom-order request form and a complete photo/video gallery.
 
 ## Preview locally
 
-Open `index.html` in a browser. No build step is required.
+No build step is needed. Open `index.html` directly, or start a local server from this folder:
 
-## Replace the photography
+```bash
+python -m http.server 8000
+```
 
-All image URLs live in `images.js`. Replace a URL with a local path such as `images/hero-campaign.jpg`. Keep the property names as they are. The homepage hero uses `hero`. Category photography uses `categories`. Product cards and detail galleries use `products`. Client photos use the arrays inside `looks`.
+Then visit `http://localhost:8000`.
 
-For bundle demonstration clips, add `.mp4` or `.webm` files in `images/` and set the corresponding value under `videos` in `images.js`. The product gallery detects video extensions and renders a video player.
+## Site pages
 
-The existing online image URLs are temporary references. Replace them with House of Hair's approved product and client photography before launch.
+- `index.html` — campaign homepage, category links, featured products and client looks
+- `shop.html` — category-filtered product catalogue
+- `product.html` — product detail template with selectable options and media gallery
+- `custom-order.html` — custom-order request builder
+- `gallery.html` — every supplied photo and video, with category filters
 
-## Product information
+## Supplied media
 
-Product names, prices, descriptions, textures, lengths and configurable options are stored near the top of `script.js` in the `products` array. Update the sample prices and product details to match the final catalogue.
+All uploaded media is local; the Unsplash and external hair-photo URLs from the previous image map have been removed.
 
-## Orders and payments
+- `images/clients/` — client portraits and finished looks
+- `images/textures/` — wig and hair-texture close-ups
+- `images/bundles/` — bundle sets and packaged product photos
+- `images/colours/` — colour-range and braiding-hair shade photos
+- `images/studio/` — remaining supplied studio details
+- `images/videos/` — all 23 supplied video clips, re-encoded as web-friendly MP4
+- `images/video-posters/` — compressed preview images for the video gallery
 
-The shopping bag is a front-end prototype and stores selections in browser local storage. The custom form prepares a formatted order request that the customer can copy. It does not yet submit to a server, send WhatsApp or email messages or process payments. Connect the preferred sales channel and payment provider before launch.
+There are 39 supplied still images and 23 supplied video clips. Still images are compressed to WebP, generally resized to a maximum 2,200 px on the longest edge. Videos are re-encoded as H.264 MP4, capped at a 1,080 px longest edge, with fast-start metadata for web playback. Original filenames and their new descriptive paths are recorded in `MEDIA-MANIFEST.json`.
+
+`images.js` is the central local image/video map. The gallery page reads the complete asset list from `window.HOH_IMAGES.gallery`.
+
+## Product information and launch checks
+
+Product descriptions, option lists and displayed prices are existing prototype content and should be reviewed by the business owner before launch. The shopping bag is browser-local only; the custom-order form prepares a request for the customer to copy. There is no backend order submission or payment integration in this static prototype.
+
+Before taking live orders, connect an order inbox or WhatsApp flow, a payment provider, delivery/returns policies, privacy information and real social account links. Also confirm all client photographs and videos have permission for public website use.
