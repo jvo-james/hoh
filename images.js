@@ -4,7 +4,7 @@
   Keep the keys as they are so the pages continue to work without other edits.
 */
 window.HOH_IMAGES = {
-  hero: "https://images.unsplash.com/photo-1663582816222-0058880a9fdc?auto=format&fit=crop&w=2200&q=90",
+  hero: "images/hero.jpg",
   categories: {
     extensions: "https://hairbossluxury.com/cdn/shop/files/6_2.png?v=1725575628&width=1440",
     wigs: "https://www.jvwigs.com/cdn/shop/files/KHC03914_2.jpg?v=1754880477&width=1200",
