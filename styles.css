@@ -642,24 +642,51 @@ body.menu-open, body.credit-open { overflow: hidden; }
   .footer-social a { width: 32px; height: 32px; }
 }
 
-/* Final mobile refinements: fuller campaign hero and true full-screen navigation */
+
+/* House of Hair logo and genuinely edge-to-edge mobile navigation */
+.brand-mark {
+  display: block;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 50%;
+  background: transparent;
+}
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 @media (max-width: 760px) {
-  .hero {
-    min-height: max(700px, calc(100svh - 67px));
-    max-height: none;
-  }
-
-  .hero h1 {
-    font-size: clamp(55px, 14.5vw, 92px);
-  }
-
   .mobile-nav {
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1001 !important;
+    display: flex !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    box-sizing: border-box !important;
+    padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 0 !important;
+    transform: translateX(101%);
+    overscroll-behavior: contain;
+  }
+  .mobile-nav.is-open {
+    transform: translateX(0) !important;
+  }
+  .mobile-nav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
     width: 100vw;
-    max-width: none;
-    padding: max(28px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+    height: 100vh;
+    height: 100dvh;
   }
 }
