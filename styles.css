@@ -641,3 +641,25 @@ body.menu-open, body.credit-open { overflow: hidden; }
   .footer-social { gap: 7px; }
   .footer-social a { width: 32px; height: 32px; }
 }
+
+/* Final mobile refinements: fuller campaign hero and true full-screen navigation */
+@media (max-width: 760px) {
+  .hero {
+    min-height: max(700px, calc(100svh - 67px));
+    max-height: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 14.5vw, 92px);
+  }
+
+  .mobile-nav {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    max-width: none;
+    padding: max(28px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+  }
+}
