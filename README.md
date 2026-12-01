@@ -1,41 +1,34 @@
-# House of Hair storefront
+# House of Hair
 
-A responsive, multi-page storefront concept for House of Hair. Built with plain HTML, CSS and JavaScript. No build step or framework is required.
+A mobile-first storefront prototype for House of Hair. The visual direction is an independent beauty-label campaign: ink, acid lime and warm paper, oversized condensed headlines and full-bleed hair photography.
 
-## Pages
+## Files
 
-- `index.html` - Homepage, category entry points, featured pieces and client looks
-- `shop.html` - Catalogue with category filters and sorting
-- `product.html` - Product details, option pickers and add-to-bag flow
-- `custom-order.html` - Custom specification and customer request form
-- `styles.css` - All styling and responsive layouts
-- `script.js` - Product data, catalogue rendering, option selection and bag interactions
-- `images.js` - Central image directory. Replace the URLs here to update images throughout the site
+- `index.html` - homepage and client look gallery
+- `shop.html` - searchable category catalogue
+- `product.html` - product details, image gallery and option selectors
+- `custom-order.html` - custom product request form
+- `styles.css` - complete responsive visual system
+- `script.js` - catalogue, variants, shopping bag and order-request interactions
+- `images.js` - central image directory
+- `images/` - add your own photos and video clips here
 
-## Run locally
+## Preview locally
 
-Open `index.html` in a browser, or run a local static server from this directory:
+Open `index.html` in a browser. No build step is required.
 
-```bash
-python -m http.server 8000
-```
+## Replace the photography
 
-Then visit `http://localhost:8000`.
+All image URLs live in `images.js`. Replace a URL with a local path such as `images/hero-campaign.jpg`. Keep the property names as they are. The homepage hero uses `hero`. Category photography uses `categories`. Product cards and detail galleries use `products`. Client photos use the arrays inside `looks`.
 
-## Replacing images
+For bundle demonstration clips, add `.mp4` or `.webm` files in `images/` and set the corresponding value under `videos` in `images.js`. The product gallery detects video extensions and renders a video player.
 
-All image references are in `images.js`. Replace any URL with a relative path to an image in the `images/` folder, for example:
+The existing online image URLs are temporary references. Replace them with House of Hair's approved product and client photography before launch.
 
-```js
-hero: "images/hero-model.jpg"
-```
+## Product information
 
-The keys in `images.js` are used by the pages and should remain unchanged. Product gallery images can be replaced independently. Optional hand-play clips for the bundle galleries go in the `videos` section. Use `.mp4` or `.webm` paths there and the product gallery will display a playable video slide.
+Product names, prices, descriptions, textures, lengths and configurable options are stored near the top of `script.js` in the `products` array. Update the sample prices and product details to match the final catalogue.
 
-## Notes before launch
+## Orders and payments
 
-- The current photos are temporary remote image references. Replace them with House of Hair's approved client and product photography before publishing.
-- The bag uses browser `localStorage` for the demo. It is not connected to inventory or payments.
-- The custom form prepares a request summary that the customer can copy and send. Connect it to the business email, WhatsApp workflow or ecommerce backend before taking live orders.
-- Prices are starting-price placeholders based on the figures provided. Confirm final product pricing and variants with the business before launch.
-- Google Fonts and Font Awesome load from their public CDNs, so an internet connection is needed for those resources.
+The shopping bag is a front-end prototype and stores selections in browser local storage. The custom form prepares a formatted order request that the customer can copy. It does not yet submit to a server, send WhatsApp or email messages or process payments. Connect the preferred sales channel and payment provider before launch.
