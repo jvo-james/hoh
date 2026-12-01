@@ -203,7 +203,6 @@
     return `<article class="product-card">
       <a class="product-card-media" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
         <img src="${escapeHtml(getImage(product.image))}" alt="${escapeHtml(product.name)}" loading="lazy">
-        ${product.badge ? `<span class="product-badge">${escapeHtml(product.badge)}</span>` : ''}
       </a>
       <button class="product-quick-add" type="button" data-product-options="${escapeHtml(product.id)}">Choose options <i class="fa-solid fa-arrow-right"></i></button>
       <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${escapeHtml(product.priceLabel)}</span></div>
@@ -215,25 +214,16 @@
     if (homeGrid) homeGrid.innerHTML = products.filter((product) => !product.id.includes('look')).slice(0, 4).map(cardMarkup).join('');
     const lookTrack = document.querySelector('[data-looks-track]');
     if (lookTrack) {
-      lookTrack.innerHTML = clientLooks.map((look, index) => {
+      lookTrack.innerHTML = clientLooks.map((look) => {
         const gallery = getImage(look.gallery) || [];
         return `
         <a class="look-card" href="product.html?id=${encodeURIComponent(look.product)}">
           <span class="look-card-image" data-look-strip aria-label="Swipe through ${escapeHtml(look.title)} photos">
             <span class="look-image-slides">${gallery.map((src, imageIndex) => galleryMediaMarkup(src, look.title, imageIndex)).join('')}</span>
-            <span class="look-image-count" data-look-count>01 / 0${gallery.length}</span>
           </span>
-          <span class="look-card-copy"><span><span>CLIENT LOOK 0${index + 1}</span><h3>${escapeHtml(look.title)}</h3><span>${escapeHtml(look.label)}</span></span><span class="look-card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
+          <span class="look-card-copy"><span><span>CLIENT LOOK</span><h3>${escapeHtml(look.title)}</h3><span>${escapeHtml(look.label)}</span></span><span class="look-card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
         </a>`;
       }).join('');
-      lookTrack.querySelectorAll('[data-look-strip]').forEach((strip) => {
-        strip.addEventListener('scroll', () => {
-          const count = strip.querySelector('[data-look-count]');
-          const total = strip.querySelectorAll('img, video').length;
-          const current = Math.min(total, Math.round(strip.scrollLeft / strip.clientWidth) + 1);
-          if (count) count.textContent = `0${current} / 0${total}`;
-        }, { passive: true });
-      });
     }
   }
 
@@ -415,15 +405,72 @@
     document.querySelectorAll('.cart-toggle').forEach((button) => button.addEventListener('click', openCart));
     document.querySelectorAll('.drawer-close').forEach((button) => button.addEventListener('click', closeCart));
     document.querySelector('[data-drawer-scrim]')?.addEventListener('click', closeCart);
-    document.querySelector('.menu-toggle')?.addEventListener('click', (event) => {
-      const button = event.currentTarget;
-      const menu = document.querySelector('.mobile-nav');
-      if (!menu) return;
-      const opened = menu.classList.toggle('is-open');
-      menu.setAttribute('aria-hidden', String(!opened));
-      button.setAttribute('aria-expanded', String(opened));
-      button.innerHTML = opened ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    const header = document.querySelector('.site-header');
+    const menu = document.querySelector('.mobile-nav');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuScrim = document.querySelector('[data-menu-scrim]');
+    const closeMenu = () => {
+      if (!menu || !menuToggle) return;
+      menu.classList.remove('is-open');
+      menu.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      header?.classList.remove('menu-open');
+      menuScrim?.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      if (window.scrollY <= 8) header?.classList.remove('is-scrolled', 'is-hidden');
+      else header?.classList.add('is-scrolled');
+    };
+    const openMenu = () => {
+      if (!menu || !menuToggle) return;
+      menu.classList.add('is-open');
+      menu.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      header?.classList.add('menu-open', 'is-scrolled');
+      header?.classList.remove('is-hidden');
+      menuScrim?.classList.add('is-open');
+      document.body.classList.add('menu-open');
+    };
+    menuToggle?.addEventListener('click', () => menu?.classList.contains('is-open') ? closeMenu() : openMenu());
+    document.querySelector('[data-close-menu]')?.addEventListener('click', closeMenu);
+    menuScrim?.addEventListener('click', closeMenu);
+    menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+
+    // The header settles into the page on scroll, tucks away while moving down and returns on the way up.
+    let previousScrollY = window.scrollY;
+    const updateHeader = () => {
+      if (!header || menu?.classList.contains('is-open') || document.body.classList.contains('drawer-open')) return;
+      const currentY = window.scrollY;
+      if (currentY <= 8) {
+        header.classList.remove('is-scrolled', 'is-hidden');
+      } else {
+        header.classList.add('is-scrolled');
+        if (currentY > previousScrollY + 2 && currentY > 40) header.classList.add('is-hidden');
+        if (currentY < previousScrollY - 2) header.classList.remove('is-hidden');
+      }
+      previousScrollY = currentY;
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    // The small production credit opens a contact card rather than navigating away.
+    const creditModal = document.querySelector('[data-credit-modal]');
+    const closeCredit = () => {
+      creditModal?.classList.remove('is-open');
+      creditModal?.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('credit-open');
+    };
+    document.querySelector('[data-open-credit]')?.addEventListener('click', () => {
+      creditModal?.classList.add('is-open');
+      creditModal?.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('credit-open');
+      creditModal?.querySelector('.credit-close')?.focus();
     });
+    document.querySelectorAll('[data-close-credit]').forEach((button) => button.addEventListener('click', closeCredit));
+    document.querySelectorAll('[data-social-placeholder]').forEach((link) => link.addEventListener('click', (event) => {
+      if (link.getAttribute('href') === '#') event.preventDefault();
+    }));
     document.addEventListener('click', (event) => {
       const chooseOptions = event.target.closest('[data-product-options]');
       if (chooseOptions) {
@@ -436,7 +483,7 @@
         saveCart(cart);
       }
     });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeCart(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeCart(); document.querySelector('[data-close-menu]')?.click(); document.querySelector('[data-close-credit]')?.click(); } });
   }
 
   function init() {
