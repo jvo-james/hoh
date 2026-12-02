@@ -19,6 +19,121 @@ window.HOH_IMAGES = {
     "italianCurly": "images/bundles/tight-curl-bundle-set.webp",
     "braidingHair": "images/colours/braiding-hair-shade-rack.webp"
   },
+  /*
+   * PRODUCT PHOTOS: edit this section whenever you want to change a product's images.
+   *
+   * For each product:
+   *   main       = the large image shown when the product page first opens.
+   *   thumbnails = the extra small images shown underneath the large image.
+   *
+   * The main image is automatically included as the first thumbnail.
+   * Add or remove file paths inside a product's thumbnails list to change its small images.
+   * Keep each product's paths inside its own block so every product has its own gallery.
+   * Put new image files in the images folder, then enter their path here.
+   * Example path: "images/products/my-new-photo.webp"
+   */
+  "productGalleries": {
+    "bodywave-frontal-unit": {
+      "main": "images/clients/client-dark-wave-look-03.jpg",
+      "thumbnails": [
+        "images/clients/client-dark-wave-look-01.webp",
+        "images/clients/client-dark-wave-look-02.webp",
+        "images/clients/client-dark-wave-look-04.jpg",
+        "images/clients/client-dark-wave-look-05.jpg",
+        "images/textures/bodywave-wig-detail-01.webp",
+        "images/textures/bodywave-wig-detail-02.webp"
+      ]
+    },
+    "straight-sew-in-look": {
+      "main": "images/clients/client-dark-waves-red-top-01.webp",
+      "thumbnails": [
+        "images/clients/client-dark-waves-red-top-02.webp",
+        "images/clients/client-dark-waves-red-top-03.webp",
+        "images/clients/client-dark-waves-red-top-04.webp",
+        "images/clients/client-dark-waves-red-top-05.webp",
+        "images/clients/client-dark-waves-red-top-06.webp",
+        "images/clients/client-dark-waves-red-top-07.webp"
+      ]
+    },
+    "blonde-ombre-wig": {
+      "main": "images/clients/client-honey-blonde-waves-01.webp",
+      "thumbnails": [
+        "images/clients/client-honey-blonde-waves-02.webp",
+        "images/clients/client-honey-blonde-waves-03.webp",
+        "images/clients/client-honey-blonde-waves-04.webp",
+        "images/clients/client-honey-blonde-waves-05.webp",
+        "images/video-posters/blonde-client-mirror-look.webp",
+        "images/video-posters/blonde-client-look-screen-clip.webp"
+      ]
+    },
+    "cambodian-bundles-look": {
+      "main": "images/clients/client-chestnut-waves-01.webp",
+      "thumbnails": [
+        "images/clients/client-chestnut-waves-02.webp",
+        "images/clients/client-chestnut-waves-03.webp",
+        "images/video-posters/client-chestnut-waves-salon-clip.webp"
+      ]
+    },
+    "loose-deep-wave-wig": {
+      "main": "images/textures/deep-wave-wig-detail-03.webp",
+      "thumbnails": [
+        "images/textures/deep-wave-wig-detail-01.webp",
+        "images/textures/deep-wave-wig-detail-02.webp",
+        "images/video-posters/deep-wave-unit-display.webp",
+        "images/video-posters/dark-loose-wave-demo-01.webp",
+        "images/video-posters/dark-loose-wave-demo-02.webp"
+      ]
+    },
+    "loose-deep-wave-bundles": {
+      "main": "images/bundles/dark-bodywave-bundle-pair.webp",
+      "thumbnails": [
+        "images/video-posters/loose-wave-bundle-display.webp",
+        "images/video-posters/loose-deep-wave-bundle-demo-01.webp",
+        "images/video-posters/dark-wave-texture-closeup.webp"
+      ]
+    },
+    "bodywave-bundles": {
+      "main": "images/bundles/brown-bodywave-bundles-packaged.webp",
+      "thumbnails": [
+        "images/bundles/brown-bodywave-bundle-range.webp",
+        "images/bundles/bodywave-bundle-detail.webp",
+        "images/video-posters/bodywave-texture-display.webp"
+      ]
+    },
+    "straight-hair-bundles": {
+      "main": "images/textures/straight-hair-unit-detail.webp",
+      "thumbnails": [
+        "images/video-posters/straight-hair-display.webp",
+        "images/video-posters/straight-hair-movement-demo.webp"
+      ]
+    },
+    "italian-curly-bundles": {
+      "main": "images/bundles/tight-curl-bundle-set.webp",
+      "thumbnails": [
+        "images/bundles/kinky-curly-bundle-set.webp",
+        "images/textures/defined-curly-wig-detail-01.webp",
+        "images/textures/defined-curl-wig-detail-02.webp",
+        "images/video-posters/curly-bundle-hand-demo.webp",
+        "images/video-posters/deep-curly-bundles-demo.webp",
+        "images/video-posters/curly-hair-texture-demo.webp"
+      ]
+    },
+    "human-braiding-hair": {
+      "main": "images/colours/braiding-hair-shade-rack.webp",
+      "thumbnails": [
+        "images/braids.jpg",
+        "images/video-posters/coily-curly-unit-demo.webp"
+      ]
+    },
+    "pre-coloured-bundles": {
+      "main": "images/colours/hair-colour-shade-range.webp",
+      "thumbnails": [
+        "images/color.jpg",
+        "images/textures/auburn-bodywave-wig-detail.webp",
+        "images/video-posters/auburn-bodywave-display.webp"
+      ]
+    }
+  },
   "videos": {
     "looseDeepWaveBundles": "images/videos/loose-deep-wave-bundle-demo-01.mp4",
     "bodywaveBundles": "images/videos/bodywave-texture-display.mp4",
