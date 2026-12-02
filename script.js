@@ -192,13 +192,6 @@
     return /\.(mp4|webm|ogg)(?:\?.*)?$/i.test(String(src || ''));
   }
 
-  function galleryMediaMarkup(src, title, index) {
-    if (isVideoUrl(src)) {
-      return `<video src="${escapeHtml(src)}" muted controls playsinline preload="metadata" aria-label="${escapeHtml(title)} video ${index + 1}"></video>`;
-    }
-    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)} photo ${index + 1}" loading="lazy">`;
-  }
-
   function cardMarkup(product) {
     return `<article class="product-card">
       <a class="product-card-media" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
@@ -214,14 +207,26 @@
     if (homeGrid) homeGrid.innerHTML = products.filter((product) => !product.id.includes('look')).slice(0, 4).map(cardMarkup).join('');
     const lookTrack = document.querySelector('[data-looks-track]');
     if (lookTrack) {
-      lookTrack.innerHTML = clientLooks.map((look) => {
+      lookTrack.innerHTML = clientLooks.map((look, index) => {
         const gallery = getImage(look.gallery) || [];
+        const leadImage = gallery.find((src) => !isVideoUrl(src)) || '';
+        const momentCount = gallery.length;
+        const lookNumber = String(index + 1).padStart(2, '0');
         return `
-        <a class="look-card" href="product.html?id=${encodeURIComponent(look.product)}">
-          <span class="look-card-image" data-look-strip aria-label="Swipe through ${escapeHtml(look.title)} photos">
-            <span class="look-image-slides">${gallery.map((src, imageIndex) => galleryMediaMarkup(src, look.title, imageIndex)).join('')}</span>
-          </span>
-          <span class="look-card-copy"><span><span>CLIENT LOOK</span><h3>${escapeHtml(look.title)}</h3><span>${escapeHtml(look.label)}</span></span><span class="look-card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
+        <a class="look-card" href="product.html?id=${encodeURIComponent(look.product)}" aria-label="View ${escapeHtml(look.title)}">
+          <div class="look-card-media">
+            <img src="${escapeHtml(leadImage)}" alt="${escapeHtml(look.title)} client look" loading="lazy">
+            <span class="look-card-index">HOUSE LOOK ${lookNumber}</span>
+            <span class="look-card-count">${String(momentCount).padStart(2, '0')} MOMENTS</span>
+          </div>
+          <div class="look-card-copy">
+            <span class="look-card-kicker">CLIENT LOOK</span>
+            <div class="look-card-titleline">
+              <h3>${escapeHtml(look.title)}</h3>
+              <span class="look-card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+            </div>
+            <span class="look-card-detail">${escapeHtml(look.label)}</span>
+          </div>
         </a>`;
       }).join('');
     }
