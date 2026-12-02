@@ -4,7 +4,7 @@ window.HOH_IMAGES = {
   "categories": {
     "extensions": "images/bundles/brown-bodywave-bundles-packaged.webp",
     "wigs": "images/textures/bodywave-wig-detail-01.webp",
-    "color": "images/colours/hair-colour-shade-range.webp",
+    "color": "images/colour.jpg",
     "braiding": "images/braids.jpg"
   },
   "products": {
