@@ -1,6 +1,6 @@
 /* House of Hair local media library. All supplied photography and video is stored in ./images. */
 window.HOH_IMAGES = {
-  "hero": "images/clients/client-chestnut-waves-01.webp",
+  "hero": "images/hero.webp",
   "categories": {
     "extensions": "images/bundles/brown-bodywave-bundles-packaged.webp",
     "wigs": "images/textures/bodywave-wig-detail-01.webp",
