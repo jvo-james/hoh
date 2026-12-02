@@ -8,10 +8,10 @@ window.HOH_IMAGES = {
     "braiding": "images/braids.jpg"
   },
   "products": {
-    "bodywaveUnit": "images/clients/client-chestnut-waves-01.webp",
-    "straightLook": "images/textures/straight-hair-unit-detail.webp",
+    "bodywaveUnit": "images/clients/client-dark-wave-look-03.jpg",
+    "straightLook": "images/clients/client-dark-waves-red-top-01.webp",
     "blondeWig": "images/clients/client-honey-blonde-waves-01.webp",
-    "cambodianLook": "images/bundles/brown-bodywave-bundles-packaged.webp",
+    "cambodianLook": "images/clients/client-chestnut-waves-01.webp",
     "looseDeepWig": "images/textures/deep-wave-wig-detail-03.webp",
     "looseDeepBundles": "images/bundles/dark-bodywave-bundle-pair.webp",
     "bodywaveBundles": "images/bundles/brown-bodywave-bundles-packaged.webp",
