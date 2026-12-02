@@ -26,20 +26,20 @@ window.HOH_IMAGES = {
     "italianCurlyBundles": "images/videos/curly-bundle-hand-demo.mp4",
     "humanBraidingHair": ""
   },
-  "looks": {
-    "bodywave": "images/clients/client-chestnut-waves-01.webp",
+ "looks": {
+    "bodywave": "images/clients/client-dark-wave-look-03.jpg",
     "bodywaveGallery": [
-      "images/clients/client-chestnut-waves-01.webp",
-      "images/clients/client-chestnut-waves-02.webp",
-      "images/clients/client-chestnut-waves-03.webp",
-      "images/videos/client-chestnut-waves-salon-clip.mp4"
+      "images/clients/client-dark-wave-look-03.jpg",
+      "images/clients/client-dark-wave-look-02.webp",
+      "images/clients/client-dark-wave-look-01.webp",
+      "images/clients/client-dark-wave-look-04.jpg",
+      "images/clients/client-dark-wave-look-05.jpg"
     ],
     "straight": "images/clients/client-dark-waves-red-top-01.webp",
     "straightGallery": [
       "images/clients/client-dark-waves-red-top-01.webp",
       "images/clients/client-dark-waves-red-top-02.webp",
-      "images/clients/client-dark-waves-red-top-04.webp",
-      "images/videos/client-salon-mirror-look.mp4"
+      "images/clients/client-dark-waves-red-top-04.webp"
     ],
     "blonde": "images/clients/client-honey-blonde-waves-01.webp",
     "blondeGallery": [
@@ -47,16 +47,14 @@ window.HOH_IMAGES = {
       "images/clients/client-honey-blonde-waves-02.webp",
       "images/clients/client-honey-blonde-waves-03.webp",
       "images/clients/client-honey-blonde-waves-04.webp",
-      "images/clients/client-honey-blonde-waves-05.webp",
-      "images/videos/blonde-client-mirror-look.mp4"
+      "images/clients/client-honey-blonde-waves-05.webp"
+     
     ],
-    "cambodian": "images/clients/client-dark-wave-look-01.webp",
+    "cambodian": "images/clients/client-chestnut-waves-01.webp",
     "cambodianGallery": [
-      "images/clients/client-dark-wave-look-01.webp",
-      "images/clients/client-dark-wave-look-02.webp",
-      "images/videos/client-dark-wave-salon-look-01.mp4",
-      "images/videos/client-dark-wave-salon-look-02.mp4",
-      "images/videos/client-dark-wave-salon-look-03.mp4"
+      "images/clients/client-chestnut-waves-01.webp",
+      "images/clients/client-chestnut-waves-02.webp",
+      "images/clients/client-chestnut-waves-03.webp"
     ]
   },
   "gallery": {
