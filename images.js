@@ -5,7 +5,7 @@ window.HOH_IMAGES = {
     "extensions": "images/bundles/brown-bodywave-bundles-packaged.webp",
     "wigs": "images/textures/bodywave-wig-detail-01.webp",
     "color": "images/colours/hair-colour-shade-range.webp",
-    "braiding": "images/colours/braiding-hair-shade-rack.webp"
+    "braiding": "images/braids.jpg"
   },
   "products": {
     "bodywaveUnit": "images/clients/client-chestnut-waves-01.webp",
