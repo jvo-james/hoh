@@ -9,70 +9,70 @@
   const products = [
     {
       id: 'bodywave-frontal-unit', name: 'Bodywave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'From $150', badge: 'Client look', meta: '30 inch · 300 density · 13×6',
-      subtitle: 'A full, soft bodywave frontal unit.', description: 'A long, flowing frontal unit with a soft bodywave finish. The featured client unit is 30 inch with 300 density and a 13×6 frontal.',
+      subtitle: 'Long, soft waves with a full finish.', description: 'This 100% human hair unit has a soft bodywave pattern. The featured look is 30 inches, 300 density, with a 13×6 frontal.',
       options: [{ label: 'Lace size', hint: 'Choose your lace', values: ['2×6', '5×5', '13×4', '13×6'], selected: '13×6' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '30 inch' }, { label: 'Density', hint: 'Choose your fullness', values: ['200', '250', '300', '350'], selected: '300' }],
-      what: 'The wig unit itself. Featured client look: 30 inch, 300 density with a 13×6 straight frontal unit.', hairOnly: 'House of Hair supplies the hair, not the styling or installation. Your unit arrives ready to wear and you style it your way.',
-      care: 'With the right wash routine, gentle heat and careful storage, quality human hair can be worn again and again.'
+      what: 'The wig unit only. The featured look is 30 inches, 300 density, with a 13×6 frontal.', hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Wash gently, use heat protection and store the unit carefully between wears.'
     },
     {
       id: 'straight-sew-in-look', name: 'Straight Hair · Sew-In Look', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Client look', meta: '3 bundles · 26 inch · 2×6 closure',
-      subtitle: 'Sleek, straight and silky.', description: 'A real client look featuring 3 straight bundles at 26 inch with a matching 2×6 closure, finished as a traditional sew-in by her own stylist.',
+      subtitle: 'Smooth, straight hair with a natural finish.', description: 'This look uses three 26-inch straight bundles with a matching 2×6 closure. The sew-in was done by the client’s own stylist.',
       options: [{ label: 'Bundle length', hint: 'Featured look shown in 26 inch', values: ['18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '26 inch' }, { label: 'Closure size', hint: 'Choose your closure', values: ['2×6', '5×5', '13×4', '13×6'], selected: '2×6' }],
-      what: 'The hair itself: 3 straight bundles plus a matching closure. The featured look uses 3 bundles at 26 inch with a 2×6 closure.', hairOnly: 'No install is included. Take your bundles and closure to your own stylist for a traditional sew-in.', care: 'Brush gently from the ends upward and wrap or store the hair when not in use.'
+      what: 'The hair only: three straight bundles and a matching closure. The featured look uses 26-inch bundles with a 2×6 closure.', hairOnly: 'Installation is not included. Take the bundles and closure to your stylist for a sew-in.', care: 'Brush from the ends upward and wrap or store the hair when you are not wearing it.'
     },
     {
       id: 'blonde-ombre-wig', name: 'Blonde Ombre Wig', category: 'Colour', categories: ['color', 'wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: '26 inch · 13×6 · 300 density',
-      subtitle: 'Dark roots, warm blonde lengths.', description: 'A ready-to-wear 26 inch blonde ombre 13×6 frontal unit with 300 density. Soft waves, a natural-looking melt and a warm dimensional finish.',
+      subtitle: 'Warm blonde lengths with darker roots.', description: 'A 26-inch blonde ombre unit with a 13×6 frontal and 300 density. The colour blends darker roots into warm blonde lengths.',
       options: [{ label: 'Lace size', hint: 'Featured look shown in 13×6', values: ['2×6', '5×5', '13×4', '13×6'], selected: '13×6' }, { label: 'Length', hint: 'Choose your length', values: ['18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '26 inch' }, { label: 'Density', hint: 'Choose your fullness', values: ['200', '250', '300', '350'], selected: '300' }],
-      what: 'The wig unit itself: a blonde ombre 13×6 frontal unit. Featured client look: 26 inch and 300 density.', hairOnly: 'House of Hair sells the unit, not the styling. Your wig arrives ready to wear and you style it your way.', care: 'Use colour-safe products and a low heat setting to help keep the blonde lengths looking their best.'
+      what: 'The wig unit only: a blonde ombre 13×6 frontal unit. The featured look is 26 inches with 300 density.', hairOnly: 'The wig unit only. Styling and installation are not included.', care: 'Use colour-safe shampoo and conditioner, and keep heat to a moderate setting.'
     },
     {
       id: 'cambodian-bundles-look', name: 'Cambodian Bundles Look', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Client look', meta: '20, 20, 22 inch · 5×5 closure',
-      subtitle: 'Soft, full and flowing.', description: 'A client-favourite Cambodian hair combination featuring 3 bundles at 20, 20 and 22 inch with a matching 20 inch 5×5 closure.',
+      subtitle: 'Three bundles with a soft, full finish.', description: 'This look uses three Cambodian bundles (20, 20 and 22 inches) with a matching 20-inch 5×5 closure. It was styled by the client’s own stylist.',
       options: [{ label: 'Closure size', hint: 'Featured look shown in 5×5', values: ['2×6', '5×5', '13×4', '13×6'], selected: '5×5' }, { label: 'Closure length', hint: 'Featured look shown in 20 inch', values: ['18 inch', '20 inch', '22 inch'], selected: '20 inch' }],
-      what: 'The hair itself: 3 Cambodian bundles (20, 20 and 22 inch) plus a matching 20 inch 5×5 closure.', hairOnly: 'No install is included. Take your bundles and closure to your own stylist to create the look.', care: 'Detangle gently and allow the hair to dry fully before storing.'
+      what: 'The hair only: three Cambodian bundles (20, 20 and 22 inches) with a matching 20-inch 5×5 closure.', hairOnly: 'Installation is not included. Take the bundles and closure to your stylist.', care: 'Detangle gently and let the hair dry fully before putting it away.'
     },
     {
-      id: 'loose-deep-wave-wig', name: 'Loose Deep Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Build your own', meta: 'Featured: 30 inch · 250 density',
-      subtitle: 'Choose the lace, length and fullness.', description: 'Start with the featured loose deep wave unit at 30 inch and 250 density. Choose your lace size, length and density to make the unit yours.',
+      id: 'loose-deep-wave-wig', name: 'Loose Deep Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Choose your options', meta: 'Featured: 30 inch · 250 density',
+      subtitle: 'Full, defined waves. Choose your lace and length.', description: 'A loose deep wave unit with a soft, defined pattern. Choose the lace size, length and density that suit you.',
       options: [{ label: 'Lace size', hint: 'Choose one', values: ['2×6', '5×5', '13×4', '13×6'], selected: '13×6' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '30 inch' }, { label: 'Density', hint: 'Choose your fullness', values: ['200', '250', '300', '350'], selected: '250' }],
-      what: 'The wig unit itself. Choose one lace size, one length and one density above. Featured unit: loose deep wave, 30 inch and 250 density.', hairOnly: 'Wig unit only. House of Hair does not include styling or installation.', care: 'Use a wide-tooth comb or fingers to detangle. Refresh the curl pattern with water and a suitable leave-in product.'
+      what: 'The wig unit only. Choose your lace size, length and density above. The featured unit is 30 inches with 250 density.', hairOnly: 'The wig unit only. Styling and installation are not included.', care: 'Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.'
     },
     {
       id: 'loose-deep-wave-bundles', name: 'Loose Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '3 bundle set', meta: '3 bundles · 100g each · 12–30 inch',
-      subtitle: 'Defined, bouncy waves with beautiful fullness.', description: 'Three loose deep wave bundles, 100g each. Available in lengths from 12 to 30 inch. Pick your length below and take the hair to your own stylist.',
+      subtitle: 'Defined waves with plenty of movement.', description: 'Three loose deep wave bundles, 100g each. Choose a length from 12 to 30 inches.',
       options: [{ label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: '3 loose deep wave bundles, 100g each, in the length you select.', hairOnly: 'Hair only, no install. Take your bundles to your own stylist to have your look put in.', care: 'Detangle from the ends upward and keep the wave pattern moisturised.'
+      what: '3 loose deep wave bundles, 100g each, in the length you select.', hairOnly: 'Bundles only. Installation is not included; take them to your stylist.', care: 'Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern.'
     },
     {
       id: 'bodywave-bundles', name: 'Bodywave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '100g each', meta: 'Cambodian raw or virgin hair',
-      subtitle: 'Soft, glossy waves with natural movement.', description: 'Bodywave bundles, 100g each. Choose Cambodian Raw Hair or Cambodian Virgin Hair for the finish that suits you.',
+      subtitle: 'Soft body waves that are easy to style.', description: '100g bodywave bundles. Choose Cambodian Raw Hair or Cambodian Virgin Hair.',
       options: [{ label: 'Hair type', hint: 'Choose one', values: ['Cambodian Raw Hair', 'Cambodian Virgin Hair'], selected: '' }],
-      what: 'Bodywave bundles, 100g each, in the hair type you select above.', hairOnly: 'House of Hair sells the hair, not the styling. Take your bundles to your own stylist.', care: 'Use moderate heat and detangle gently to keep the waves smooth.'
+      what: 'Bodywave bundles, 100g each, in the hair type you select above.', hairOnly: 'Bundles only. Styling and installation are not included.', care: 'Use heat protection and detangle gently to keep the waves smooth.'
     },
     {
       id: 'straight-hair-bundles', name: 'Straight Hair Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '100g each', meta: 'Bone straight or straight · 12–30 inch',
-      subtitle: 'A sleek finish, smooth from weft to ends.', description: 'Straight hair bundles, 100g each, in Bone Straight or Straight. Choose your texture and length from 12 to 30 inch.',
+      subtitle: 'Smooth, straight bundles in two finishes.', description: 'Choose Bone Straight or Straight, then select a length from 12 to 30 inches. Each bundle is 100g.',
       options: [{ label: 'Texture', hint: 'Choose one', values: ['Bone Straight', 'Straight'], selected: '' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: 'Straight hair bundles, 100g each, in the texture and length you select above.', hairOnly: 'Hair only, no install. Take your bundles to your own stylist to have your look put in.', care: 'Wrap or tie the hair before bed and use heat protection when styling.'
+      what: 'Straight hair bundles, 100g each, in the texture and length you select above.', hairOnly: 'Bundles only. Installation is not included; take them to your stylist.', care: 'Wrap or tie the hair before bed, and use heat protection when styling.'
     },
     {
       id: 'italian-curly-bundles', name: 'Italian Curly Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '100g each', meta: '12–30 inch · 100g per bundle',
-      subtitle: 'Defined curls with bounce and shape.', description: 'Bouncy, defined Italian curly bundles, 100g per bundle. Available in lengths from 12 to 30 inch.',
+      subtitle: 'Bouncy curls with a defined shape.', description: 'Italian curly bundles, 100g each, in lengths from 12 to 30 inches.',
       options: [{ label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: 'Italian curly hair bundles, 100g per bundle, in the length you select above.', hairOnly: 'Hair only. Take your bundles to your own stylist to have your look put in.', care: 'Finger detangle and refresh the curl shape with water as needed.'
+      what: 'Italian curly hair bundles, 100g per bundle, in the length you select above.', hairOnly: 'Bundles only. Installation is not included; take them to your stylist.', care: 'Use your fingers to detangle and refresh the curls with water when needed.'
     },
     {
       id: 'human-braiding-hair', name: 'Human Hair for Braids', category: 'Braiding hair', categories: ['braiding'], price: 65, priceLabel: 'Hair from $65', badge: 'Reusable', meta: '14–24 inch · 100g',
-      subtitle: 'A softer upgrade for boho, knotless and goddess braids.', description: '100% human hair for braids in 14 to 24 inch. Available in textures including Loose Deep, Deep Wave and Curly. Soft, natural and reusable.',
+      subtitle: 'Human hair for boho, knotless and goddess braids.', description: '100% human hair for braids. Choose Loose Deep, Deep Wave or Curly in lengths from 14 to 24 inches.',
       options: [{ label: 'Texture', hint: 'Choose one', values: ['Loose Deep', 'Deep Wave', 'Curly'], selected: '' }, { label: 'Length', hint: '14 to 24 inch', values: ['14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch'], selected: '' }],
-      what: '100g of human braiding hair in the texture and length you select above.', hairOnly: 'Hair only, no braiding. Take it to your own braider to have your style put in.', care: 'Wash gently, condition and dry fully before storing for another wear.'
+      what: '100g of human braiding hair in the texture and length you select above.', hairOnly: 'The hair is supplied on its own. Your braider can install the style you choose.', care: 'Wash gently, condition and let the hair dry fully before storing it.'
     },
     {
       id: 'pre-coloured-bundles', name: 'Pre-Coloured Bundles', category: 'Colour', categories: ['color', 'extensions'], price: 120, priceLabel: 'From $120', badge: 'Colour edit', meta: 'Blonde ombre · honey blonde · more',
-      subtitle: 'A shade with a little more character.', description: 'Pre-coloured 100% human hair in rich, dimensional shades. Choose a blonde ombre, honey blonde, balayage tone or a bold fashion colour.',
+      subtitle: 'Ready-coloured hair in a range of shades.', description: 'Pre-coloured 100% human hair bundles. Choose blonde ombre, honey blonde, balayage, jet black or a bold fashion colour.',
       options: [{ label: 'Shade', hint: 'Choose your colour', values: ['Blonde Ombre', 'Honey Blonde', 'Balayage Tone', 'Jet Black', 'Bold Fashion Colour'], selected: '' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: 'Pre-coloured 100% human hair bundles in the shade and length you select above.', hairOnly: 'Hair only, no installation. Take your bundles to your own stylist to create your look.', care: 'Use colour-safe shampoo and conditioner. Keep heat moderate to protect the colour and finish.'
+      what: 'Pre-coloured 100% human hair bundles in the shade and length you select above.', hairOnly: 'Bundles only. Styling and installation are not included.', care: 'Use colour-safe shampoo and conditioner, and avoid excessive heat to protect the colour.'
     }
   ];
 
@@ -158,7 +158,7 @@
     const totalNode = document.querySelector('[data-cart-total]');
     if (!itemsContainer || !totalNode) return;
     if (!cart.length) {
-      itemsContainer.innerHTML = '<div class="cart-empty">Your bag is waiting for something good.</div>';
+      itemsContainer.innerHTML = '<div class="cart-empty">Your bag is empty for now.</div>';
       totalNode.textContent = money(0);
       return;
     }
@@ -228,7 +228,10 @@
 
   function renderHome() {
     const homeGrid = document.querySelector('[data-home-products]');
-    if (homeGrid) homeGrid.innerHTML = products.filter((product) => !product.id.includes('look')).slice(0, 4).map(cardMarkup).join('');
+    if (homeGrid) {
+      const featuredIds = ['loose-deep-wave-wig', 'loose-deep-wave-bundles', 'italian-curly-bundles', 'pre-coloured-bundles'];
+      homeGrid.innerHTML = featuredIds.map((id) => products.find((product) => product.id === id)).filter(Boolean).map(cardMarkup).join('');
+    }
     const lookTrack = document.querySelector('[data-looks-track]');
     if (lookTrack) {
       lookTrack.innerHTML = clientLooks.map((look) => {
@@ -333,7 +336,7 @@
     if (accordion) {
       accordion.innerHTML = `
         <details open><summary>What you're buying</summary><p>${escapeHtml(product.what)}</p></details>
-        <details><summary>Hair only, no install</summary><p>${escapeHtml(product.hairOnly)}</p></details>
+        <details><summary>Styling and installation</summary><p>${escapeHtml(product.hairOnly)}</p></details>
         <details><summary>Care notes</summary><p>${escapeHtml(product.care)}</p></details>`;
     }
 
@@ -396,7 +399,7 @@
         lines.push('', 'BAG ITEMS');
         cart.forEach((line) => lines.push(`${line.quantity} × ${line.title} | ${optionText(line.options)} | ${money(line.price * line.quantity)}`));
       }
-      lines.push('', 'Please confirm availability and final pricing.');
+      lines.push('', 'Please confirm availability and the final price.');
       const output = document.querySelector('[data-request-output]');
       const success = document.querySelector('[data-request-success]');
       const layout = document.querySelector('.custom-layout');
@@ -414,6 +417,108 @@
       } catch (error) {
         output.focus(); output.select();
         showToast('Select and copy your order request');
+      }
+    });
+  }
+
+
+  function renderCheckout() {
+    const page = document.querySelector('[data-checkout-page]');
+    if (!page) return;
+    const cart = readCart();
+    const layout = page.querySelector('[data-checkout-layout]');
+    const empty = page.querySelector('[data-checkout-empty]');
+    if (!cart.length) {
+      if (layout) layout.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (layout) layout.hidden = false;
+    if (empty) empty.hidden = true;
+
+    const itemsNode = page.querySelector('[data-checkout-items]');
+    const countNode = page.querySelector('[data-checkout-count]');
+    const subtotalNode = page.querySelector('[data-checkout-subtotal]');
+    const totalNode = page.querySelector('[data-checkout-total]');
+    const subtotal = cart.reduce((sum, line) => sum + (Number(line.price) || 0) * (Number(line.quantity) || 0), 0);
+    const count = cart.reduce((sum, line) => sum + (Number(line.quantity) || 0), 0);
+    if (countNode) countNode.textContent = count;
+    if (subtotalNode) subtotalNode.textContent = money(subtotal);
+    if (totalNode) totalNode.textContent = money(subtotal);
+    if (itemsNode) {
+      itemsNode.innerHTML = cart.map((line) => `
+        <article class="checkout-item">
+          <img src="${escapeHtml(line.image || '')}" alt="${escapeHtml(line.title)}">
+          <div class="checkout-item-copy"><strong>${escapeHtml(line.title)}</strong><span>${escapeHtml(optionText(line.options) || 'Standard selection')}</span><span>Qty ${Number(line.quantity) || 1}</span></div>
+          <strong class="checkout-item-price">${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}</strong>
+        </article>`).join('');
+    }
+  }
+
+  function setupCheckout() {
+    const form = document.querySelector('[data-checkout-form]');
+    if (!form) return;
+    const deliveryFields = form.querySelector('[data-delivery-fields]');
+    const collectionNote = form.querySelector('[data-collection-note]');
+    const updateFulfilment = () => {
+      const mode = form.querySelector('input[name="fulfilment"]:checked')?.value || 'Delivery';
+      const isDelivery = mode === 'Delivery';
+      if (deliveryFields) deliveryFields.hidden = !isDelivery;
+      if (collectionNote) collectionNote.hidden = isDelivery;
+      deliveryFields?.querySelectorAll('[data-delivery-required]').forEach((field) => { field.required = isDelivery; });
+    };
+    form.querySelectorAll('input[name="fulfilment"]').forEach((radio) => radio.addEventListener('change', updateFulfilment));
+    updateFulfilment();
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const cart = readCart();
+      if (!cart.length) {
+        showToast('Your bag is empty. Add something before checking out.');
+        return;
+      }
+      const data = new FormData(form);
+      const value = (key) => String(data.get(key) || '').trim();
+      const fulfilment = value('fulfilment') || 'Delivery';
+      const subtotal = cart.reduce((sum, line) => sum + (Number(line.price) || 0) * (Number(line.quantity) || 0), 0);
+      const lines = [
+        'HOUSE OF HAIR · ORDER REQUEST',
+        '',
+        'ORDER DETAILS'
+      ];
+      cart.forEach((line) => {
+        lines.push(`${Number(line.quantity) || 1} × ${line.title}`);
+        const options = optionText(line.options);
+        if (options) lines.push(`   ${options}`);
+        lines.push(`   ${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}`);
+      });
+      lines.push('', `Subtotal: ${money(subtotal)}`, 'Delivery: To be confirmed', 'Final total: To be confirmed');
+      lines.push('', 'CUSTOMER DETAILS', `Name: ${value('name')}`, `Email: ${value('email')}`, `Phone / WhatsApp: ${value('phone')}`);
+      lines.push('', `FULFILMENT: ${fulfilment}`);
+      if (fulfilment === 'Delivery') {
+        lines.push(`Region: ${value('region')}`, `Town / city: ${value('city')}`, `Address: ${value('address')}`);
+        if (value('deliveryNotes')) lines.push(`Delivery instructions: ${value('deliveryNotes')}`);
+      } else {
+        lines.push('Please share the collection point and available times.');
+      }
+      lines.push('', `PAYMENT PREFERENCE: ${value('payment') || 'Please advise me'}`);
+      if (value('orderNotes')) lines.push('', `CUSTOMER NOTE: ${value('orderNotes')}`);
+      lines.push('', 'Please confirm stock, delivery arrangements and the final amount before payment.');
+
+      const message = lines.join('\n');
+      const output = document.querySelector('[data-checkout-message]');
+      const sendLink = document.querySelector('[data-send-whatsapp]');
+      const layout = document.querySelector('[data-checkout-layout]');
+      const steps = document.querySelector('.checkout-steps');
+      const confirmation = document.querySelector('[data-checkout-confirmation]');
+      if (output) output.value = message;
+      if (sendLink) sendLink.href = `https://wa.me/233594121246?text=${encodeURIComponent(message)}`;
+      if (layout) layout.hidden = true;
+      if (steps) steps.hidden = true;
+      if (confirmation) {
+        confirmation.hidden = false;
+        confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   }
@@ -512,7 +617,9 @@
     renderShop();
     renderProduct();
     renderOrderCart();
+    renderCheckout();
     setupCustomForm();
+    setupCheckout();
   }
 
   init();

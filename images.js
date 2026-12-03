@@ -1,6 +1,7 @@
 /* House of Hair local media library. All supplied photography and video is stored in ./images. */
 window.HOH_IMAGES = {
   "hero": "images/hero.webp",
+  "homepageDetails": "images/video-posters/client-chestnut-waves-salon-clip.webp",
   "categories": {
     "extensions": "images/bundles/brown-bodywave-bundles-packaged.webp",
     "wigs": "images/textures/bodywave-wig-detail-01.webp",
@@ -60,11 +61,10 @@ window.HOH_IMAGES = {
       ]
     },
     "loose-deep-wave-wig": {
-      "main": "images/loose-deep-wave-wig.jpg",
+      "main": "images/textures/deep-wave-wig-detail-03.webp",
       "thumbnails": [
-        "images/textures/deep-wave-wig-detail-03.webp",
-        "images/textures/deep-wave-wig-detail-02.webp",
-        "images/textures/deep-wave-wig-detail-01.webp"
+        "images/textures/deep-wave-wig-detail-01.webp",
+        "images/textures/deep-wave-wig-detail-02.webp"
       ]
     },
     "loose-deep-wave-bundles": {
@@ -78,9 +78,7 @@ window.HOH_IMAGES = {
     "bodywave-bundles": {
       "main": "images/bundles/brown-bodywave-bundles-packaged.webp",
       "thumbnails": [
-        "images/bundles/brown-bodywave-bundle-range.webp",
-        "images/bundles/bodywave-bundle-detail.webp",
-        "images/video-posters/bodywave-texture-display.webp"
+        "images/bundles/brown-bodywave-bundle-range.webp"
       ]
     },
     "straight-hair-bundles": {
@@ -93,28 +91,16 @@ window.HOH_IMAGES = {
     "italian-curly-bundles": {
       "main": "images/bundles/tight-curl-bundle-set.webp",
       "thumbnails": [
-        "images/bundles/kinky-curly-bundle-set.webp",
-        "images/textures/defined-curly-wig-detail-01.webp",
-        "images/textures/defined-curl-wig-detail-02.webp",
-        "images/video-posters/curly-bundle-hand-demo.webp",
-        "images/video-posters/deep-curly-bundles-demo.webp",
-        "images/video-posters/curly-hair-texture-demo.webp"
+        "images/video-posters/curly-bundle-hand-demo.webp"
       ]
     },
     "human-braiding-hair": {
       "main": "images/colours/braiding-hair-shade-rack.webp",
-      "thumbnails": [
-        "images/braids.jpg",
-        "images/video-posters/coily-curly-unit-demo.webp"
-      ]
+      "thumbnails": []
     },
     "pre-coloured-bundles": {
       "main": "images/colours/hair-colour-shade-range.webp",
-      "thumbnails": [
-        "images/color.jpg",
-        "images/textures/auburn-bodywave-wig-detail.webp",
-        "images/video-posters/auburn-bodywave-display.webp"
-      ]
+      "thumbnails": []
     }
   },
   "videos": {

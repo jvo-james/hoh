@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F3ED">
+  <meta name="description" content="Review your House of Hair order and share your contact and delivery details.">
+  <title>Checkout | House of Hair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="images.js" defer></script>
+  <script src="script.js" defer></script>
+  <link rel="icon" type="image/webp" href="images/logo.webp">
+</head>
+<body id="top" class="checkout-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="House of Hair home"><span class="brand-mark"><img src="images/logo.webp" alt="House of Hair logo"></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="shop.html">Shop all</a>
+        <a href="shop.html?category=extensions">Bundles</a>
+        <a href="shop.html?category=wigs">Wigs</a>
+        <a href="gallery.html">Gallery</a>
+      </nav>
+      <div class="header-actions"><a class="custom-link" href="shop.html">Continue shopping <i class="fa-solid fa-arrow-left"></i></a></div>
+    </div>
+  </header>
+
+  <main class="checkout-main page-wrap" data-checkout-page>
+    <div class="checkout-intro">
+      <div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>Checkout</span></div>
+      <span class="eyebrow">CHECKOUT / ORDER REQUEST</span>
+      <h1>Let’s get<br><em>your order ready.</em></h1>
+      <p>Share your details and let us know how you’d like to receive your hair. We’ll confirm availability, delivery and payment with you before anything is charged.</p>
+    </div>
+
+    <div class="checkout-steps" aria-label="Checkout steps">
+      <span class="is-current"><b>01</b> Your details</span>
+      <i></i>
+      <span><b>02</b> Delivery or collection</span>
+      <i></i>
+      <span><b>03</b> Payment preference</span>
+    </div>
+
+    <div class="checkout-empty" data-checkout-empty hidden>
+      <span class="checkout-empty-icon"><i class="fa-solid fa-bag-shopping"></i></span>
+      <span class="eyebrow">YOUR BAG IS EMPTY</span>
+      <h2>Nothing to check out yet.</h2>
+      <p>Head back to the shop and add the pieces you’d like to order.</p>
+      <a class="button button-dark" href="shop.html">Browse the collection <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="checkout-layout" data-checkout-layout>
+      <form class="checkout-form" data-checkout-form>
+        <section class="checkout-section">
+          <div class="checkout-section-head"><span class="checkout-number">01</span><div><span class="eyebrow">FIRST, A FEW DETAILS</span><h2>Who are we sending this to?</h2><p>We’ll use these details to confirm your order.</p></div></div>
+          <div class="checkout-fields">
+            <label class="field"><span>Full name <b>*</b></span><input type="text" name="name" autocomplete="name" placeholder="Your full name" required></label>
+            <label class="field"><span>Email address <b>*</b></span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label class="field field-full"><span>Phone / WhatsApp number <b>*</b></span><input type="tel" name="phone" autocomplete="tel" placeholder="The best number to reach you" required><small>We’ll send order updates to this number.</small></label>
+          </div>
+        </section>
+
+        <section class="checkout-section">
+          <div class="checkout-section-head"><span class="checkout-number">02</span><div><span class="eyebrow">HOW WOULD YOU LIKE YOUR ORDER?</span><h2>Delivery or collection?</h2><p>Select delivery or collection. We’ll confirm the arrangements with you.</p></div></div>
+          <div class="fulfilment-options">
+            <label class="choice-card"><input type="radio" name="fulfilment" value="Delivery" checked><span class="choice-card-icon"><i class="fa-solid fa-truck-fast"></i></span><span class="choice-card-copy"><strong>Deliver to me</strong><small>Share the address where you’d like your order sent.</small></span><span class="choice-check"><i class="fa-solid fa-check"></i></span></label>
+            <label class="choice-card"><input type="radio" name="fulfilment" value="Collection"><span class="choice-card-icon"><i class="fa-solid fa-store"></i></span><span class="choice-card-copy"><strong>I’ll collect</strong><small>We’ll share collection details once your order is confirmed.</small></span><span class="choice-check"><i class="fa-solid fa-check"></i></span></label>
+          </div>
+          <div class="delivery-fields" data-delivery-fields>
+            <div class="checkout-fields">
+              <label class="field"><span>Region <b>*</b></span><input type="text" name="region" placeholder="e.g. Ashanti Region" data-delivery-required required></label>
+              <label class="field"><span>Town / city <b>*</b></span><input type="text" name="city" placeholder="e.g. Kumasi" data-delivery-required required></label>
+              <label class="field field-full"><span>Street address / delivery point <b>*</b></span><textarea name="address" rows="3" placeholder="House number, street, landmark or a clear delivery point" data-delivery-required required></textarea></label>
+              <label class="field field-full"><span>Delivery instructions <span class="optional-label">Optional</span></span><input type="text" name="deliveryNotes" placeholder="Gate colour, nearby landmark, best time to call... "></label>
+            </div>
+          </div>
+          <div class="collection-note" data-collection-note hidden><i class="fa-solid fa-circle-info"></i><p>No need to add an address. We’ll contact you with the collection point and available times after reviewing your order.</p></div>
+        </section>
+
+        <section class="checkout-section">
+          <div class="checkout-section-head"><span class="checkout-number">03</span><div><span class="eyebrow">PAYMENT PREFERENCE</span><h2>How would you like to pay?</h2><p>No payment is taken on this page. We’ll confirm your total and send the payment details after checking your order.</p></div></div>
+          <div class="payment-options">
+            <label class="payment-choice"><input type="radio" name="payment" value="Mobile Money" checked><span class="payment-choice-icon"><i class="fa-solid fa-mobile-screen-button"></i></span><span><strong>Mobile Money</strong><small>We’ll share the payment details after confirmation.</small></span></label>
+            <label class="payment-choice"><input type="radio" name="payment" value="Bank transfer"><span class="payment-choice-icon"><i class="fa-solid fa-building-columns"></i></span><span><strong>Bank transfer</strong><small>We’ll send the account details with your order confirmation.</small></span></label>
+            <label class="payment-choice"><input type="radio" name="payment" value="Please advise me"><span class="payment-choice-icon"><i class="fa-regular fa-message"></i></span><span><strong>Please advise me</strong><small>We can talk through the available payment options.</small></span></label>
+          </div>
+          <label class="field field-full checkout-note-field"><span>Anything else we should know? <span class="optional-label">Optional</span></span><textarea name="orderNotes" rows="3" placeholder="A note about your order, timing or preferred contact... "></textarea></label>
+        </section>
+
+        <label class="checkout-consent"><input type="checkbox" name="confirmation" required><span>I understand this is an order request. House of Hair will confirm stock, delivery cost and the final amount with me before I make payment.</span></label>
+        <button class="button button-dark button-full checkout-submit" type="submit">Review my order <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="checkout-secure-note"><i class="fa-solid fa-lock"></i> Your details are used to handle this order request. No card or Mobile Money PIN details are requested here.</p>
+      </form>
+
+      <aside class="checkout-summary">
+        <div class="checkout-summary-head"><div><span class="eyebrow">ORDER SUMMARY</span><h2>Your order</h2></div><span class="summary-count"><span data-checkout-count>0</span> items</span></div>
+        <div class="checkout-items" data-checkout-items></div>
+        <div class="checkout-price-lines"><div><span>Subtotal</span><strong data-checkout-subtotal>$0</strong></div><div><span>Delivery</span><strong>Confirmed later</strong></div></div>
+        <div class="checkout-total"><span>Estimated total</span><strong data-checkout-total>$0</strong></div>
+        <p class="checkout-summary-note">The subtotal is based on the prices shown in the shop. Delivery and any final price adjustments will be confirmed before payment.</p>
+        <a class="checkout-back-link" href="shop.html"><i class="fa-solid fa-arrow-left"></i> Keep shopping</a>
+      </aside>
+    </div>
+
+    <section class="checkout-confirmation" data-checkout-confirmation hidden>
+      <div class="checkout-confirm-mark"><i class="fa-solid fa-check"></i></div>
+      <span class="eyebrow">ORDER REQUEST READY</span>
+      <h2>Your order is ready<br><em>to send.</em></h2>
+      <p>Check the summary below, then send it to House of Hair on WhatsApp. We’ll reply to confirm availability, delivery arrangements and the final amount before you pay.</p>
+      <textarea data-checkout-message readonly rows="16" aria-label="Order request summary"></textarea>
+      <div class="checkout-confirm-actions"><a class="button button-dark" href="#" data-send-whatsapp target="_blank" rel="noopener">Send order on WhatsApp <i class="fa-brands fa-whatsapp"></i></a><a class="text-link" href="shop.html">Back to shopping</a></div>
+      <p class="checkout-confirm-small">Your bag will stay saved until you return and clear it.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main page-wrap">
+      <div class="footer-brand"><a class="wordmark footer-wordmark" href="index.html"><span class="brand-mark"><img src="images/logo.webp" alt="House of Hair logo"></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a><p>Quality human hair for your next style.</p></div>
+      <div class="footer-col"><span class="footer-heading">SHOP</span><a href="shop.html">All hair</a><a href="shop.html?category=extensions">Bundles & extensions</a><a href="shop.html?category=wigs">Wigs</a></div>
+      <div class="footer-col"><span class="footer-heading">NEED HELP?</span><a href="custom-order.html">Custom order</a><a href="gallery.html">Client photos</a><a href="index.html#client-looks">How it looks on our clients</a></div>
+      <div class="footer-note"><span class="eyebrow">A QUICK NOTE</span><p>We supply the hair; your stylist takes care of the styling.</p></div>
+    </div>
+    <div class="footer-bottom page-wrap"><span>© <span data-year></span> House of Hair</span><a class="back-to-top" href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>
