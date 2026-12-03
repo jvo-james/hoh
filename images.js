@@ -19,19 +19,8 @@ window.HOH_IMAGES = {
     "italianCurly": "images/bundles/tight-curl-bundle-set.webp",
     "braidingHair": "images/colours/braiding-hair-shade-rack.webp"
   },
-  /*
-   * PRODUCT PHOTOS: edit this section whenever you want to change a product's images.
-   *
-   * For each product:
-   *   main       = the large image shown when the product page first opens.
-   *   thumbnails = the extra small images shown underneath the large image.
-   *
-   * The main image is automatically included as the first thumbnail.
-   * Add or remove file paths inside a product's thumbnails list to change its small images.
-   * Keep each product's paths inside its own block so every product has its own gallery.
-   * Put new image files in the images folder, then enter their path here.
-   * Example path: "images/products/my-new-photo.webp"
-   */
+  
+  
   "productGalleries": {
     "bodywave-frontal-unit": {
       "main": "images/clients/client-dark-wave-look-03.jpg",
@@ -39,9 +28,7 @@ window.HOH_IMAGES = {
         "images/clients/client-dark-wave-look-01.webp",
         "images/clients/client-dark-wave-look-02.webp",
         "images/clients/client-dark-wave-look-04.jpg",
-        "images/clients/client-dark-wave-look-05.jpg",
-        "images/textures/bodywave-wig-detail-01.webp",
-        "images/textures/bodywave-wig-detail-02.webp"
+        "images/clients/client-dark-wave-look-05.jpg"
       ]
     },
     "straight-sew-in-look": {
@@ -61,9 +48,7 @@ window.HOH_IMAGES = {
         "images/clients/client-honey-blonde-waves-02.webp",
         "images/clients/client-honey-blonde-waves-03.webp",
         "images/clients/client-honey-blonde-waves-04.webp",
-        "images/clients/client-honey-blonde-waves-05.webp",
-        "images/video-posters/blonde-client-mirror-look.webp",
-        "images/video-posters/blonde-client-look-screen-clip.webp"
+        "images/clients/client-honey-blonde-waves-05.webp"
       ]
     },
     "cambodian-bundles-look": {
@@ -75,13 +60,11 @@ window.HOH_IMAGES = {
       ]
     },
     "loose-deep-wave-wig": {
-      "main": "images/textures/deep-wave-wig-detail-03.webp",
+      "main": "images/loose-deep-wave-wig.jpg",
       "thumbnails": [
-        "images/textures/deep-wave-wig-detail-01.webp",
+        "images/textures/deep-wave-wig-detail-03.webp",
         "images/textures/deep-wave-wig-detail-02.webp",
-        "images/video-posters/deep-wave-unit-display.webp",
-        "images/video-posters/dark-loose-wave-demo-01.webp",
-        "images/video-posters/dark-loose-wave-demo-02.webp"
+        "images/textures/deep-wave-wig-detail-01.webp"
       ]
     },
     "loose-deep-wave-bundles": {
