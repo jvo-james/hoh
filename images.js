@@ -1,6 +1,7 @@
 /* House of Hair local media library. All supplied photography and video is stored in ./images. */
 window.HOH_IMAGES = {
   "hero": "images/hero.webp",
+  "homepageDetails": "images/loose-deep-wave-wig.jpg",
   "categories": {
     "extensions": "images/bundles/brown-bodywave-bundles-packaged.webp",
     "wigs": "images/textures/bodywave-wig-detail-01.webp",
@@ -19,19 +20,8 @@ window.HOH_IMAGES = {
     "italianCurly": "images/bundles/tight-curl-bundle-set.webp",
     "braidingHair": "images/colours/braiding-hair-shade-rack.webp"
   },
-  /*
-   * PRODUCT PHOTOS: edit this section whenever you want to change a product's images.
-   *
-   * For each product:
-   *   main       = the large image shown when the product page first opens.
-   *   thumbnails = the extra small images shown underneath the large image.
-   *
-   * The main image is automatically included as the first thumbnail.
-   * Add or remove file paths inside a product's thumbnails list to change its small images.
-   * Keep each product's paths inside its own block so every product has its own gallery.
-   * Put new image files in the images folder, then enter their path here.
-   * Example path: "images/products/my-new-photo.webp"
-   */
+  
+  
   "productGalleries": {
     "bodywave-frontal-unit": {
       "main": "images/clients/client-dark-wave-look-03.jpg",
@@ -39,9 +29,7 @@ window.HOH_IMAGES = {
         "images/clients/client-dark-wave-look-01.webp",
         "images/clients/client-dark-wave-look-02.webp",
         "images/clients/client-dark-wave-look-04.jpg",
-        "images/clients/client-dark-wave-look-05.jpg",
-        "images/textures/bodywave-wig-detail-01.webp",
-        "images/textures/bodywave-wig-detail-02.webp"
+        "images/clients/client-dark-wave-look-05.jpg"
       ]
     },
     "straight-sew-in-look": {
@@ -52,8 +40,7 @@ window.HOH_IMAGES = {
         "images/clients/client-dark-waves-red-top-04.webp",
         "images/clients/client-dark-waves-red-top-05.webp",
         "images/clients/client-dark-waves-red-top-06.webp",
-        "images/clients/client-dark-waves-red-top-07.webp",
-        "images/textures/straight-hair-unit-detail.webp"
+        "images/clients/client-dark-waves-red-top-07.webp"
       ]
     },
     "blonde-ombre-wig": {
@@ -69,8 +56,7 @@ window.HOH_IMAGES = {
       "main": "images/clients/client-chestnut-waves-01.webp",
       "thumbnails": [
         "images/clients/client-chestnut-waves-02.webp",
-        "images/clients/client-chestnut-waves-03.webp",
-        "images/bundles/brown-bodywave-bundle-range.webp"
+        "images/clients/client-chestnut-waves-03.webp"
       ]
     },
     "loose-deep-wave-wig": {
@@ -81,48 +67,41 @@ window.HOH_IMAGES = {
       ]
     },
     "loose-deep-wave-bundles": {
-      "main": "images/bundles/dark-bodywave-bundle-pair.webp",
+      "main": "images/textures/deep-wave-wig-detail-03.webp",
       "thumbnails": [
-        "images/bundles/bodywave-bundle-detail.webp",
-        "images/clients/client-dark-wave-look-02.webp"
+        "images/textures/deep-wave-wig-detail-01.webp",
+        "images/textures/deep-wave-wig-detail-02.webp"
       ]
     },
     "bodywave-bundles": {
       "main": "images/bundles/brown-bodywave-bundles-packaged.webp",
       "thumbnails": [
         "images/bundles/brown-bodywave-bundle-range.webp",
-        "images/bundles/bodywave-bundle-detail.webp"
+        "images/bundles/dark-bodywave-bundle-pair.webp"
       ]
     },
     "straight-hair-bundles": {
       "main": "images/textures/straight-hair-unit-detail.webp",
       "thumbnails": [
-        "images/clients/client-look-collage.webp"
+        "images/clients/client-dark-waves-red-top-01.webp",
+        "images/clients/client-dark-waves-red-top-02.webp",
+        "images/clients/client-dark-waves-red-top-03.webp"
       ]
     },
     "italian-curly-bundles": {
       "main": "images/bundles/tight-curl-bundle-set.webp",
       "thumbnails": [
         "images/bundles/kinky-curly-bundle-set.webp",
-        "images/textures/defined-curly-wig-detail-01.webp",
-        "images/textures/defined-curl-wig-detail-02.webp",
-        "images/textures/kinky-curly-wig-detail.webp",
-        "images/textures/coily-curly-wig-detail.webp"
+        "images/textures/defined-curly-wig-detail-01.webp"
       ]
     },
     "human-braiding-hair": {
-      "main": "images/braids.jpg",
-      "thumbnails": [
-        "images/colours/braiding-hair-shade-rack.webp"
-      ]
+      "main": "images/colours/braiding-hair-shade-rack.webp",
+      "thumbnails": []
     },
     "pre-coloured-bundles": {
       "main": "images/colours/hair-colour-shade-range.webp",
-      "thumbnails": [
-        "images/color.jpg",
-        "images/textures/auburn-bodywave-wig-detail.webp",
-        "images/clients/client-honey-blonde-waves-03.webp"
-      ]
+      "thumbnails": []
     }
   },
   "videos": {
@@ -443,7 +422,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_0232.MOV",
         "file": "images/videos/client-chestnut-waves-salon-clip.mp4",
-        "poster": "images/clients/client-chestnut-waves-01.webp",
+        "poster": "images/clients/client-chestnut-waves-02.webp",
         "category": "client-video",
         "title": "Chestnut waves · salon clip",
         "alt": "Client salon clip featuring the chestnut-brown wave finish.",
@@ -461,7 +440,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_0261.MP4",
         "file": "images/videos/dark-wave-texture-closeup.mp4",
-        "poster": "images/textures/bodywave-wig-detail-02.webp",
+        "poster": "images/clients/client-dark-wave-look-03.jpg",
         "category": "texture-video",
         "title": "Dark waves · texture close-up",
         "alt": "A close-up video of dark wavy hair texture.",
@@ -470,7 +449,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_0732.MP4",
         "file": "images/videos/studio-client-moment-01.mp4",
-        "poster": "images/studio/studio-detail.webp",
+        "poster": "images/clients/client-dark-waves-red-top-02.webp",
         "category": "client-video",
         "title": "Studio moment · client look",
         "alt": "A short client/studio moment from the supplied video set.",
@@ -479,7 +458,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_0733.MP4",
         "file": "images/videos/client-salon-mirror-look.mp4",
-        "poster": "images/clients/client-dark-wave-look-01.webp",
+        "poster": "images/clients/client-chestnut-waves-01.webp",
         "category": "client-video",
         "title": "Salon mirror look",
         "alt": "A client mirror look from the salon.",
@@ -488,7 +467,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_0783.MP4",
         "file": "images/videos/loose-deep-wave-bundle-demo-01.mp4",
-        "poster": "images/bundles/dark-bodywave-bundle-pair.webp",
+        "poster": "images/textures/deep-wave-wig-detail-01.webp",
         "category": "texture-video",
         "title": "Loose deep wave · demo",
         "alt": "A demonstration of long dark loose-deep-wave hair.",
@@ -506,7 +485,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_0803.MP4",
         "file": "images/videos/deep-wave-unit-display.mp4",
-        "poster": "images/textures/deep-wave-wig-detail-01.webp",
+        "poster": "images/textures/deep-wave-wig-detail-03.webp",
         "category": "texture-video",
         "title": "Deep wave unit · display",
         "alt": "A deep-wave unit shown on a display form.",
@@ -533,7 +512,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_0956.MP4",
         "file": "images/videos/blonde-client-look-screen-clip.mp4",
-        "poster": "images/clients/client-honey-blonde-waves-01.webp",
+        "poster": "images/clients/client-honey-blonde-waves-02.webp",
         "category": "client-video",
         "title": "Blonde client look · clip",
         "alt": "A supplied screen-recorded clip featuring a blonde client look.",
@@ -542,7 +521,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1043.MOV",
         "file": "images/videos/blonde-client-mirror-look.mp4",
-        "poster": "images/clients/client-honey-blonde-waves-03.webp",
+        "poster": "images/clients/client-honey-blonde-waves-04.webp",
         "category": "client-video",
         "title": "Blonde waves · mirror look",
         "alt": "A client mirror video showing a finished blonde-wave look.",
@@ -551,7 +530,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1203.MP4",
         "file": "images/videos/dark-loose-wave-demo-01.mp4",
-        "poster": "images/textures/deep-wave-wig-detail-02.webp",
+        "poster": "images/textures/bodywave-wig-detail-02.webp",
         "category": "texture-video",
         "title": "Dark loose waves · demo",
         "alt": "A close demonstration of dark loose-wave hair.",
@@ -560,7 +539,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1204.MP4",
         "file": "images/videos/dark-loose-wave-demo-02.mp4",
-        "poster": "images/textures/deep-wave-wig-detail-03.webp",
+        "poster": "images/textures/bodywave-wig-detail-01.webp",
         "category": "texture-video",
         "title": "Dark loose waves · detail",
         "alt": "A second close demonstration of dark loose-wave hair.",
@@ -569,7 +548,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1224.MOV",
         "file": "images/videos/client-dark-wave-salon-look-01.mp4",
-        "poster": "images/clients/client-dark-wave-look-02.webp",
+        "poster": "images/clients/client-dark-wave-look-01.webp",
         "category": "client-video",
         "title": "Dark waves · salon look",
         "alt": "A client salon clip with long dark waves.",
@@ -578,7 +557,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1229.MOV",
         "file": "images/videos/client-dark-wave-salon-look-02.mp4",
-        "poster": "images/clients/client-dark-wave-look-04.jpg",
+        "poster": "images/clients/client-dark-wave-look-02.webp",
         "category": "client-video",
         "title": "Dark waves · salon look",
         "alt": "A second client salon clip with long dark waves.",
@@ -587,7 +566,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1230.MOV",
         "file": "images/videos/client-dark-wave-salon-look-03.mp4",
-        "poster": "images/clients/client-dark-wave-look-05.jpg",
+        "poster": "images/clients/client-dark-wave-look-04.jpg",
         "category": "client-video",
         "title": "Dark waves · salon look",
         "alt": "A third client salon clip with long dark waves.",
@@ -596,7 +575,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1238.MP4",
         "file": "images/videos/salon-styling-moment.mp4",
-        "poster": "images/studio/client-portrait-detail.webp",
+        "poster": "images/clients/client-dark-waves-red-top-01.webp",
         "category": "client-video",
         "title": "Salon styling moment",
         "alt": "A short salon styling moment.",
@@ -605,7 +584,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1240.MP4",
         "file": "images/videos/loose-wave-bundle-display.mp4",
-        "poster": "images/bundles/bodywave-bundle-detail.webp",
+        "poster": "images/bundles/dark-bodywave-bundle-pair.webp",
         "category": "texture-video",
         "title": "Loose waves · bundle display",
         "alt": "A close-up of loose-wave hair being displayed.",
@@ -623,7 +602,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1243.MP4",
         "file": "images/videos/curly-bundle-hand-demo.mp4",
-        "poster": "images/bundles/kinky-curly-bundle-set.webp",
+        "poster": "images/bundles/tight-curl-bundle-set.webp",
         "category": "texture-video",
         "title": "Curly bundles · hand demo",
         "alt": "Curly bundles shown and handled in close-up.",
@@ -632,7 +611,7 @@ window.HOH_IMAGES = {
       {
         "source": "IMG_1249.MP4",
         "file": "images/videos/deep-curly-bundles-demo.mp4",
-        "poster": "images/bundles/tight-curl-bundle-set.webp",
+        "poster": "images/bundles/kinky-curly-bundle-set.webp",
         "category": "texture-video",
         "title": "Deep curls · bundle demo",
         "alt": "Dark curly bundles demonstrated in close-up.",
