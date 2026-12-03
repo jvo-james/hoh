@@ -23,7 +23,7 @@
   const card = (item) => {
     const label = categoryLabel(item.category);
     const media = item.mediaType === 'video'
-      ? `<video controls autoplay muted loop playsinline preload="metadata" aria-label="${safe(item.alt)}" data-gallery-video><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video><span class="media-play"><i class="fa-solid fa-play"></i></span>`
+      ? `<video controls autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${safe(item.alt)}" data-gallery-video><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video>`
       : `<a class="media-card-image" href="${safe(item.file)}" target="_blank" rel="noopener" aria-label="Open full image: ${safe(item.title)}"><img src="${safe(item.file)}" alt="${safe(item.alt)}" loading="lazy" decoding="async"></a>`;
     return `<figure class="media-card ${item.mediaType === 'video' ? 'is-video' : 'is-photo'}" data-media-kind="${item.mediaType}" data-media-category="${safe(item.category)}">${media}<figcaption><span>${label}</span><h2>${safe(item.title)}</h2></figcaption></figure>`;
   };
@@ -33,13 +33,13 @@
     const videoObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target;
-        if (entry.isIntersecting) video.play().catch(() => {});
+        if (entry.isIntersecting) { video.muted = true; video.play().catch((error) => { video.dataset.autoplayBlocked = 'true'; video.dataset.playbackError = error?.name || 'PlaybackError'; }); }
         else video.pause();
       });
     }, { threshold: 0.2 });
     galleryVideos.forEach((video) => videoObserver.observe(video));
   } else {
-    galleryVideos.forEach((video) => video.play().catch(() => {}));
+    galleryVideos.forEach((video) => { video.muted = true; video.play().catch((error) => { video.dataset.autoplayBlocked = 'true'; video.dataset.playbackError = error?.name || 'PlaybackError'; }); });
   }
   const buttons = [...document.querySelectorAll('[data-gallery-filter]')];
   const results = document.querySelector('[data-gallery-results]');
