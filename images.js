@@ -21,9 +21,9 @@ window.HOH_IMAGES = {
     "looseDeepBundles": "images/j1.jpg",
     "kinkyCurly": "images/m1.jpg",
     "auburnBodywaveWig": "images/n1.jpg",
-    "looseWaveBundles": "images/o.mp4",
-    "afroKinkyWig": "images/p.mp4",
-    "deepWaveBundles": "images/q.mp4"
+    "looseWaveBundles": "images/o.MP4",
+    "afroKinkyWig": "images/p.MP4",
+    "deepWaveBundles": "images/q.MP4"
   },
   "productGalleries": {
     "bodywave-frontal-unit": {
@@ -31,7 +31,7 @@ window.HOH_IMAGES = {
       "thumbnails": [
         "images/a2.jpg",
         "images/a3.jpg",
-        "images/a4.mp4"
+        "images/a4.MOV"
       ]
     },
     "straight-sew-in-look": {
@@ -43,21 +43,21 @@ window.HOH_IMAGES = {
         "images/b5.jpg",
         "images/b6.jpg",
         "images/b7.jpg",
-        "images/b8.mp4"
+        "images/b8.MP4"
       ]
     },
     "chestnut-straight-wig": {
       "main": "images/c1.jpg",
       "thumbnails": [
-        "images/c2.mp4"
+        "images/c2.MP4"
       ]
     },
     "deep-curly-wig": {
       "main": "images/d1.jpg",
       "thumbnails": [
         "images/d2.jpg",
-        "images/d3.mp4",
-        "images/d4.mp4"
+        "images/d3.MP4",
+        "images/d4.MP4"
       ]
     },
     "loose-deep-wave-wig": {
@@ -67,8 +67,8 @@ window.HOH_IMAGES = {
         "images/e3.jpg",
         "images/e4.jpg",
         "images/e5.jpg",
-        "images/e6.mp4",
-        "images/e7.mp4"
+        "images/e6.MP4",
+        "images/e7.MP4"
       ]
     },
     "blonde-ombre-wig": {
@@ -77,8 +77,7 @@ window.HOH_IMAGES = {
         "images/f2.jpg",
         "images/f3.jpg",
         "images/f4.jpg",
-        "images/f5.jpg",
-        "images/f6.mp4"
+        "images/f5.jpg"
       ]
     },
     "loose-wave-frontal-unit": {
@@ -86,10 +85,10 @@ window.HOH_IMAGES = {
       "thumbnails": [
         "images/g2.jpg",
         "images/g3.jpg",
-        "images/g4.mp4",
-        "images/g5.mp4",
-        "images/g6.mp4",
-        "images/g7.mp4"
+        "images/g4.MOV",
+        "images/g5.MOV",
+        "images/g6.MP4",
+        "images/g7.MOV"
       ]
     },
     "italian-curly-bundles": {
@@ -102,8 +101,8 @@ window.HOH_IMAGES = {
       "main": "images/i1.jpg",
       "thumbnails": [
         "images/i2.jpg",
-        "images/i3.mp4",
-        "images/i4.mp4"
+        "images/i3.MP4",
+        "images/i4.MP4"
       ]
     },
     "loose-deep-wave-bundles": {
@@ -118,73 +117,70 @@ window.HOH_IMAGES = {
       "main": "images/m1.jpg",
       "thumbnails": [
         "images/m2.jpg",
-        "images/m3.mp4"
+        "images/m3.MP4"
       ]
     },
     "auburn-bodywave-wig": {
       "main": "images/n1.jpg",
       "thumbnails": [
-        "images/n2.mp4"
+        "images/n2.MP4"
       ]
     },
     "loose-wave-bundles": {
-      "main": "images/o.mp4",
+      "main": "images/o.MP4",
       "thumbnails": []
     },
     "afro-kinky-wig": {
-      "main": "images/p.mp4",
+      "main": "images/p.MP4",
       "thumbnails": []
     },
     "deep-wave-bundles": {
-      "main": "images/q.mp4",
+      "main": "images/q.MP4",
       "thumbnails": []
     }
   },
   "videos": {
     "bodywaveFrontalUnit": [
-      "images/a4.mp4"
+      "images/a4.MOV"
     ],
     "straightSewInLook": [
-      "images/b8.mp4"
+      "images/b8.MP4"
     ],
     "chestnutStraightWig": [
-      "images/c2.mp4"
+      "images/c2.MP4"
     ],
     "deepCurlyWig": [
-      "images/d3.mp4",
-      "images/d4.mp4"
+      "images/d3.MP4",
+      "images/d4.MP4"
     ],
     "looseDeepWaveWig": [
-      "images/e6.mp4",
-      "images/e7.mp4"
-    ],
-    "blondeOmbreWig": [
-      "images/f6.mp4"
+      "images/e6.MP4",
+      "images/e7.MP4"
     ],
     "looseWaveFrontalUnit": [
-      "images/g4.mp4",
-      "images/g5.mp4",
-      "images/g6.mp4",
-      "images/g7.mp4"
+      "images/g4.MOV",
+      "images/g5.MOV",
+      "images/g6.MP4",
+      "images/g7.MOV"
     ],
     "bodywaveBundles": [
-      "images/i3.mp4",
-      "images/i4.mp4"
+      "images/i3.MP4",
+      "images/i4.MP4"
     ],
     "kinkyCurlyWig": [
-      "images/m3.mp4"
+      "images/m3.MP4"
     ],
     "auburnBodywaveWig": [
-      "images/n2.mp4"
+      "images/n2.MP4"
     ],
     "looseWaveBundles": [
-      "images/o.mp4"
+      "images/o.MP4"
     ],
     "afroKinkyWig": [
-      "images/p.mp4"
+      "images/p.MP4"
     ],
     "deepWaveBundles": [
-      "images/q.mp4"
+      "images/q.MP4"
     ]
   },
   "looks": {
@@ -193,7 +189,7 @@ window.HOH_IMAGES = {
       "images/a1.jpg",
       "images/a2.jpg",
       "images/a3.jpg",
-      "images/a4.mp4"
+      "images/a4.MOV"
     ],
     "straight": "images/b1.jpg",
     "straightGallery": [
@@ -204,7 +200,7 @@ window.HOH_IMAGES = {
       "images/b5.jpg",
       "images/b6.jpg",
       "images/b7.jpg",
-      "images/b8.mp4"
+      "images/b8.MP4"
     ],
     "blonde": "images/f1.jpg",
     "blondeGallery": [
@@ -212,18 +208,17 @@ window.HOH_IMAGES = {
       "images/f2.jpg",
       "images/f3.jpg",
       "images/f4.jpg",
-      "images/f5.jpg",
-      "images/f6.mp4"
+      "images/f5.jpg"
     ],
     "looseWave": "images/g1.jpg",
     "looseWaveGallery": [
       "images/g1.jpg",
       "images/g2.jpg",
       "images/g3.jpg",
-      "images/g4.mp4",
-      "images/g5.mp4",
-      "images/g6.mp4",
-      "images/g7.mp4"
+      "images/g4.MOV",
+      "images/g5.MOV",
+      "images/g6.MP4",
+      "images/g7.MOV"
     ]
   },
   "gallery": {
@@ -491,7 +486,7 @@ window.HOH_IMAGES = {
     "videos": [
       {
         "source": "a4.MOV",
-        "file": "images/a4.mp4",
+        "file": "images/a4.MOV",
         "poster": "images/a1.jpg",
         "category": "client-video",
         "title": "Bodywave frontal unit · client video",
@@ -500,7 +495,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b8.MP4",
-        "file": "images/b8.mp4",
+        "file": "images/b8.MP4",
         "poster": "images/b1.jpg",
         "category": "texture-video",
         "title": "Straight hair · movement video",
@@ -509,7 +504,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "c2.MP4",
-        "file": "images/c2.mp4",
+        "file": "images/c2.MP4",
         "poster": "images/c1.jpg",
         "category": "texture-video",
         "title": "Chestnut straight hair · movement video",
@@ -527,7 +522,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "d4.MP4",
-        "file": "images/d4.mp4",
+        "file": "images/d4.MP4",
         "poster": "images/d1.jpg",
         "category": "texture-video",
         "title": "Deep curly texture · detail video",
@@ -536,7 +531,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "e6.MP4",
-        "file": "images/e6.mp4",
+        "file": "images/e6.MP4",
         "poster": "images/e1.jpg",
         "category": "texture-video",
         "title": "Loose deep wave · movement video",
@@ -545,7 +540,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "e7.MP4",
-        "file": "images/e7.mp4",
+        "file": "images/e7.MP4",
         "poster": "images/e1.jpg",
         "category": "texture-video",
         "title": "Loose deep wave · detail video",
@@ -554,7 +549,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "f6.MOV",
-        "file": "images/f6.mp4",
+        "file": "images/f6.MOV",
         "poster": "images/f1.jpg",
         "category": "client-video",
         "title": "Blonde ombre · client video",
@@ -563,7 +558,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "g4.MOV",
-        "file": "images/g4.mp4",
+        "file": "images/g4.MOV",
         "poster": "images/g1.jpg",
         "category": "client-video",
         "title": "Loose wave install · client video",
@@ -572,7 +567,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "g5.MOV",
-        "file": "images/g5.mp4",
+        "file": "images/g5.MOV",
         "poster": "images/g1.jpg",
         "category": "client-video",
         "title": "Loose wave install · client video",
@@ -581,7 +576,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "g6.MP4",
-        "file": "images/g6.mp4",
+        "file": "images/g6.MP4",
         "poster": "images/g1.jpg",
         "category": "client-video",
         "title": "Loose wave install · styling video",
@@ -590,7 +585,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "g7.MOV",
-        "file": "images/g7.mp4",
+        "file": "images/g7.MOV",
         "poster": "images/g1.jpg",
         "category": "client-video",
         "title": "Loose wave install · client video",
@@ -599,7 +594,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "i3.MP4",
-        "file": "images/i3.mp4",
+        "file": "images/i3.MP4",
         "poster": "images/i1.jpg",
         "category": "bundle-video",
         "title": "Bodywave bundles · movement video",
@@ -608,7 +603,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "i4.MP4",
-        "file": "images/i4.mp4",
+        "file": "images/i4.MP4",
         "poster": "images/i1.jpg",
         "category": "bundle-video",
         "title": "Bodywave bundles · detail video",
@@ -617,7 +612,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "m3.MP4",
-        "file": "images/m3.mp4",
+        "file": "images/m3.MP4",
         "poster": "images/m1.jpg",
         "category": "texture-video",
         "title": "Kinky curly wig · texture video",
@@ -626,7 +621,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "n2.MP4",
-        "file": "images/n2.mp4",
+        "file": "images/n2.MP4",
         "poster": "images/n1.jpg",
         "category": "texture-video",
         "title": "Auburn bodywave · movement video",
@@ -635,7 +630,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "o.MP4",
-        "file": "images/o.mp4",
+        "file": "images/o.MP4",
         "poster": "",
         "category": "bundle-video",
         "title": "Loose wave bundles · texture video",
@@ -644,7 +639,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "p.MP4",
-        "file": "images/p.mp4",
+        "file": "images/p.MP4",
         "poster": "",
         "category": "texture-video",
         "title": "Afro kinky wig · texture video",
@@ -653,7 +648,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "q.MP4",
-        "file": "images/q.mp4",
+        "file": "images/q.MP4",
         "poster": "",
         "category": "bundle-video",
         "title": "Deep wave bundles · texture video",
