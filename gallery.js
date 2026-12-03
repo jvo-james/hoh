@@ -29,17 +29,38 @@
   };
   grid.innerHTML = all.map(card).join('');
   const galleryVideos = [...grid.querySelectorAll('video[data-gallery-video]')];
+  const playGalleryVideo = (video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    const playback = video.play();
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch((error) => {
+        // Controls are already visible; this records the browser's autoplay
+        // decision without replacing the actual video with a still image.
+        video.dataset.autoplayBlocked = 'true';
+        video.dataset.playbackError = error?.name || 'PlaybackError';
+      });
+    }
+  };
+  galleryVideos.forEach((video) => {
+    video.addEventListener('error', () => {
+      video.dataset.videoState = 'error';
+      video.dataset.playbackError = video.error?.code || 'MediaError';
+    });
+    video.addEventListener('loadeddata', () => { video.dataset.videoState = 'ready'; });
+  });
   if ('IntersectionObserver' in window) {
     const videoObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const video = entry.target;
-        if (entry.isIntersecting) { video.muted = true; video.play().catch((error) => { video.dataset.autoplayBlocked = 'true'; video.dataset.playbackError = error?.name || 'PlaybackError'; }); }
+        if (entry.isIntersecting) playGalleryVideo(video);
         else video.pause();
       });
     }, { threshold: 0.2 });
     galleryVideos.forEach((video) => videoObserver.observe(video));
   } else {
-    galleryVideos.forEach((video) => { video.muted = true; video.play().catch((error) => { video.dataset.autoplayBlocked = 'true'; video.dataset.playbackError = error?.name || 'PlaybackError'; }); });
+    galleryVideos.forEach(playGalleryVideo);
   }
   const buttons = [...document.querySelectorAll('[data-gallery-filter]')];
   const results = document.querySelector('[data-gallery-results]');

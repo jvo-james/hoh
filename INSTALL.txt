@@ -1,0 +1,11 @@
+HOUSE OF HAIR — VIDEO PLAYBACK FIX
+
+Extract the contents of this ZIP directly into the hoh-main project folder and allow the files to overwrite when prompted.
+
+The patch restores the full storefront script, keeps the gallery script separate, fixes the media map, restores the storefront video styles and adds the 18 converted videos at the exact paths used by images.js.
+
+The website uses the converted files in images/*.mp4. The original uppercase .MOV/.MP4 source files may remain in the images folder; the site does not reference them.
+
+The latest uploaded repo did not contain an f6 video, so that one dangling reference has been removed. The blonde wig gallery continues to use its available product photos.
+
+No video poster images are used.

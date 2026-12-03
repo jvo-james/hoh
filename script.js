@@ -1,65 +1,782 @@
+/* House of Hair storefront interactions and catalogue data. */
 (() => {
   'use strict';
-  const library = window.HOH_IMAGES?.gallery || { photos: [], videos: [] };
-  const grid = document.querySelector('[data-gallery-grid]');
-  if (!grid) return;
-  const photos = (library.photos || []).map((item) => ({ ...item, mediaType: 'photo' }));
-  const videos = (library.videos || []).map((item) => ({ ...item, mediaType: 'video' }));
-  const all = [...photos, ...videos];
-  const categoryLabel = (category) => ({
-    client: 'CLIENT LOOK', texture: 'WIG / TEXTURE', bundles: 'BUNDLES', colour: 'COLOUR RANGE', studio: 'STUDIO MOMENT',
-    'client-video': 'CLIENT VIDEO', 'texture-video': 'TEXTURE VIDEO', 'bundle-video': 'BUNDLE VIDEO'
-  }[category] || 'HOUSE MEDIA');
-  const filterMatches = (item, filter) => {
-    if (filter === 'all') return true;
-    if (filter === 'videos') return item.mediaType === 'video';
-    if (filter === 'client') return item.category === 'client' || item.category === 'client-video';
-    if (filter === 'texture') return item.category === 'texture' || item.category === 'texture-video';
-    if (filter === 'bundles') return item.category === 'bundles' || item.category === 'colour' || item.category === 'bundle-video';
-    if (filter === 'studio') return item.category === 'studio';
-    return true;
-  };
-  const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-  const card = (item) => {
-    const label = categoryLabel(item.category);
-    const media = item.mediaType === 'video'
-      ? `<video controls autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${safe(item.alt)}" data-gallery-video><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video>`
-      : `<a class="media-card-image" href="${safe(item.file)}" target="_blank" rel="noopener" aria-label="Open full image: ${safe(item.title)}"><img src="${safe(item.file)}" alt="${safe(item.alt)}" loading="lazy" decoding="async"></a>`;
-    return `<figure class="media-card ${item.mediaType === 'video' ? 'is-video' : 'is-photo'}" data-media-kind="${item.mediaType}" data-media-category="${safe(item.category)}">${media}<figcaption><span>${label}</span><h2>${safe(item.title)}</h2></figcaption></figure>`;
-  };
-  grid.innerHTML = all.map(card).join('');
-  const galleryVideos = [...grid.querySelectorAll('video[data-gallery-video]')];
-  if ('IntersectionObserver' in window) {
-    const videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const video = entry.target;
-        if (entry.isIntersecting) { video.muted = true; video.play().catch((error) => { video.dataset.autoplayBlocked = 'true'; video.dataset.playbackError = error?.name || 'PlaybackError'; }); }
-        else video.pause();
-      });
-    }, { threshold: 0.2 });
-    galleryVideos.forEach((video) => videoObserver.observe(video));
-  } else {
-    galleryVideos.forEach((video) => { video.muted = true; video.play().catch((error) => { video.dataset.autoplayBlocked = 'true'; video.dataset.playbackError = error?.name || 'PlaybackError'; }); });
+
+  const IMAGE_MAP = window.HOH_IMAGES || {};
+  const CART_KEY = 'houseOfHairCartV1';
+  const money = (amount) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(amount) || 0);
+
+
+  const productLengths = ['14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'];
+  const densityValues = ['180%', '200%', '250%', '300%', '350%'];
+  const laceValues = ['2×6', '5×5', '13×4', '13×6'];
+  const wigOptions = (length = '24 inch', density = '250%', lace = '13×6') => [
+    { label: 'Lace size', hint: 'Choose your lace size', values: laceValues, selected: lace },
+    { label: 'Length', hint: 'Choose your length', values: productLengths, selected: length },
+    { label: 'Density', hint: 'Choose how full you want your unit', values: densityValues, selected: density }
+  ];
+  const bundleOptions = (length = '22 inch', count = '3 bundles', shades = null) => [
+    { label: 'Length', hint: 'Choose your bundle length', values: productLengths, selected: length },
+    { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['2 bundles', '3 bundles', '4 bundles'], selected: count },
+    ...(shades ? [{ label: 'Shade', hint: 'Choose your colour', values: shades, selected: shades[0] }] : [])
+  ];
+
+  const products = [
+    {
+      id: 'bodywave-frontal-unit', name: 'Bodywave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client favourite', meta: '30 inch · 300 density · 13×6',
+      subtitle: 'Soft, flowing body waves with a full finish.',
+      description: 'A long bodywave unit with the smooth, brushed-out movement shown in the photos. Choose your lace size, length and density to make the look your own.',
+      options: wigOptions('30 inch', '300%', '13×6'),
+      what: 'One bodywave wig unit in the lace size, length and density you select.',
+      hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
+      care: 'Detangle gently from the ends upward. Use heat protection when styling and store the unit carefully between wears.'
+    },
+    {
+      id: 'straight-sew-in-look', name: 'Straight Hair Sew-In Look', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Client look', meta: '3 bundles · 26 inch · closure options',
+      subtitle: 'A sleek, long straight finish.',
+      description: 'A straight sew-in look with a smooth, natural finish. Select your bundle length, bundle count and closure size for the style you have in mind.',
+      options: [
+        { label: 'Length', hint: 'Choose your bundle length', values: productLengths, selected: '26 inch' },
+        { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['2 bundles', '3 bundles', '4 bundles'], selected: '3 bundles' },
+        { label: 'Closure size', hint: 'Choose your closure', values: ['2×6', '5×5', '13×4', '13×6'], selected: '2×6' }
+      ],
+      what: 'Straight hair bundles in the length and quantity you select. A closure can be selected above.',
+      hairOnly: 'Hair only. Installation and styling are not included.',
+      care: 'Wrap or tie the hair before bed, brush gently and use heat protection when styling.'
+    },
+    {
+      id: 'chestnut-straight-wig', name: 'Chestnut Straight Wig', category: 'Wigs', categories: ['wigs', 'color'], price: 150, priceLabel: 'Units from $150', badge: 'New look', meta: 'Warm chestnut brown · straight finish',
+      subtitle: 'A rich brown shade with a smooth, straight finish.',
+      description: 'A sleek, chestnut-toned unit with long, smooth lengths. Choose the lace size, length and density that suit your look.',
+      options: wigOptions('24 inch', '250%', '13×6'),
+      what: 'One chestnut straight wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Keep the lengths smooth with gentle brushing and heat protection. Store the unit away from direct sunlight.'
+    },
+    {
+      id: 'deep-curly-wig', name: 'Deep Curly Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Defined texture', meta: 'Deep curl pattern · customizable fullness',
+      subtitle: 'Full curls with plenty of texture.',
+      description: 'A full curly unit with a defined, textured pattern. Select your lace size, length and density to get the amount of volume you prefer.',
+      options: wigOptions('24 inch', '250%', '13×6'),
+      what: 'One deep curly wig unit in the lace size, length and density selected above.',
+      hairOnly: 'The unit is supplied on its own. Installation and styling are not included.',
+      care: 'Separate curls gently with your fingers, refresh with water and a light leave-in product, and avoid brushing the hair dry.'
+    },
+    {
+      id: 'loose-deep-wave-wig', name: 'Loose Deep Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Soft waves', meta: 'Loose deep wave · choose length & density',
+      subtitle: 'Defined waves that keep their shape.',
+      description: 'A loose deep wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.',
+      options: wigOptions('26 inch', '250%', '13×6'),
+      what: 'One loose deep wave wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.'
+    },
+    {
+      id: 'blonde-ombre-wig', name: 'Blonde Ombre Wig', category: 'Colour', categories: ['color', 'wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: '26 inch · 13×6 · 300 density',
+      subtitle: 'Warm blonde lengths with darker roots.',
+      description: 'A blonde ombre unit with darker roots and warm, flowing lengths. Choose the lace size, length and density for your preferred finish.',
+      options: wigOptions('26 inch', '300%', '13×6'),
+      what: 'One blonde ombre wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Use colour-safe shampoo and conditioner, keep heat to a moderate setting and protect the lighter lengths from excessive sun exposure.'
+    },
+    {
+      id: 'loose-wave-frontal-unit', name: 'Loose Wave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: 'Full loose waves · lace, length & density options',
+      subtitle: 'Long, voluminous waves with a soft finish.',
+      description: 'A full loose-wave look shown on a client. Choose your lace size, length and density to create a finish that feels right for you.',
+      options: wigOptions('26 inch', '250%', '13×6'),
+      what: 'One loose wave wig unit in the lace size, length and density selected above.',
+      hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
+      care: 'Brush gently from the ends upward and use heat protection. Refresh the wave pattern with a little water and leave-in conditioner.'
+    },
+    {
+      id: 'italian-curly-bundles', name: 'Italian Curly Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Defined curls', meta: 'Curly texture · choose length & bundle count',
+      subtitle: 'A defined curl pattern with natural volume.',
+      description: 'Curly bundles with a full, textured finish. Choose the length and number of bundles you need for your style.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Curly hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Installation is not included; take them to your stylist.',
+      care: 'Use your fingers to separate the curls. Refresh with water and leave-in conditioner, and allow the hair to dry fully before storing.'
+    },
+    {
+      id: 'bodywave-bundles', name: 'Bodywave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Soft body wave', meta: 'Bodywave texture · choose length & bundle count',
+      subtitle: 'Smooth body waves with an easy, polished finish.',
+      description: 'Bodywave bundles with a soft S-shaped pattern. Select your length and bundle count to build the set you need.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Bodywave hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Styling and installation are not included.',
+      care: 'Detangle gently and use heat protection when styling. Wrap or store the hair when you are not wearing it.'
+    },
+    {
+      id: 'loose-deep-wave-bundles', name: 'Loose Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Colour options', meta: 'Loose deep wave · natural and warm shades',
+      subtitle: 'Loose, defined waves in a range of shades.',
+      description: 'Loose deep wave bundles shown in several tones. Choose your length, bundle count and preferred shade.',
+      options: bundleOptions('22 inch', '3 bundles', ['Natural Black', 'Dark Brown', 'Warm Brown', 'Honey Blonde']),
+      what: 'Loose deep wave bundles in the length, quantity and shade selected above.',
+      hairOnly: 'Bundles only. Styling and installation are not included.',
+      care: 'Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern. Use colour-safe products on lighter shades.'
+    },
+    {
+      id: 'kinky-curly-wig', name: 'Kinky Curly Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Natural texture', meta: 'Dense kinky curls · lace, length & density options',
+      subtitle: 'A full, natural-looking kinky curl pattern.',
+      description: 'A dense kinky-curly unit with tight, defined texture. Choose your lace size, length and density for the amount of fullness you prefer.',
+      options: wigOptions('22 inch', '250%', '13×6'),
+      what: 'One kinky curly wig unit in the lace size, length and density selected above.',
+      hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
+      care: 'Work through the curls gently with your fingers. Refresh with water and leave-in conditioner, and avoid heavy brushing.'
+    },
+    {
+      id: 'auburn-bodywave-wig', name: 'Auburn Bodywave Wig', category: 'Colour', categories: ['color', 'wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Warm tone', meta: 'Auburn brown · bodywave texture',
+      subtitle: 'A warm brown tone with soft body waves.',
+      description: 'A rich auburn-brown unit with a smooth bodywave pattern. Choose the lace size, length and density that suit your style.',
+      options: wigOptions('24 inch', '250%', '13×6'),
+      what: 'One auburn bodywave wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Use colour-safe products, detangle gently and apply heat protection before styling.'
+    },
+    {
+      id: 'loose-wave-bundles', name: 'Loose Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Soft wave', meta: 'Loose wave texture · choose length & bundle count',
+      subtitle: 'Soft, flowing waves with natural movement.',
+      description: 'Loose wave bundles shown in a close-up texture video. Choose your length and bundle count for your install.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Loose wave hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Installation is not included.',
+      care: 'Brush gently from the ends upward and use a light leave-in product to maintain the wave pattern.'
+    },
+    {
+      id: 'afro-kinky-wig', name: 'Afro Kinky Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Coily texture', meta: 'Full afro-kinky texture · choose length & density',
+      subtitle: 'A full, tightly coiled natural texture.',
+      description: 'An afro-kinky unit shown in a video close-up. Choose your lace size, length and density to shape the look you want.',
+      options: wigOptions('18 inch', '250%', '13×6'),
+      what: 'One afro-kinky wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Separate gently with your fingers, moisturize as needed and avoid brushing the hair dry.'
+    },
+    {
+      id: 'deep-wave-bundles', name: 'Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Defined waves', meta: 'Deep wave texture · choose length & bundle count',
+      subtitle: 'A deep wave pattern with plenty of definition.',
+      description: 'Deep wave bundles shown in a close-up movement video. Choose the length and bundle count for your style.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Deep wave hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Installation is not included.',
+      care: 'Detangle carefully from the ends upward and refresh with water and leave-in conditioner.'
+    }
+  ];
+
+  const clientLooks = [
+    { title: 'Bodywave Frontal Unit', label: '30 inch · 300 density · 13×6', gallery: 'looks.bodywaveGallery', product: 'bodywave-frontal-unit' },
+    { title: 'Straight Hair Sew-In', label: 'Three bundles · 26 inch', gallery: 'looks.straightGallery', product: 'straight-sew-in-look' },
+    { title: 'Blonde Ombre Wig', label: '26 inch · 13×6 · 300 density', gallery: 'looks.blondeGallery', product: 'blonde-ombre-wig' },
+    { title: 'Loose Wave Frontal Unit', label: 'Full loose waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' }
+  ];
+
+  function getImage(path) {
+    return path.split('.').reduce((value, key) => value && value[key], IMAGE_MAP) || '';
   }
-  const buttons = [...document.querySelectorAll('[data-gallery-filter]')];
-  const results = document.querySelector('[data-gallery-results]');
-  const total = document.querySelector('[data-gallery-total]');
-  if (total) total.textContent = `${photos.length} photos · ${videos.length} videos`;
-  const update = (filter) => {
-    let count = 0;
-    grid.querySelectorAll('.media-card').forEach((node, index) => {
-      const item = all[index];
-      const visible = filterMatches(item, filter);
-      node.hidden = !visible;
-      if (visible) count++;
+
+  // Product gallery images are managed together in images.js.
+  function getProductGalleryConfig(product) {
+    return IMAGE_MAP.productGalleries?.[product.id] || {};
+  }
+
+  function getProductMainMedia(product) {
+    return getProductGalleryConfig(product).main || '';
+  }
+
+  function getProductGallery(product) {
+    const config = getProductGalleryConfig(product);
+    const main = config.main || '';
+    const thumbnails = Array.isArray(config.thumbnails) ? config.thumbnails : [];
+    // The main image is also the first selectable thumbnail.
+    return [main, ...thumbnails].filter(Boolean);
+  }
+
+  function fillImages() {
+    document.querySelectorAll('img[data-image]').forEach((img) => {
+      const src = getImage(img.dataset.image);
+      if (src) { img.src = src; img.decoding = 'async'; if (img.classList.contains('hero-image')) img.fetchPriority = 'high'; }
     });
-    buttons.forEach((button) => {
-      const active = button.dataset.galleryFilter === filter;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', String(active));
+  }
+
+  function productById(id) {
+    return products.find((item) => item.id === id) || products[0];
+  }
+
+  function optionText(options) {
+    return Object.entries(options || {}).map(([key, value]) => `${key}: ${value}`).join(' · ');
+  }
+
+  function defaultOptions(product) {
+    const result = {};
+    (product.options || []).forEach((group) => { result[group.label] = group.selected || group.values[0]; });
+    return result;
+  }
+
+  function readCart() {
+    try {
+      const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      return Array.isArray(cart) ? cart : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveCart(cart) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (error) { showToast('Your browser could not save this bag.'); }
+    renderCart();
+  }
+
+  function addToCart(product, quantity = 1, options = defaultOptions(product)) {
+    const cart = readCart();
+    const signature = `${product.id}|${optionText(options)}`;
+    const existing = cart.find((line) => line.signature === signature);
+    if (existing) existing.quantity += quantity;
+    else cart.push({ signature, id: product.id, title: product.name, image: getProductMainMedia(product), price: product.price, priceLabel: product.priceLabel, options, quantity });
+    saveCart(cart);
+    openCart();
+    showToast('Added to your bag');
+  }
+
+  function renderCart() {
+    const cart = readCart();
+    const count = cart.reduce((total, line) => total + line.quantity, 0);
+    document.querySelectorAll('.cart-count').forEach((node) => { node.textContent = count; });
+    const itemsContainer = document.querySelector('[data-cart-items]');
+    const totalNode = document.querySelector('[data-cart-total]');
+    if (!itemsContainer || !totalNode) return;
+    if (!cart.length) {
+      itemsContainer.innerHTML = '<div class="cart-empty">Your bag is empty for now.</div>';
+      totalNode.textContent = money(0);
+      return;
+    }
+    itemsContainer.innerHTML = cart.map((line, index) => `
+      <div class="cart-line">
+        ${mediaPreviewMarkup(line.image || '', line.title, 'cart-line-media')}
+        <div><h3>${escapeHtml(line.title)}</h3><p>${escapeHtml(optionText(line.options) || 'Standard selection')}</p><p>Qty ${line.quantity}</p><strong>${money(line.price * line.quantity)}</strong></div>
+        <button class="cart-remove" type="button" data-remove-cart="${index}" aria-label="Remove ${escapeHtml(line.title)}"><i class="fa-regular fa-trash-can"></i></button>
+      </div>`).join('');
+    totalNode.textContent = money(cart.reduce((total, line) => total + line.price * line.quantity, 0));
+    activateInlineVideos(itemsContainer);
+  }
+
+  function openCart() {
+    const drawer = document.querySelector('[data-cart-drawer]');
+    const scrim = document.querySelector('[data-drawer-scrim]');
+    if (!drawer || !scrim) return;
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    scrim.classList.add('is-open');
+    document.body.classList.add('drawer-open');
+  }
+
+  function closeCart() {
+    const drawer = document.querySelector('[data-cart-drawer]');
+    const scrim = document.querySelector('[data-drawer-scrim]');
+    if (!drawer || !scrim) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    scrim.classList.remove('is-open');
+    document.body.classList.remove('drawer-open');
+  }
+
+  let toastTimeout;
+  function showToast(message) {
+    const toast = document.querySelector('[data-toast]');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  }
+
+  function isVideoUrl(src) {
+    return /\.(mp4|webm|ogg|mov|m4v)(?:\?.*)?$/i.test(String(src || ''));
+  }
+
+  function mediaPreviewMarkup(src, title, className = '') {
+    if (isVideoUrl(src)) {
+      return `<video class="${escapeHtml(className)}" src="${escapeHtml(src)}" muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video" data-inline-video></video>`;
+    }
+    return `<img class="${escapeHtml(className)}" src="${escapeHtml(src || 'images/logo.webp')}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">`;
+  }
+
+  function galleryMediaMarkup(src, title, index) {
+    if (isVideoUrl(src)) {
+      return `<video src="${escapeHtml(src)}" muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video ${index + 1}" data-inline-video></video>`;
+    }
+    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)} photo ${index + 1}" loading="lazy" decoding="async">`;
+  }
+
+  function cardMarkup(product) {
+    const mainMedia = getProductMainMedia(product);
+    return `<article class="product-card">
+      <a class="product-card-media" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
+        ${mediaPreviewMarkup(mainMedia, product.name)}
+      </a>
+      <button class="product-quick-add" type="button" data-product-options="${escapeHtml(product.id)}">Choose options <i class="fa-solid fa-arrow-right"></i></button>
+      <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${escapeHtml(product.priceLabel)}</span></div>
+    </article>`;
+  }
+
+  function renderHome() {
+    const homeGrid = document.querySelector('[data-home-products]');
+    if (homeGrid) {
+      const featuredIds = ['loose-deep-wave-wig', 'deep-curly-wig', 'italian-curly-bundles', 'bodywave-bundles'];
+      homeGrid.innerHTML = featuredIds.map((id) => products.find((product) => product.id === id)).filter(Boolean).map(cardMarkup).join('');
+    }
+    const lookTrack = document.querySelector('[data-looks-track]');
+    if (lookTrack) {
+      lookTrack.innerHTML = clientLooks.map((look) => {
+        const gallery = getImage(look.gallery) || [];
+        return `
+        <a class="look-card" href="product.html?id=${encodeURIComponent(look.product)}">
+          <span class="look-card-image" data-look-strip aria-label="Swipe through ${escapeHtml(look.title)} photos">
+            <span class="look-image-slides">${gallery.map((src, imageIndex) => galleryMediaMarkup(src, look.title, imageIndex)).join('')}</span>
+          </span>
+          <span class="look-card-copy"><span><span>CLIENT LOOK</span><h3>${escapeHtml(look.title)}</h3><span>${escapeHtml(look.label)}</span></span><span class="look-card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
+        </a>`;
+      }).join('');
+    }
+  }
+
+  let activeFilter = 'all';
+  function renderShop() {
+    const grid = document.querySelector('[data-shop-products]');
+    if (!grid) return;
+    const params = new URLSearchParams(window.location.search);
+    const queryCategory = params.get('category');
+    if (queryCategory) activeFilter = queryCategory;
+    const filterButtons = [...document.querySelectorAll('[data-filter]')];
+    const sort = document.querySelector('[data-sort]');
+    const emptyState = document.querySelector('[data-empty-state]');
+    const resultsLabel = document.querySelector('[data-results-label]');
+
+    function update() {
+      filterButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.filter === activeFilter));
+      let visible = products.filter((product) => activeFilter === 'all' || product.categories.includes(activeFilter));
+      if (sort?.value === 'name') visible = [...visible].sort((a, b) => a.name.localeCompare(b.name));
+      if (sort?.value === 'price-low') visible = [...visible].sort((a, b) => a.price - b.price);
+      grid.innerHTML = visible.map(cardMarkup).join('');
+      if (resultsLabel) resultsLabel.textContent = `${visible.length} ${visible.length === 1 ? 'piece' : 'pieces'}`;
+      if (emptyState) emptyState.hidden = visible.length !== 0;
+      activateInlineVideos(grid);
+    }
+    filterButtons.forEach((button) => button.addEventListener('click', () => { activeFilter = button.dataset.filter; update(); }));
+    sort?.addEventListener('change', update);
+    document.querySelector('[data-clear-filter]')?.addEventListener('click', () => { activeFilter = 'all'; update(); });
+    update();
+  }
+
+  function renderProduct() {
+    const page = document.querySelector('[data-product-page]');
+    if (!page) return;
+    const params = new URLSearchParams(window.location.search);
+    const product = productById(params.get('id'));
+    document.title = `${product.name} | House of Hair`;
+    const setText = (selector, text) => { const node = page.querySelector(selector); if (node) node.textContent = text; };
+    setText('[data-breadcrumb-name]', product.name);
+    setText('[data-product-category]', product.category.toUpperCase());
+    setText('[data-product-title]', product.name);
+    setText('[data-product-subtitle]', product.subtitle);
+    setText('[data-product-price]', product.priceLabel);
+    setText('[data-product-description]', product.description);
+
+    const mainImage = page.querySelector('[data-product-image]');
+    const mainVideo = page.querySelector('[data-product-video]');
+    const gallery = getProductGallery(product);
+    const setMainMedia = (src) => {
+      if (isVideoUrl(src) && mainVideo && mainImage) {
+        mainImage.hidden = true;
+        mainVideo.hidden = false;
+        mainVideo.src = src;
+        mainVideo.controls = true;
+        mainVideo.playsInline = true;
+        mainVideo.muted = true;
+        mainVideo.autoplay = true;
+        mainVideo.loop = true;
+        mainVideo.load();
+        mainVideo.play().catch(() => {});
+      } else if (mainImage) {
+        if (mainVideo) { mainVideo.pause(); mainVideo.hidden = true; mainVideo.removeAttribute('src'); mainVideo.load(); }
+        mainImage.hidden = false;
+        mainImage.src = src;
+        mainImage.alt = product.name;
+      }
+    };
+    if (gallery[0]) setMainMedia(gallery[0]);
+    const thumbs = page.querySelector('[data-product-thumbs]');
+    if (thumbs) {
+      thumbs.innerHTML = gallery.map((src, index) => `<button type="button" class="product-thumb ${index === 0 ? 'is-active' : ''}" data-gallery-index="${index}" aria-label="View product media ${index + 1}">${isVideoUrl(src) ? `<video src="${escapeHtml(src)}" muted autoplay loop playsinline preload="metadata" data-inline-video></video><span class="thumb-video-label"><i class="fa-solid fa-play"></i></span>` : `<img src="${escapeHtml(src)}" alt="" loading="lazy">`}</button>`).join('');
+      activateInlineVideos(thumbs);
+      thumbs.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-gallery-index]');
+        if (!button) return;
+        const index = Number(button.dataset.galleryIndex);
+        setMainMedia(gallery[index]);
+        thumbs.querySelectorAll('.product-thumb').forEach((thumb) => thumb.classList.toggle('is-active', thumb === button));
+      });
+    }
+
+    const optionsNode = page.querySelector('[data-option-groups]');
+    if (optionsNode) {
+      optionsNode.innerHTML = (product.options || []).map((group, groupIndex) => `
+        <div class="option-group" data-option-group="${groupIndex}">
+          <div class="option-group-head"><strong>${escapeHtml(group.label)}</strong><span>${escapeHtml(group.hint || 'Choose one')}</span></div>
+          <div class="option-values">${group.values.map((value) => `<button type="button" class="option-value ${value === group.selected ? 'is-selected' : ''}" data-option-value="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join('')}</div>
+        </div>`).join('');
+      optionsNode.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-option-value]');
+        if (!button) return;
+        const group = button.closest('[data-option-group]');
+        group.querySelectorAll('.option-value').forEach((option) => option.classList.toggle('is-selected', option === button));
+      });
+    }
+
+    const accordion = page.querySelector('[data-product-accordions]');
+    if (accordion) {
+      accordion.innerHTML = `
+        <details open><summary>What you're buying</summary><p>${escapeHtml(product.what)}</p></details>
+        <details><summary>Styling and installation</summary><p>${escapeHtml(product.hairOnly)}</p></details>
+        <details><summary>Care notes</summary><p>${escapeHtml(product.care)}</p></details>`;
+    }
+
+    let quantity = 1;
+    const quantityNode = page.querySelector('[data-quantity]');
+    page.querySelector('[data-qty-minus]')?.addEventListener('click', () => { quantity = Math.max(1, quantity - 1); quantityNode.textContent = quantity; });
+    page.querySelector('[data-qty-plus]')?.addEventListener('click', () => { quantity = Math.min(20, quantity + 1); quantityNode.textContent = quantity; });
+    page.querySelector('[data-add-product]')?.addEventListener('click', () => {
+      const chosen = {};
+      let missingGroup = null;
+      optionsNode?.querySelectorAll('[data-option-group]').forEach((group, index) => {
+        const selection = group.querySelector('.option-value.is-selected');
+        if (selection && product.options[index]) chosen[product.options[index].label] = selection.dataset.optionValue;
+        else if (product.options[index] && !missingGroup) missingGroup = group;
+      });
+      if (missingGroup) {
+        showToast(`Choose ${product.options[Number(missingGroup.dataset.optionGroup)].label.toLowerCase()} first`);
+        missingGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      addToCart(product, quantity, chosen);
     });
-    if (results) results.textContent = filter === 'all' ? `Showing all ${count} media items` : `Showing ${count} ${count === 1 ? 'item' : 'items'}`;
-  };
-  buttons.forEach((button) => button.addEventListener('click', () => update(button.dataset.galleryFilter)));
-  update('all');
+
+    const related = page.querySelector('[data-related-products]');
+    if (related) {
+      const matches = products.filter((item) => item.id !== product.id && item.categories.some((category) => product.categories.includes(category))).slice(0, 4);
+      related.innerHTML = matches.map(cardMarkup).join('');
+    }
+  }
+
+  function renderOrderCart() {
+    const summary = document.querySelector('[data-order-summary]');
+    const items = document.querySelector('[data-order-summary-items]');
+    if (!summary || !items) return;
+    const cart = readCart();
+    if (!cart.length) return;
+    summary.hidden = false;
+    items.innerHTML = cart.map((line) => `<p><strong>${escapeHtml(line.title)}</strong><br>${escapeHtml(optionText(line.options))}<br>Qty ${line.quantity} · ${money(line.price * line.quantity)}</p>`).join('');
+  }
+
+  function setupCustomForm() {
+    const form = document.querySelector('[data-custom-form]');
+    if (!form) return;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const fields = [
+        ['Product type', 'productType'], ['Texture', 'texture'], ['Length', 'length'], ['Colour', 'colour'], ['Lace size', 'lace'], ['Density', 'density'], ['Hair type', 'hairType'], ['Quantity', 'quantity'], ['Additional details', 'details']
+      ];
+      const lines = ['HOUSE OF HAIR · CUSTOM ORDER REQUEST', ''];
+      fields.forEach(([label, key]) => { const value = String(data.get(key) || '').trim(); if (value) lines.push(`${label}: ${value}`); });
+      lines.push('', 'CUSTOMER DETAILS');
+      lines.push(`Name: ${String(data.get('name') || '').trim()}`);
+      lines.push(`Email: ${String(data.get('email') || '').trim()}`);
+      lines.push(`Phone / WhatsApp: ${String(data.get('phone') || '').trim()}`);
+      lines.push(`Preferred contact: ${String(data.get('contact') || '').trim()}`);
+      const cart = readCart();
+      if (cart.length) {
+        lines.push('', 'BAG ITEMS');
+        cart.forEach((line) => lines.push(`${line.quantity} × ${line.title} | ${optionText(line.options)} | ${money(line.price * line.quantity)}`));
+      }
+      lines.push('', 'Please confirm availability and the final price.');
+      const output = document.querySelector('[data-request-output]');
+      const success = document.querySelector('[data-request-success]');
+      const layout = document.querySelector('.custom-layout');
+      if (output) output.value = lines.join('\n');
+      if (layout) layout.hidden = true;
+      if (success) { success.hidden = false; success.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      document.querySelector('[data-copy-request]')?.focus();
+    });
+    document.querySelector('[data-copy-request]')?.addEventListener('click', async () => {
+      const output = document.querySelector('[data-request-output]');
+      if (!output) return;
+      try {
+        await navigator.clipboard.writeText(output.value);
+        showToast('Order request copied');
+      } catch (error) {
+        output.focus(); output.select();
+        showToast('Select and copy your order request');
+      }
+    });
+  }
+
+
+  function renderCheckout() {
+    const page = document.querySelector('[data-checkout-page]');
+    if (!page) return;
+    const cart = readCart();
+    const layout = page.querySelector('[data-checkout-layout]');
+    const empty = page.querySelector('[data-checkout-empty]');
+    if (!cart.length) {
+      if (layout) layout.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (layout) layout.hidden = false;
+    if (empty) empty.hidden = true;
+
+    const itemsNode = page.querySelector('[data-checkout-items]');
+    const countNode = page.querySelector('[data-checkout-count]');
+    const subtotalNode = page.querySelector('[data-checkout-subtotal]');
+    const totalNode = page.querySelector('[data-checkout-total]');
+    const subtotal = cart.reduce((sum, line) => sum + (Number(line.price) || 0) * (Number(line.quantity) || 0), 0);
+    const count = cart.reduce((sum, line) => sum + (Number(line.quantity) || 0), 0);
+    if (countNode) countNode.textContent = count;
+    if (subtotalNode) subtotalNode.textContent = money(subtotal);
+    if (totalNode) totalNode.textContent = money(subtotal);
+    if (itemsNode) {
+      itemsNode.innerHTML = cart.map((line) => `
+        <article class="checkout-item">
+          ${mediaPreviewMarkup(line.image || '', line.title, 'checkout-item-media')}
+          <div class="checkout-item-copy"><strong>${escapeHtml(line.title)}</strong><span>${escapeHtml(optionText(line.options) || 'Standard selection')}</span><span>Qty ${Number(line.quantity) || 1}</span></div>
+          <strong class="checkout-item-price">${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}</strong>
+        </article>`).join('');
+    }
+  }
+
+  function setupCheckout() {
+    const form = document.querySelector('[data-checkout-form]');
+    if (!form) return;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const cart = readCart();
+      if (!cart.length) {
+        showToast('Your bag is empty. Add something before checking out.');
+        return;
+      }
+      const data = new FormData(form);
+      const value = (key) => String(data.get(key) || '').trim();
+      const subtotal = cart.reduce((sum, line) => sum + (Number(line.price) || 0) * (Number(line.quantity) || 0), 0);
+      const addressLine = [value('address1'), value('address2')].filter(Boolean).join(', ');
+      const lines = [
+        'HOUSE OF HAIR · ORDER REQUEST',
+        '',
+        'ORDER DETAILS'
+      ];
+      cart.forEach((line) => {
+        lines.push(`${Number(line.quantity) || 1} × ${line.title}`);
+        const options = optionText(line.options);
+        if (options) lines.push(`   ${options}`);
+        lines.push(`   ${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}`);
+      });
+      lines.push('', `Subtotal: ${money(subtotal)}`, 'Shipping: To be confirmed', 'Final total: To be confirmed');
+      lines.push('', 'CUSTOMER DETAILS', `Name: ${value('name')}`, `Email: ${value('email')}`, `Phone: ${value('phone')}`);
+      lines.push('', 'SHIPPING ADDRESS', `Address: ${addressLine}`, `City: ${value('city')}`, `State: ${value('state')}`, `ZIP code: ${value('zip')}`, `Country: ${value('country')}`);
+      if (value('deliveryNotes')) lines.push(`Delivery notes: ${value('deliveryNotes')}`);
+      lines.push('', `SHIPPING PREFERENCE: ${value('shipping') || 'Standard shipping'}`);
+      lines.push('', `PAYMENT PREFERENCE: ${value('payment') || 'Please contact me about payment options'}`);
+      if (value('orderNotes')) lines.push('', `CUSTOMER NOTE: ${value('orderNotes')}`);
+      lines.push('', 'Please confirm product availability, shipping cost and the final total before payment.');
+
+      const output = document.querySelector('[data-checkout-message]');
+      const layout = document.querySelector('[data-checkout-layout]');
+      const steps = document.querySelector('.checkout-steps');
+      const confirmation = document.querySelector('[data-checkout-confirmation]');
+      if (output) output.value = lines.join('\n');
+      if (layout) layout.hidden = true;
+      if (steps) steps.hidden = true;
+      if (confirmation) {
+        confirmation.hidden = false;
+        confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.querySelector('[data-copy-checkout]')?.addEventListener('click', async () => {
+      const output = document.querySelector('[data-checkout-message]');
+      if (!output) return;
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+        await navigator.clipboard.writeText(output.value);
+        showToast('Order details copied');
+      } catch (error) {
+        output.focus();
+        output.select();
+        showToast('Select and copy your order details');
+      }
+    });
+  }
+
+  function setupGlobalInteractions() {
+    document.querySelectorAll('.cart-toggle').forEach((button) => button.addEventListener('click', openCart));
+    document.querySelectorAll('.drawer-close').forEach((button) => button.addEventListener('click', closeCart));
+    document.querySelector('[data-drawer-scrim]')?.addEventListener('click', closeCart);
+    const header = document.querySelector('.site-header');
+    const menu = document.querySelector('.mobile-nav');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuScrim = document.querySelector('[data-menu-scrim]');
+    const closeMenu = () => {
+      if (!menu || !menuToggle) return;
+      menu.classList.remove('is-open');
+      menu.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      header?.classList.remove('menu-open');
+      menuScrim?.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      if (window.scrollY <= 8) header?.classList.remove('is-scrolled', 'is-hidden');
+      else header?.classList.add('is-scrolled');
+    };
+    const openMenu = () => {
+      if (!menu || !menuToggle) return;
+      menu.classList.add('is-open');
+      menu.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      header?.classList.add('menu-open', 'is-scrolled');
+      header?.classList.remove('is-hidden');
+      menuScrim?.classList.add('is-open');
+      document.body.classList.add('menu-open');
+    };
+    menuToggle?.addEventListener('click', () => menu?.classList.contains('is-open') ? closeMenu() : openMenu());
+    document.querySelector('[data-close-menu]')?.addEventListener('click', closeMenu);
+    menuScrim?.addEventListener('click', closeMenu);
+    menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+
+    // The header settles into the page on scroll, tucks away while moving down and returns on the way up.
+    let previousScrollY = window.scrollY;
+    const updateHeader = () => {
+      if (!header || menu?.classList.contains('is-open') || document.body.classList.contains('drawer-open')) return;
+      const currentY = window.scrollY;
+      if (currentY <= 8) {
+        header.classList.remove('is-scrolled', 'is-hidden');
+      } else {
+        header.classList.add('is-scrolled');
+        if (currentY > previousScrollY + 2 && currentY > 40) header.classList.add('is-hidden');
+        if (currentY < previousScrollY - 2) header.classList.remove('is-hidden');
+      }
+      previousScrollY = currentY;
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    // The small production credit opens a contact card rather than navigating away.
+    const creditModal = document.querySelector('[data-credit-modal]');
+    const closeCredit = () => {
+      creditModal?.classList.remove('is-open');
+      creditModal?.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('credit-open');
+    };
+    document.querySelector('[data-open-credit]')?.addEventListener('click', () => {
+      creditModal?.classList.add('is-open');
+      creditModal?.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('credit-open');
+      creditModal?.querySelector('.credit-close')?.focus();
+    });
+    document.querySelectorAll('[data-close-credit]').forEach((button) => button.addEventListener('click', closeCredit));
+    document.querySelectorAll('[data-social-placeholder]').forEach((link) => link.addEventListener('click', (event) => {
+      if (link.getAttribute('href') === '#') event.preventDefault();
+    }));
+    document.addEventListener('click', (event) => {
+      const chooseOptions = event.target.closest('[data-product-options]');
+      if (chooseOptions) {
+        window.location.href = `product.html?id=${encodeURIComponent(chooseOptions.dataset.productOptions)}`;
+      }
+      const remove = event.target.closest('[data-remove-cart]');
+      if (remove) {
+        const cart = readCart();
+        cart.splice(Number(remove.dataset.removeCart), 1);
+        saveCart(cart);
+      }
+    });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeCart(); document.querySelector('[data-close-menu]')?.click(); document.querySelector('[data-close-credit]')?.click(); } });
+  }
+
+  let inlineVideoObserver;
+  const observedInlineVideos = new WeakSet();
+  function activateInlineVideos(root = document) {
+    const videos = [...root.querySelectorAll('video[data-inline-video]')];
+    if (!videos.length) return;
+
+    const enableManualPlayback = (video) => {
+      video.controls = true;
+      video.dataset.autoplayBlocked = 'true';
+      // Preview videos sit inside clickable product/look cards. Keep the native
+      // controls usable instead of navigating away when a shopper taps them.
+      video.addEventListener('click', (event) => event.stopPropagation());
+    };
+    const startVideo = (video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.autoplay = true;
+      video.loop = true;
+      const playback = video.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(() => enableManualPlayback(video));
+      }
+    };
+
+    videos.forEach((video) => {
+      if (video.dataset.videoHandlersReady === 'true') return;
+      video.dataset.videoHandlersReady = 'true';
+      video.addEventListener('error', () => {
+        video.dataset.videoState = 'error';
+        video.setAttribute('aria-label', `${video.getAttribute('aria-label') || 'Product video'} could not load`);
+      });
+      video.addEventListener('loadeddata', () => { video.dataset.videoState = 'ready'; });
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach(startVideo);
+      return;
+    }
+    if (!inlineVideoObserver) {
+      inlineVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) startVideo(video);
+          else video.pause();
+        });
+      }, { threshold: 0.2 });
+    }
+    videos.forEach((video) => {
+      if (observedInlineVideos.has(video)) return;
+      observedInlineVideos.add(video);
+      inlineVideoObserver.observe(video);
+    });
+  }
+
+  function init() {
+    fillImages();
+    document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = new Date().getFullYear(); });
+    setupGlobalInteractions();
+    renderCart();
+    renderHome();
+    renderShop();
+    renderProduct();
+    renderOrderCart();
+    renderCheckout();
+    activateInlineVideos();
+    setupCustomForm();
+    setupCheckout();
+  }
+
+  init();
 })();

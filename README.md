@@ -22,19 +22,11 @@ Then visit `http://localhost:8000`.
 
 ## Supplied media
 
-All uploaded media is local; the Unsplash and external hair-photo URLs from the previous image map have been removed.
+The product photos and videos used by the shop are stored directly in `images/` (not inside another media subfolder). `images.js` is the central media map. Keep the exact filenames and letter case shown there.
 
-- `images/clients/` — client portraits and finished looks
-- `images/textures/` — wig and hair-texture close-ups
-- `images/bundles/` — bundle sets and packaged product photos
-- `images/colours/` — colour-range and braiding-hair shade photos
-- `images/studio/` — remaining supplied studio details
-- `images/videos/` — all 23 supplied video clips, re-encoded as web-friendly MP4
-- `images/video-posters/` — compressed preview images for the video gallery
+The current shop media includes 18 playable video files using the `.mp4` extension. These are encoded as H.264 video with browser-compatible pixel format and fast-start MP4 metadata. The product cards, product-page galleries, homepage look strips and full gallery use the actual video files; no video-poster images are used.
 
-There are 39 supplied still images and 23 supplied video clips. Still images are compressed to WebP, generally resized to a maximum 2,200 px on the longest edge. Videos are re-encoded as H.264 MP4, capped at a 1,080 px longest edge, with fast-start metadata for web playback. Original filenames and their new descriptive paths are recorded in `MEDIA-MANIFEST.json`.
-
-`images.js` is the central local image/video map. The gallery page reads the complete asset list from `window.HOH_IMAGES.gallery`.
+The original uploads with `.MOV` or uppercase `.MP4` extensions are retained as source files, but the website uses the lowercase, converted paths such as `images/a4.mp4`. Upload or deploy those converted `.mp4` files alongside the website. The current media mapping and inventory are recorded in `images.js` and `MEDIA-MANIFEST.json`.
 
 ## Product information and launch checks
 

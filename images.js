@@ -78,8 +78,7 @@ window.HOH_IMAGES = {
         "images/f3.jpg",
         "images/f4.jpg",
         "images/f5.jpg",
-        "images/f6.mp4"
-      ]
+        ]
     },
     "loose-wave-frontal-unit": {
       "main": "images/g1.jpg",
@@ -159,7 +158,6 @@ window.HOH_IMAGES = {
       "images/e7.mp4"
     ],
     "blondeOmbreWig": [
-      "images/f6.mp4"
     ],
     "looseWaveFrontalUnit": [
       "images/g4.mp4",
@@ -213,7 +211,6 @@ window.HOH_IMAGES = {
       "images/f3.jpg",
       "images/f4.jpg",
       "images/f5.jpg",
-      "images/f6.mp4"
     ],
     "looseWave": "images/g1.jpg",
     "looseWaveGallery": [
@@ -544,14 +541,6 @@ window.HOH_IMAGES = {
         "title": "Loose deep wave · detail video",
         "alt": "Loose deep wave hair shown close up.",
         "duration_seconds": 9.0
-      },
-      {
-        "source": "f6.MOV",
-        "file": "images/f6.mp4",
-        "category": "client-video",
-        "title": "Blonde ombre · client video",
-        "alt": "A client wearing a blonde ombre unit.",
-        "duration_seconds": 51.43
       },
       {
         "source": "g4.MOV",
