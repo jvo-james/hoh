@@ -1,631 +1,683 @@
-/* House of Hair local media library. All supplied photography and video is stored in ./images. */
+/* House of Hair product media. Upload all matching files directly into /images/ using these exact names. */
 window.HOH_IMAGES = {
   "hero": "images/hero.webp",
   "homepageDetails": "images/loose-deep-wave-wig.jpg",
   "categories": {
-    "extensions": "images/bundles/brown-bodywave-bundles-packaged.webp",
-    "wigs": "images/textures/bodywave-wig-detail-01.webp",
-    "color": "images/color.jpg",
+    "extensions": "images/i1.jpg",
+    "wigs": "images/a1.jpg",
+    "color": "images/f1.jpg",
     "braiding": "images/braids.jpg"
   },
   "products": {
-    "bodywaveUnit": "images/clients/client-dark-wave-look-03.jpg",
-    "straightLook": "images/clients/client-dark-waves-red-top-01.webp",
-    "blondeWig": "images/clients/client-honey-blonde-waves-01.webp",
-    "cambodianLook": "images/clients/client-chestnut-waves-01.webp",
-    "looseDeepWig": "images/textures/deep-wave-wig-detail-03.webp",
-    "looseDeepBundles": "images/bundles/dark-bodywave-bundle-pair.webp",
-    "bodywaveBundles": "images/bundles/brown-bodywave-bundles-packaged.webp",
-    "straightBundles": "images/textures/straight-hair-unit-detail.webp",
-    "italianCurly": "images/bundles/tight-curl-bundle-set.webp",
-    "braidingHair": "images/colours/braiding-hair-shade-rack.webp"
+    "bodywaveUnit": "images/a1.jpg",
+    "straightLook": "images/b1.jpg",
+    "chestnutStraightWig": "images/c1.jpg",
+    "deepCurlyWig": "images/d1.jpg",
+    "looseDeepWig": "images/e1.jpg",
+    "blondeWig": "images/f1.jpg",
+    "looseWaveUnit": "images/g1.jpg",
+    "italianCurly": "images/h1.jpg",
+    "bodywaveBundles": "images/i1.jpg",
+    "looseDeepBundles": "images/j1.jpg",
+    "kinkyCurly": "images/m1.jpg",
+    "auburnBodywaveWig": "images/n1.jpg",
+    "looseWaveBundles": "images/o.mp4",
+    "afroKinkyWig": "images/p.mp4",
+    "deepWaveBundles": "images/q.mp4"
   },
-  
-  
   "productGalleries": {
     "bodywave-frontal-unit": {
-      "main": "images/clients/client-dark-wave-look-03.jpg",
+      "main": "images/a1.jpg",
       "thumbnails": [
-        "images/clients/client-dark-wave-look-01.webp",
-        "images/clients/client-dark-wave-look-02.webp",
-        "images/clients/client-dark-wave-look-04.jpg",
-        "images/clients/client-dark-wave-look-05.jpg"
+        "images/a2.jpg",
+        "images/a3.jpg",
+        "images/a4.mp4"
       ]
     },
     "straight-sew-in-look": {
-      "main": "images/clients/client-dark-waves-red-top-01.webp",
+      "main": "images/b1.jpg",
       "thumbnails": [
-        "images/clients/client-dark-waves-red-top-02.webp",
-        "images/clients/client-dark-waves-red-top-03.webp",
-        "images/clients/client-dark-waves-red-top-04.webp",
-        "images/clients/client-dark-waves-red-top-05.webp",
-        "images/clients/client-dark-waves-red-top-06.webp",
-        "images/clients/client-dark-waves-red-top-07.webp"
+        "images/b2.jpg",
+        "images/b3.jpg",
+        "images/b4.jpg",
+        "images/b5.jpg",
+        "images/b6.jpg",
+        "images/b7.jpg",
+        "images/b8.mp4"
       ]
     },
-    "blonde-ombre-wig": {
-      "main": "images/clients/client-honey-blonde-waves-01.webp",
+    "chestnut-straight-wig": {
+      "main": "images/c1.jpg",
       "thumbnails": [
-        "images/clients/client-honey-blonde-waves-02.webp",
-        "images/clients/client-honey-blonde-waves-03.webp",
-        "images/clients/client-honey-blonde-waves-04.webp",
-        "images/clients/client-honey-blonde-waves-05.webp"
+        "images/c2.mp4"
       ]
     },
-    "cambodian-bundles-look": {
-      "main": "images/clients/client-chestnut-waves-01.webp",
+    "deep-curly-wig": {
+      "main": "images/d1.jpg",
       "thumbnails": [
-        "images/clients/client-chestnut-waves-02.webp",
-        "images/clients/client-chestnut-waves-03.webp"
+        "images/d2.jpg",
+        "images/d3.mp4",
+        "images/d4.mp4"
       ]
     },
     "loose-deep-wave-wig": {
-      "main": "images/textures/deep-wave-wig-detail-03.webp",
+      "main": "images/e1.jpg",
       "thumbnails": [
-        "images/textures/deep-wave-wig-detail-01.webp",
-        "images/textures/deep-wave-wig-detail-02.webp"
+        "images/e2.jpg",
+        "images/e3.jpg",
+        "images/e4.jpg",
+        "images/e5.jpg",
+        "images/e6.mp4",
+        "images/e7.mp4"
       ]
     },
-    "loose-deep-wave-bundles": {
-      "main": "images/textures/deep-wave-wig-detail-03.webp",
+    "blonde-ombre-wig": {
+      "main": "images/f1.jpg",
       "thumbnails": [
-        "images/textures/deep-wave-wig-detail-01.webp",
-        "images/textures/deep-wave-wig-detail-02.webp"
+        "images/f2.jpg",
+        "images/f3.jpg",
+        "images/f4.jpg",
+        "images/f5.jpg",
+        "images/f6.mp4"
       ]
     },
-    "bodywave-bundles": {
-      "main": "images/bundles/brown-bodywave-bundles-packaged.webp",
+    "loose-wave-frontal-unit": {
+      "main": "images/g1.jpg",
       "thumbnails": [
-        "images/bundles/brown-bodywave-bundle-range.webp",
-        "images/bundles/dark-bodywave-bundle-pair.webp"
-      ]
-    },
-    "straight-hair-bundles": {
-      "main": "images/textures/straight-hair-unit-detail.webp",
-      "thumbnails": [
-        "images/clients/client-dark-waves-red-top-01.webp",
-        "images/clients/client-dark-waves-red-top-02.webp",
-        "images/clients/client-dark-waves-red-top-03.webp"
+        "images/g2.jpg",
+        "images/g3.jpg",
+        "images/g4.mp4",
+        "images/g5.mp4",
+        "images/g6.mp4",
+        "images/g7.mp4"
       ]
     },
     "italian-curly-bundles": {
-      "main": "images/bundles/tight-curl-bundle-set.webp",
+      "main": "images/h1.jpg",
       "thumbnails": [
-        "images/bundles/kinky-curly-bundle-set.webp",
-        "images/textures/defined-curly-wig-detail-01.webp"
+        "images/h2.jpg"
       ]
     },
-    "human-braiding-hair": {
-      "main": "images/colours/braiding-hair-shade-rack.webp",
+    "bodywave-bundles": {
+      "main": "images/i1.jpg",
+      "thumbnails": [
+        "images/i2.jpg",
+        "images/i3.mp4",
+        "images/i4.mp4"
+      ]
+    },
+    "loose-deep-wave-bundles": {
+      "main": "images/j1.jpg",
+      "thumbnails": [
+        "images/j2.jpg",
+        "images/j3.jpg",
+        "images/j4.jpg"
+      ]
+    },
+    "kinky-curly-wig": {
+      "main": "images/m1.jpg",
+      "thumbnails": [
+        "images/m2.jpg",
+        "images/m3.mp4"
+      ]
+    },
+    "auburn-bodywave-wig": {
+      "main": "images/n1.jpg",
+      "thumbnails": [
+        "images/n2.mp4"
+      ]
+    },
+    "loose-wave-bundles": {
+      "main": "images/o.mp4",
       "thumbnails": []
     },
-    "pre-coloured-bundles": {
-      "main": "images/colours/hair-colour-shade-range.webp",
+    "afro-kinky-wig": {
+      "main": "images/p.mp4",
+      "thumbnails": []
+    },
+    "deep-wave-bundles": {
+      "main": "images/q.mp4",
       "thumbnails": []
     }
   },
   "videos": {
-    "looseDeepWaveBundles": "images/videos/loose-deep-wave-bundle-demo-01.mp4",
-    "bodywaveBundles": "images/videos/bodywave-texture-display.mp4",
-    "straightHairBundles": "images/videos/straight-hair-display.mp4",
-    "italianCurlyBundles": "images/videos/curly-bundle-hand-demo.mp4",
-    "humanBraidingHair": ""
+    "bodywaveFrontalUnit": [
+      "images/a4.mp4"
+    ],
+    "straightSewInLook": [
+      "images/b8.mp4"
+    ],
+    "chestnutStraightWig": [
+      "images/c2.mp4"
+    ],
+    "deepCurlyWig": [
+      "images/d3.mp4",
+      "images/d4.mp4"
+    ],
+    "looseDeepWaveWig": [
+      "images/e6.mp4",
+      "images/e7.mp4"
+    ],
+    "blondeOmbreWig": [
+      "images/f6.mp4"
+    ],
+    "looseWaveFrontalUnit": [
+      "images/g4.mp4",
+      "images/g5.mp4",
+      "images/g6.mp4",
+      "images/g7.mp4"
+    ],
+    "bodywaveBundles": [
+      "images/i3.mp4",
+      "images/i4.mp4"
+    ],
+    "kinkyCurlyWig": [
+      "images/m3.mp4"
+    ],
+    "auburnBodywaveWig": [
+      "images/n2.mp4"
+    ],
+    "looseWaveBundles": [
+      "images/o.mp4"
+    ],
+    "afroKinkyWig": [
+      "images/p.mp4"
+    ],
+    "deepWaveBundles": [
+      "images/q.mp4"
+    ]
   },
- "looks": {
-    "bodywave": "images/clients/client-dark-wave-look-03.jpg",
+  "looks": {
+    "bodywave": "images/a1.jpg",
     "bodywaveGallery": [
-      "images/clients/client-dark-wave-look-03.jpg",
-      "images/clients/client-dark-wave-look-02.webp",
-      "images/clients/client-dark-wave-look-01.webp",
-      "images/clients/client-dark-wave-look-04.jpg",
-      "images/clients/client-dark-wave-look-05.jpg"
+      "images/a1.jpg",
+      "images/a2.jpg",
+      "images/a3.jpg",
+      "images/a4.mp4"
     ],
-    "straight": "images/clients/client-dark-waves-red-top-01.webp",
+    "straight": "images/b1.jpg",
     "straightGallery": [
-      "images/clients/client-dark-waves-red-top-01.webp",
-      "images/clients/client-dark-waves-red-top-02.webp",
-      "images/clients/client-dark-waves-red-top-04.webp"
+      "images/b1.jpg",
+      "images/b2.jpg",
+      "images/b3.jpg",
+      "images/b4.jpg",
+      "images/b5.jpg",
+      "images/b6.jpg",
+      "images/b7.jpg",
+      "images/b8.mp4"
     ],
-    "blonde": "images/clients/client-honey-blonde-waves-01.webp",
+    "blonde": "images/f1.jpg",
     "blondeGallery": [
-      "images/clients/client-honey-blonde-waves-01.webp",
-      "images/clients/client-honey-blonde-waves-02.webp",
-      "images/clients/client-honey-blonde-waves-03.webp",
-      "images/clients/client-honey-blonde-waves-04.webp",
-      "images/clients/client-honey-blonde-waves-05.webp"
-     
+      "images/f1.jpg",
+      "images/f2.jpg",
+      "images/f3.jpg",
+      "images/f4.jpg",
+      "images/f5.jpg",
+      "images/f6.mp4"
     ],
-    "cambodian": "images/clients/client-chestnut-waves-01.webp",
-    "cambodianGallery": [
-      "images/clients/client-chestnut-waves-01.webp",
-      "images/clients/client-chestnut-waves-02.webp",
-      "images/clients/client-chestnut-waves-03.webp"
+    "looseWave": "images/g1.jpg",
+    "looseWaveGallery": [
+      "images/g1.jpg",
+      "images/g2.jpg",
+      "images/g3.jpg",
+      "images/g4.mp4",
+      "images/g5.mp4",
+      "images/g6.mp4",
+      "images/g7.mp4"
     ]
   },
   "gallery": {
     "photos": [
       {
-        "source": "IMG_0228.JPEG",
-        "file": "images/clients/client-chestnut-waves-01.webp",
+        "source": "a1.jpg",
+        "file": "images/a1.jpg",
         "category": "client",
-        "title": "Chestnut waves · client look",
-        "alt": "Client portrait with long chestnut-brown waves."
+        "title": "Bodywave frontal unit",
+        "alt": "Bodywave frontal unit product photo."
       },
       {
-        "source": "IMG_0229.JPEG",
-        "file": "images/clients/client-chestnut-waves-02.webp",
+        "source": "a2.jpg",
+        "file": "images/a2.jpg",
         "category": "client",
-        "title": "Chestnut waves · client look",
-        "alt": "Second portrait of the chestnut-brown wave finish."
+        "title": "Bodywave frontal unit",
+        "alt": "Bodywave frontal unit product photo."
       },
       {
-        "source": "IMG_0230.JPEG",
-        "file": "images/clients/client-chestnut-waves-03.webp",
+        "source": "a3.jpg",
+        "file": "images/a3.jpg",
         "category": "client",
-        "title": "Chestnut waves · client look",
-        "alt": "Third portrait of the chestnut-brown wave finish."
+        "title": "Bodywave frontal unit",
+        "alt": "Bodywave frontal unit product photo."
       },
       {
-        "source": "IMG_0262.PNG",
-        "file": "images/textures/straight-hair-unit-detail.webp",
+        "source": "b1.jpg",
+        "file": "images/b1.jpg",
+        "category": "client",
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
+      },
+      {
+        "source": "b2.jpg",
+        "file": "images/b2.jpg",
+        "category": "client",
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
+      },
+      {
+        "source": "b3.jpg",
+        "file": "images/b3.jpg",
+        "category": "client",
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
+      },
+      {
+        "source": "b4.jpg",
+        "file": "images/b4.jpg",
+        "category": "client",
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
+      },
+      {
+        "source": "b5.jpg",
+        "file": "images/b5.jpg",
+        "category": "client",
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
+      },
+      {
+        "source": "b6.jpg",
+        "file": "images/b6.jpg",
+        "category": "client",
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
+      },
+      {
+        "source": "b7.jpg",
+        "file": "images/b7.jpg",
+        "category": "client",
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
+      },
+      {
+        "source": "c1.jpg",
+        "file": "images/c1.jpg",
         "category": "texture",
-        "title": "Straight hair · product detail",
-        "alt": "Long, smooth straight hair shown on a display form."
+        "title": "Chestnut straight unit",
+        "alt": "Chestnut straight unit product photo."
       },
       {
-        "source": "IMG_0291.JPG.jpeg",
-        "file": "images/clients/client-dark-waves-red-top-01.webp",
-        "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Client portrait with long dark hair and a red top."
-      },
-      {
-        "source": "IMG_0292.JPG.jpeg",
-        "file": "images/clients/client-dark-waves-red-top-02.webp",
-        "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Second portrait from the dark-wave client set."
-      },
-      {
-        "source": "IMG_0294.JPG.jpeg",
-        "file": "images/clients/client-dark-waves-red-top-03.webp",
-        "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Third portrait from the dark-wave client set."
-      },
-      {
-        "source": "IMG_0302.JPG.jpeg",
-        "file": "images/clients/client-dark-waves-red-top-04.webp",
-        "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Fourth portrait from the dark-wave client set."
-      },
-      {
-        "source": "IMG_0306.JPG.jpeg",
-        "file": "images/clients/client-dark-waves-red-top-05.webp",
-        "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Fifth portrait from the dark-wave client set."
-      },
-      {
-        "source": "IMG_0356.JPG.jpeg",
-        "file": "images/clients/client-dark-waves-red-top-06.webp",
-        "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Sixth portrait from the dark-wave client set."
-      },
-      {
-        "source": "IMG_0358.JPG.jpeg",
-        "file": "images/clients/client-dark-waves-red-top-07.webp",
-        "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Seventh portrait from the dark-wave client set."
-      },
-      {
-        "source": "IMG_0773.JPG.jpeg",
-        "file": "images/textures/bodywave-wig-detail-01.webp",
+        "source": "d1.jpg",
+        "file": "images/d1.jpg",
         "category": "texture",
-        "title": "Bodywave wig · texture detail",
-        "alt": "Long dark bodywave wig displayed on a mannequin."
+        "title": "Deep curly wig",
+        "alt": "Deep curly wig product photo."
       },
       {
-        "source": "IMG_0774.JPG.jpeg",
-        "file": "images/textures/defined-curly-wig-detail-01.webp",
+        "source": "d2.jpg",
+        "file": "images/d2.jpg",
         "category": "texture",
-        "title": "Defined curls · texture detail",
-        "alt": "Dark curly wig with a defined curl pattern."
+        "title": "Deep curly wig",
+        "alt": "Deep curly wig product photo."
       },
       {
-        "source": "IMG_0775.JPG.jpeg",
-        "file": "images/textures/kinky-curly-wig-detail.webp",
+        "source": "e1.jpg",
+        "file": "images/e1.jpg",
         "category": "texture",
-        "title": "Kinky curls · texture detail",
-        "alt": "Full kinky-curly texture shown on a display form."
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
-        "source": "IMG_0804.JPG.jpeg",
-        "file": "images/textures/deep-wave-wig-detail-01.webp",
+        "source": "e2.jpg",
+        "file": "images/e2.jpg",
         "category": "texture",
-        "title": "Deep wave wig · texture detail",
-        "alt": "Long deep-wave wig shown from the back."
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
-        "source": "IMG_0807.JPG.jpeg",
-        "file": "images/textures/deep-wave-wig-detail-02.webp",
+        "source": "e3.jpg",
+        "file": "images/e3.jpg",
         "category": "texture",
-        "title": "Deep wave wig · texture detail",
-        "alt": "Second deep-wave wig detail."
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
-        "source": "IMG_0812.JPG.jpeg",
-        "file": "images/textures/bodywave-wig-detail-02.webp",
+        "source": "e4.jpg",
+        "file": "images/e4.jpg",
         "category": "texture",
-        "title": "Bodywave wig · texture detail",
-        "alt": "Long defined bodywave wig shown on a display form."
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
-        "source": "IMG_0897.JPG.jpeg",
-        "file": "images/textures/coily-curly-wig-detail.webp",
+        "source": "e5.jpg",
+        "file": "images/e5.jpg",
         "category": "texture",
-        "title": "Coily curls · texture detail",
-        "alt": "Short, dense coily-curly texture on a display form."
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
-        "source": "IMG_1100.JPEG",
-        "file": "images/clients/client-honey-blonde-waves-01.webp",
+        "source": "f1.jpg",
+        "file": "images/f1.jpg",
         "category": "client",
-        "title": "Honey blonde waves · client look",
-        "alt": "Client portrait with long honey-blonde waves."
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
-        "source": "IMG_1101.JPEG",
-        "file": "images/clients/client-honey-blonde-waves-02.webp",
+        "source": "f2.jpg",
+        "file": "images/f2.jpg",
         "category": "client",
-        "title": "Honey blonde waves · client look",
-        "alt": "Close-up portrait of the honey-blonde wave finish."
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
-        "source": "IMG_1102.JPEG",
-        "file": "images/clients/client-honey-blonde-waves-03.webp",
+        "source": "f3.jpg",
+        "file": "images/f3.jpg",
         "category": "client",
-        "title": "Honey blonde waves · client look",
-        "alt": "Third portrait from the honey-blonde client set."
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
-        "source": "IMG_1103.JPEG",
-        "file": "images/clients/client-honey-blonde-waves-04.webp",
+        "source": "f4.jpg",
+        "file": "images/f4.jpg",
         "category": "client",
-        "title": "Honey blonde waves · client look",
-        "alt": "Fourth portrait from the honey-blonde client set."
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
-        "source": "IMG_1104.JPEG",
-        "file": "images/clients/client-honey-blonde-waves-05.webp",
+        "source": "f5.jpg",
+        "file": "images/f5.jpg",
         "category": "client",
-        "title": "Honey blonde waves · client look",
-        "alt": "Fifth portrait from the honey-blonde client set."
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
-        "source": "IMG_1205.JPG.jpeg",
-        "file": "images/textures/deep-wave-wig-detail-03.webp",
-        "category": "texture",
-        "title": "Deep wave wig · texture detail",
-        "alt": "Long dark deep-wave wig displayed on a mannequin."
-      },
-      {
-        "source": "IMG_1225.HEIC",
-        "file": "images/studio/client-portrait-detail.webp",
-        "category": "studio",
-        "title": "Client portrait · original detail",
-        "alt": "A close-cropped client portrait from the supplied studio media."
-      },
-      {
-        "source": "IMG_1228.JPEG",
-        "file": "images/clients/client-dark-wave-look-01.webp",
+        "source": "g1.jpg",
+        "file": "images/g1.jpg",
         "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Client portrait with long dark waves."
+        "title": "Loose wave install",
+        "alt": "Loose wave install product photo."
       },
       {
-        "source": "IMG_1235.HEIC",
-        "file": "images/studio/studio-detail.webp",
-        "category": "studio",
-        "title": "Studio detail",
-        "alt": "A warm-toned studio detail from the supplied media set."
-      },
-      {
-        "source": "IMG_1236.PNG",
-        "file": "images/clients/client-look-collage.webp",
+        "source": "g2.jpg",
+        "file": "images/g2.jpg",
         "category": "client",
-        "title": "Client looks · collage",
-        "alt": "A supplied composite image showing two client look frames."
+        "title": "Loose wave install",
+        "alt": "Loose wave install product photo."
       },
       {
-        "source": "IMG_1237.JPG.jpeg",
-        "file": "images/clients/client-dark-wave-look-02.webp",
+        "source": "g3.jpg",
+        "file": "images/g3.jpg",
         "category": "client",
-        "title": "Dark waves · client look",
-        "alt": "Second portrait from the dark-wave client set."
+        "title": "Loose wave install",
+        "alt": "Loose wave install product photo."
       },
       {
-        "source": "IMG_1239.JPG.jpeg",
-        "file": "images/textures/defined-curl-wig-detail-02.webp",
-        "category": "texture",
-        "title": "Defined curls · wig detail",
-        "alt": "Long defined-curly hair shown on a display form."
-      },
-      {
-        "source": "IMG_1244.JPG.jpeg",
-        "file": "images/bundles/tight-curl-bundle-set.webp",
+        "source": "h1.jpg",
+        "file": "images/h1.jpg",
         "category": "bundles",
-        "title": "Tight curl bundles · product set",
-        "alt": "A set of dark, tightly curled bundles."
+        "title": "Curly bundles",
+        "alt": "Curly bundles product photo."
       },
       {
-        "source": "IMG_1245.JPG.jpeg",
-        "file": "images/bundles/bodywave-bundle-detail.webp",
+        "source": "h2.jpg",
+        "file": "images/h2.jpg",
         "category": "bundles",
-        "title": "Bodywave bundles · product detail",
-        "alt": "A close product view of two dark bodywave bundles."
+        "title": "Curly bundles",
+        "alt": "Curly bundles product photo."
       },
       {
-        "source": "IMG_1246.JPG.jpeg",
-        "file": "images/bundles/brown-bodywave-bundles-packaged.webp",
+        "source": "i1.jpg",
+        "file": "images/i1.jpg",
         "category": "bundles",
-        "title": "Brown bodywave bundles · packaged",
-        "alt": "Packaged brown bodywave bundles shown together."
+        "title": "Bodywave bundles",
+        "alt": "Bodywave bundles product photo."
       },
       {
-        "source": "IMG_1247.JPG.jpeg",
-        "file": "images/colours/braiding-hair-shade-rack.webp",
-        "category": "colour",
-        "title": "Braiding hair · shade selection",
-        "alt": "A rack of braiding-hair packs in several shades."
-      },
-      {
-        "source": "IMG_1251.WEBP",
-        "file": "images/bundles/kinky-curly-bundle-set.webp",
+        "source": "i2.jpg",
+        "file": "images/i2.jpg",
         "category": "bundles",
-        "title": "Kinky curly bundles · product set",
-        "alt": "A set of dark kinky-curly bundles."
+        "title": "Bodywave bundles",
+        "alt": "Bodywave bundles product photo."
       },
       {
-        "source": "IMG_1252.WEBP",
-        "file": "images/bundles/dark-bodywave-bundle-pair.webp",
+        "source": "j1.jpg",
+        "file": "images/j1.jpg",
         "category": "bundles",
-        "title": "Dark bodywave bundles · product pair",
-        "alt": "Two dark bodywave bundles photographed on a light background."
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
       },
       {
-        "source": "IMG_1253.WEBP",
-        "file": "images/colours/hair-colour-shade-range.webp",
-        "category": "colour",
-        "title": "Hair colour · shade range",
-        "alt": "A range of bundle shades from dark tones to warm blondes."
-      },
-      {
-        "source": "IMG_1254.WEBP",
-        "file": "images/bundles/brown-bodywave-bundle-range.webp",
+        "source": "j2.jpg",
+        "file": "images/j2.jpg",
         "category": "bundles",
-        "title": "Brown bodywave bundles · product range",
-        "alt": "Packaged brown bodywave bundles shown as a product range."
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
       },
       {
-        "source": "IMG_1274.JPG.jpeg",
-        "file": "images/textures/auburn-bodywave-wig-detail.webp",
+        "source": "j3.jpg",
+        "file": "images/j3.jpg",
+        "category": "bundles",
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
+      },
+      {
+        "source": "j4.jpg",
+        "file": "images/j4.jpg",
+        "category": "bundles",
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
+      },
+      {
+        "source": "m1.jpg",
+        "file": "images/m1.jpg",
         "category": "texture",
-        "title": "Auburn bodywave wig · texture detail",
-        "alt": "Long auburn bodywave wig shown on a display form."
+        "title": "Kinky curly wig",
+        "alt": "Kinky curly wig product photo."
+      },
+      {
+        "source": "m2.jpg",
+        "file": "images/m2.jpg",
+        "category": "texture",
+        "title": "Kinky curly wig",
+        "alt": "Kinky curly wig product photo."
+      },
+      {
+        "source": "n1.jpg",
+        "file": "images/n1.jpg",
+        "category": "texture",
+        "title": "Auburn bodywave wig",
+        "alt": "Auburn bodywave wig product photo."
       }
     ],
     "videos": [
       {
-        "source": "IMG_0232.MOV",
-        "file": "images/videos/client-chestnut-waves-salon-clip.mp4",
-        "poster": "images/clients/client-chestnut-waves-02.webp",
+        "source": "a4.MOV",
+        "file": "images/a4.mp4",
+        "poster": "images/a1.jpg",
         "category": "client-video",
-        "title": "Chestnut waves · salon clip",
-        "alt": "Client salon clip featuring the chestnut-brown wave finish.",
+        "title": "Bodywave frontal unit · client video",
+        "alt": "A client wearing the bodywave frontal unit.",
         "duration_seconds": 6.47
       },
       {
-        "source": "IMG_0259.MP4",
-        "file": "images/videos/straight-hair-movement-demo.mp4",
-        "poster": "images/textures/straight-hair-unit-detail.webp",
+        "source": "b8.MP4",
+        "file": "images/b8.mp4",
+        "poster": "images/b1.jpg",
         "category": "texture-video",
-        "title": "Straight hair · movement demo",
-        "alt": "A close demonstration of long straight hair.",
-        "duration_seconds": 8.47
-      },
-      {
-        "source": "IMG_0261.MP4",
-        "file": "images/videos/dark-wave-texture-closeup.mp4",
-        "poster": "images/clients/client-dark-wave-look-03.jpg",
-        "category": "texture-video",
-        "title": "Dark waves · texture close-up",
-        "alt": "A close-up video of dark wavy hair texture.",
-        "duration_seconds": 6.48
-      },
-      {
-        "source": "IMG_0732.MP4",
-        "file": "images/videos/studio-client-moment-01.mp4",
-        "poster": "images/clients/client-dark-waves-red-top-02.webp",
-        "category": "client-video",
-        "title": "Studio moment · client look",
-        "alt": "A short client/studio moment from the supplied video set.",
-        "duration_seconds": 17.8
-      },
-      {
-        "source": "IMG_0733.MP4",
-        "file": "images/videos/client-salon-mirror-look.mp4",
-        "poster": "images/clients/client-chestnut-waves-01.webp",
-        "category": "client-video",
-        "title": "Salon mirror look",
-        "alt": "A client mirror look from the salon.",
-        "duration_seconds": 10.1
-      },
-      {
-        "source": "IMG_0783.MP4",
-        "file": "images/videos/loose-deep-wave-bundle-demo-01.mp4",
-        "poster": "images/textures/deep-wave-wig-detail-01.webp",
-        "category": "texture-video",
-        "title": "Loose deep wave · demo",
-        "alt": "A demonstration of long dark loose-deep-wave hair.",
-        "duration_seconds": 13.45
-      },
-      {
-        "source": "IMG_0799.MP4",
-        "file": "images/videos/curly-hair-texture-demo.mp4",
-        "poster": "images/textures/defined-curly-wig-detail-01.webp",
-        "category": "texture-video",
-        "title": "Curly texture · demo",
-        "alt": "A close demonstration of curly hair texture.",
-        "duration_seconds": 9.13
-      },
-      {
-        "source": "IMG_0803.MP4",
-        "file": "images/videos/deep-wave-unit-display.mp4",
-        "poster": "images/textures/deep-wave-wig-detail-03.webp",
-        "category": "texture-video",
-        "title": "Deep wave unit · display",
-        "alt": "A deep-wave unit shown on a display form.",
-        "duration_seconds": 11.31
-      },
-      {
-        "source": "IMG_0813.MP4",
-        "file": "images/videos/bodywave-texture-display.mp4",
-        "poster": "images/textures/bodywave-wig-detail-01.webp",
-        "category": "texture-video",
-        "title": "Bodywave texture · display",
-        "alt": "A long bodywave texture shown up close.",
-        "duration_seconds": 9.01
-      },
-      {
-        "source": "IMG_0898.MP4",
-        "file": "images/videos/coily-curly-unit-demo.mp4",
-        "poster": "images/textures/coily-curly-wig-detail.webp",
-        "category": "texture-video",
-        "title": "Coily curls · demo",
-        "alt": "A short demonstration of a dense coily-curly unit.",
-        "duration_seconds": 8.08
-      },
-      {
-        "source": "IMG_0956.MP4",
-        "file": "images/videos/blonde-client-look-screen-clip.mp4",
-        "poster": "images/clients/client-honey-blonde-waves-02.webp",
-        "category": "client-video",
-        "title": "Blonde client look · clip",
-        "alt": "A supplied screen-recorded clip featuring a blonde client look.",
-        "duration_seconds": 6.1
-      },
-      {
-        "source": "IMG_1043.MOV",
-        "file": "images/videos/blonde-client-mirror-look.mp4",
-        "poster": "images/clients/client-honey-blonde-waves-04.webp",
-        "category": "client-video",
-        "title": "Blonde waves · mirror look",
-        "alt": "A client mirror video showing a finished blonde-wave look.",
-        "duration_seconds": 43.0
-      },
-      {
-        "source": "IMG_1203.MP4",
-        "file": "images/videos/dark-loose-wave-demo-01.mp4",
-        "poster": "images/textures/bodywave-wig-detail-02.webp",
-        "category": "texture-video",
-        "title": "Dark loose waves · demo",
-        "alt": "A close demonstration of dark loose-wave hair.",
-        "duration_seconds": 9.27
-      },
-      {
-        "source": "IMG_1204.MP4",
-        "file": "images/videos/dark-loose-wave-demo-02.mp4",
-        "poster": "images/textures/bodywave-wig-detail-01.webp",
-        "category": "texture-video",
-        "title": "Dark loose waves · detail",
-        "alt": "A second close demonstration of dark loose-wave hair.",
-        "duration_seconds": 6.87
-      },
-      {
-        "source": "IMG_1224.MOV",
-        "file": "images/videos/client-dark-wave-salon-look-01.mp4",
-        "poster": "images/clients/client-dark-wave-look-01.webp",
-        "category": "client-video",
-        "title": "Dark waves · salon look",
-        "alt": "A client salon clip with long dark waves.",
-        "duration_seconds": 1.83
-      },
-      {
-        "source": "IMG_1229.MOV",
-        "file": "images/videos/client-dark-wave-salon-look-02.mp4",
-        "poster": "images/clients/client-dark-wave-look-02.webp",
-        "category": "client-video",
-        "title": "Dark waves · salon look",
-        "alt": "A second client salon clip with long dark waves.",
-        "duration_seconds": 7.83
-      },
-      {
-        "source": "IMG_1230.MOV",
-        "file": "images/videos/client-dark-wave-salon-look-03.mp4",
-        "poster": "images/clients/client-dark-wave-look-04.jpg",
-        "category": "client-video",
-        "title": "Dark waves · salon look",
-        "alt": "A third client salon clip with long dark waves.",
-        "duration_seconds": 4.27
-      },
-      {
-        "source": "IMG_1238.MP4",
-        "file": "images/videos/salon-styling-moment.mp4",
-        "poster": "images/clients/client-dark-waves-red-top-01.webp",
-        "category": "client-video",
-        "title": "Salon styling moment",
-        "alt": "A short salon styling moment.",
-        "duration_seconds": 10.1
-      },
-      {
-        "source": "IMG_1240.MP4",
-        "file": "images/videos/loose-wave-bundle-display.mp4",
-        "poster": "images/bundles/dark-bodywave-bundle-pair.webp",
-        "category": "texture-video",
-        "title": "Loose waves · bundle display",
-        "alt": "A close-up of loose-wave hair being displayed.",
-        "duration_seconds": 13.45
-      },
-      {
-        "source": "IMG_1241.MP4",
-        "file": "images/videos/straight-hair-display.mp4",
-        "poster": "images/textures/straight-hair-unit-detail.webp",
-        "category": "texture-video",
-        "title": "Straight hair · display",
-        "alt": "A straight-hair length demonstration.",
+        "title": "Straight hair · movement video",
+        "alt": "Long straight hair shown moving in a video.",
         "duration_seconds": 7.59
       },
       {
-        "source": "IMG_1243.MP4",
-        "file": "images/videos/curly-bundle-hand-demo.mp4",
-        "poster": "images/bundles/tight-curl-bundle-set.webp",
+        "source": "c2.MP4",
+        "file": "images/c2.mp4",
+        "poster": "images/c1.jpg",
         "category": "texture-video",
-        "title": "Curly bundles · hand demo",
-        "alt": "Curly bundles shown and handled in close-up.",
-        "duration_seconds": 8.64
+        "title": "Chestnut straight hair · movement video",
+        "alt": "Chestnut straight hair shown from the back in a video.",
+        "duration_seconds": 8.47
       },
       {
-        "source": "IMG_1249.MP4",
-        "file": "images/videos/deep-curly-bundles-demo.mp4",
-        "poster": "images/bundles/kinky-curly-bundle-set.webp",
-        "category": "texture-video",
-        "title": "Deep curls · bundle demo",
-        "alt": "Dark curly bundles demonstrated in close-up.",
-        "duration_seconds": 10.03
+        "source": "d3.MP4",
+        "file": "images/d3.mp4",
+        "poster": "images/d1.jpg",
+        "category": "bundle-video",
+        "title": "Deep curly texture · bundle video",
+        "alt": "A deep curly hair set shown in a video.",
+        "duration_seconds": 8.63
       },
       {
-        "source": "IMG_1273.MP4",
-        "file": "images/videos/auburn-bodywave-display.mp4",
-        "poster": "images/textures/auburn-bodywave-wig-detail.webp",
+        "source": "d4.MP4",
+        "file": "images/d4.mp4",
+        "poster": "images/d1.jpg",
         "category": "texture-video",
-        "title": "Auburn bodywave · display",
-        "alt": "A long auburn bodywave unit shown on a display form.",
-        "duration_seconds": 11.21
+        "title": "Deep curly texture · detail video",
+        "alt": "Deep curly hair texture shown close up in a video.",
+        "duration_seconds": 9.23
+      },
+      {
+        "source": "e6.MP4",
+        "file": "images/e6.mp4",
+        "poster": "images/e1.jpg",
+        "category": "texture-video",
+        "title": "Loose deep wave · movement video",
+        "alt": "A loose deep wave unit shown in motion.",
+        "duration_seconds": 11.3
+      },
+      {
+        "source": "e7.MP4",
+        "file": "images/e7.mp4",
+        "poster": "images/e1.jpg",
+        "category": "texture-video",
+        "title": "Loose deep wave · detail video",
+        "alt": "Loose deep wave hair shown close up.",
+        "duration_seconds": 9.0
+      },
+      {
+        "source": "f6.MOV",
+        "file": "images/f6.mp4",
+        "poster": "images/f1.jpg",
+        "category": "client-video",
+        "title": "Blonde ombre · client video",
+        "alt": "A client wearing a blonde ombre unit.",
+        "duration_seconds": 51.43
+      },
+      {
+        "source": "g4.MOV",
+        "file": "images/g4.mp4",
+        "poster": "images/g1.jpg",
+        "category": "client-video",
+        "title": "Loose wave install · client video",
+        "alt": "A client showing a long loose wave hairstyle.",
+        "duration_seconds": 7.83
+      },
+      {
+        "source": "g5.MOV",
+        "file": "images/g5.mp4",
+        "poster": "images/g1.jpg",
+        "category": "client-video",
+        "title": "Loose wave install · client video",
+        "alt": "A second view of the loose wave client hairstyle.",
+        "duration_seconds": 4.27
+      },
+      {
+        "source": "g6.MP4",
+        "file": "images/g6.mp4",
+        "poster": "images/g1.jpg",
+        "category": "client-video",
+        "title": "Loose wave install · styling video",
+        "alt": "A stylist working on a loose wave hairstyle.",
+        "duration_seconds": 10.1
+      },
+      {
+        "source": "g7.MOV",
+        "file": "images/g7.mp4",
+        "poster": "images/g1.jpg",
+        "category": "client-video",
+        "title": "Loose wave install · client video",
+        "alt": "A client showing a finished loose wave look.",
+        "duration_seconds": 3.44
+      },
+      {
+        "source": "i3.MP4",
+        "file": "images/i3.mp4",
+        "poster": "images/i1.jpg",
+        "category": "bundle-video",
+        "title": "Bodywave bundles · movement video",
+        "alt": "Bodywave bundles shown in a video.",
+        "duration_seconds": 6.47
+      },
+      {
+        "source": "i4.MP4",
+        "file": "images/i4.mp4",
+        "poster": "images/i1.jpg",
+        "category": "bundle-video",
+        "title": "Bodywave bundles · detail video",
+        "alt": "A close view of wave bundles being handled.",
+        "duration_seconds": 6.87
+      },
+      {
+        "source": "m3.MP4",
+        "file": "images/m3.mp4",
+        "poster": "images/m1.jpg",
+        "category": "texture-video",
+        "title": "Kinky curly wig · texture video",
+        "alt": "A kinky curly unit shown in motion.",
+        "duration_seconds": 8.07
+      },
+      {
+        "source": "n2.MP4",
+        "file": "images/n2.mp4",
+        "poster": "images/n1.jpg",
+        "category": "texture-video",
+        "title": "Auburn bodywave · movement video",
+        "alt": "Auburn bodywave hair shown in motion.",
+        "duration_seconds": 11.17
+      },
+      {
+        "source": "o.MP4",
+        "file": "images/o.mp4",
+        "poster": "",
+        "category": "bundle-video",
+        "title": "Loose wave bundles · texture video",
+        "alt": "A loose wave hair bundle shown close up.",
+        "duration_seconds": 13.45
+      },
+      {
+        "source": "p.MP4",
+        "file": "images/p.mp4",
+        "poster": "",
+        "category": "texture-video",
+        "title": "Afro kinky wig · texture video",
+        "alt": "A natural afro kinky unit shown from the back.",
+        "duration_seconds": 9.13
+      },
+      {
+        "source": "q.MP4",
+        "file": "images/q.mp4",
+        "poster": "",
+        "category": "bundle-video",
+        "title": "Deep wave bundles · texture video",
+        "alt": "A deep wave hair texture shown close up.",
+        "duration_seconds": 10.0
       }
     ]
+  },
+  "videoPosters": {
+    "images/a4.mp4": "images/a1.jpg",
+    "images/b8.mp4": "images/b1.jpg",
+    "images/c2.mp4": "images/c1.jpg",
+    "images/d3.mp4": "images/d1.jpg",
+    "images/d4.mp4": "images/d1.jpg",
+    "images/e6.mp4": "images/e1.jpg",
+    "images/e7.mp4": "images/e1.jpg",
+    "images/f6.mp4": "images/f1.jpg",
+    "images/g4.mp4": "images/g1.jpg",
+    "images/g5.mp4": "images/g1.jpg",
+    "images/g6.mp4": "images/g1.jpg",
+    "images/g7.mp4": "images/g1.jpg",
+    "images/i3.mp4": "images/i1.jpg",
+    "images/i4.mp4": "images/i1.jpg",
+    "images/m3.mp4": "images/m1.jpg",
+    "images/n2.mp4": "images/n1.jpg"
   }
 };

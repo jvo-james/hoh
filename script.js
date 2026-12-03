@@ -6,81 +6,168 @@
   const CART_KEY = 'houseOfHairCartV1';
   const money = (amount) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(amount) || 0);
 
+
+  const productLengths = ['14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'];
+  const densityValues = ['180%', '200%', '250%', '300%', '350%'];
+  const laceValues = ['2×6', '5×5', '13×4', '13×6'];
+  const wigOptions = (length = '24 inch', density = '250%', lace = '13×6') => [
+    { label: 'Lace size', hint: 'Choose your lace size', values: laceValues, selected: lace },
+    { label: 'Length', hint: 'Choose your length', values: productLengths, selected: length },
+    { label: 'Density', hint: 'Choose how full you want your unit', values: densityValues, selected: density }
+  ];
+  const bundleOptions = (length = '22 inch', count = '3 bundles', shades = null) => [
+    { label: 'Length', hint: 'Choose your bundle length', values: productLengths, selected: length },
+    { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['2 bundles', '3 bundles', '4 bundles'], selected: count },
+    ...(shades ? [{ label: 'Shade', hint: 'Choose your colour', values: shades, selected: shades[0] }] : [])
+  ];
+
   const products = [
     {
-      id: 'bodywave-frontal-unit', name: 'Bodywave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'From $150', badge: 'Client look', meta: '30 inch · 300 density · 13×6',
-      subtitle: 'Long, soft waves with a full finish.', description: 'This 100% human hair unit has a soft bodywave pattern. The featured look is 30 inches, 300 density, with a 13×6 frontal.',
-      options: [{ label: 'Lace size', hint: 'Choose your lace', values: ['2×6', '5×5', '13×4', '13×6'], selected: '13×6' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '30 inch' }, { label: 'Density', hint: 'Choose your fullness', values: ['200', '250', '300', '350'], selected: '300' }],
-      what: 'The wig unit only. The featured look is 30 inches, 300 density, with a 13×6 frontal.', hairOnly: 'The wig unit only. Styling and installation are not included.',
-      care: 'Wash gently, use heat protection and store the unit carefully between wears.'
+      id: 'bodywave-frontal-unit', name: 'Bodywave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client favourite', meta: '30 inch · 300 density · 13×6',
+      subtitle: 'Soft, flowing body waves with a full finish.',
+      description: 'A long bodywave unit with the smooth, brushed-out movement shown in the photos. Choose your lace size, length and density to make the look your own.',
+      options: wigOptions('30 inch', '300%', '13×6'),
+      what: 'One bodywave wig unit in the lace size, length and density you select.',
+      hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
+      care: 'Detangle gently from the ends upward. Use heat protection when styling and store the unit carefully between wears.'
     },
     {
-      id: 'straight-sew-in-look', name: 'Straight Hair · Sew-In Look', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Client look', meta: '3 bundles · 26 inch · 2×6 closure',
-      subtitle: 'Smooth, straight hair with a natural finish.', description: 'This look uses three 26-inch straight bundles with a matching 2×6 closure. The sew-in was done by the client’s own stylist.',
-      options: [{ label: 'Bundle length', hint: 'Featured look shown in 26 inch', values: ['18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '26 inch' }, { label: 'Closure size', hint: 'Choose your closure', values: ['2×6', '5×5', '13×4', '13×6'], selected: '2×6' }],
-      what: 'The hair only: three straight bundles and a matching closure. The featured look uses 26-inch bundles with a 2×6 closure.', hairOnly: 'Installation is not included. Take the bundles and closure to your stylist for a sew-in.', care: 'Brush from the ends upward and wrap or store the hair when you are not wearing it.'
+      id: 'straight-sew-in-look', name: 'Straight Hair Sew-In Look', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Client look', meta: '3 bundles · 26 inch · closure options',
+      subtitle: 'A sleek, long straight finish.',
+      description: 'A straight sew-in look with a smooth, natural finish. Select your bundle length, bundle count and closure size for the style you have in mind.',
+      options: [
+        { label: 'Length', hint: 'Choose your bundle length', values: productLengths, selected: '26 inch' },
+        { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['2 bundles', '3 bundles', '4 bundles'], selected: '3 bundles' },
+        { label: 'Closure size', hint: 'Choose your closure', values: ['2×6', '5×5', '13×4', '13×6'], selected: '2×6' }
+      ],
+      what: 'Straight hair bundles in the length and quantity you select. A closure can be selected above.',
+      hairOnly: 'Hair only. Installation and styling are not included.',
+      care: 'Wrap or tie the hair before bed, brush gently and use heat protection when styling.'
+    },
+    {
+      id: 'chestnut-straight-wig', name: 'Chestnut Straight Wig', category: 'Wigs', categories: ['wigs', 'color'], price: 150, priceLabel: 'Units from $150', badge: 'New look', meta: 'Warm chestnut brown · straight finish',
+      subtitle: 'A rich brown shade with a smooth, straight finish.',
+      description: 'A sleek, chestnut-toned unit with long, smooth lengths. Choose the lace size, length and density that suit your look.',
+      options: wigOptions('24 inch', '250%', '13×6'),
+      what: 'One chestnut straight wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Keep the lengths smooth with gentle brushing and heat protection. Store the unit away from direct sunlight.'
+    },
+    {
+      id: 'deep-curly-wig', name: 'Deep Curly Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Defined texture', meta: 'Deep curl pattern · customizable fullness',
+      subtitle: 'Full curls with plenty of texture.',
+      description: 'A full curly unit with a defined, textured pattern. Select your lace size, length and density to get the amount of volume you prefer.',
+      options: wigOptions('24 inch', '250%', '13×6'),
+      what: 'One deep curly wig unit in the lace size, length and density selected above.',
+      hairOnly: 'The unit is supplied on its own. Installation and styling are not included.',
+      care: 'Separate curls gently with your fingers, refresh with water and a light leave-in product, and avoid brushing the hair dry.'
+    },
+    {
+      id: 'loose-deep-wave-wig', name: 'Loose Deep Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Soft waves', meta: 'Loose deep wave · choose length & density',
+      subtitle: 'Defined waves that keep their shape.',
+      description: 'A loose deep wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.',
+      options: wigOptions('26 inch', '250%', '13×6'),
+      what: 'One loose deep wave wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.'
     },
     {
       id: 'blonde-ombre-wig', name: 'Blonde Ombre Wig', category: 'Colour', categories: ['color', 'wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: '26 inch · 13×6 · 300 density',
-      subtitle: 'Warm blonde lengths with darker roots.', description: 'A 26-inch blonde ombre unit with a 13×6 frontal and 300 density. The colour blends darker roots into warm blonde lengths.',
-      options: [{ label: 'Lace size', hint: 'Featured look shown in 13×6', values: ['2×6', '5×5', '13×4', '13×6'], selected: '13×6' }, { label: 'Length', hint: 'Choose your length', values: ['18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '26 inch' }, { label: 'Density', hint: 'Choose your fullness', values: ['200', '250', '300', '350'], selected: '300' }],
-      what: 'The wig unit only: a blonde ombre 13×6 frontal unit. The featured look is 26 inches with 300 density.', hairOnly: 'The wig unit only. Styling and installation are not included.', care: 'Use colour-safe shampoo and conditioner, and keep heat to a moderate setting.'
+      subtitle: 'Warm blonde lengths with darker roots.',
+      description: 'A blonde ombre unit with darker roots and warm, flowing lengths. Choose the lace size, length and density for your preferred finish.',
+      options: wigOptions('26 inch', '300%', '13×6'),
+      what: 'One blonde ombre wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Use colour-safe shampoo and conditioner, keep heat to a moderate setting and protect the lighter lengths from excessive sun exposure.'
     },
     {
-      id: 'cambodian-bundles-look', name: 'Cambodian Bundles Look', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Client look', meta: '20, 20, 22 inch · 5×5 closure',
-      subtitle: 'Three bundles with a soft, full finish.', description: 'This look uses three Cambodian bundles (20, 20 and 22 inches) with a matching 20-inch 5×5 closure. It was styled by the client’s own stylist.',
-      options: [{ label: 'Closure size', hint: 'Featured look shown in 5×5', values: ['2×6', '5×5', '13×4', '13×6'], selected: '5×5' }, { label: 'Closure length', hint: 'Featured look shown in 20 inch', values: ['18 inch', '20 inch', '22 inch'], selected: '20 inch' }],
-      what: 'The hair only: three Cambodian bundles (20, 20 and 22 inches) with a matching 20-inch 5×5 closure.', hairOnly: 'Installation is not included. Take the bundles and closure to your stylist.', care: 'Detangle gently and let the hair dry fully before putting it away.'
+      id: 'loose-wave-frontal-unit', name: 'Loose Wave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: 'Full loose waves · lace, length & density options',
+      subtitle: 'Long, voluminous waves with a soft finish.',
+      description: 'A full loose-wave look shown on a client. Choose your lace size, length and density to create a finish that feels right for you.',
+      options: wigOptions('26 inch', '250%', '13×6'),
+      what: 'One loose wave wig unit in the lace size, length and density selected above.',
+      hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
+      care: 'Brush gently from the ends upward and use heat protection. Refresh the wave pattern with a little water and leave-in conditioner.'
     },
     {
-      id: 'loose-deep-wave-wig', name: 'Loose Deep Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Choose your options', meta: 'Featured: 30 inch · 250 density',
-      subtitle: 'Full, defined waves. Choose your lace and length.', description: 'A loose deep wave unit with a soft, defined pattern. Choose the lace size, length and density that suit you.',
-      options: [{ label: 'Lace size', hint: 'Choose one', values: ['2×6', '5×5', '13×4', '13×6'], selected: '13×6' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '30 inch' }, { label: 'Density', hint: 'Choose your fullness', values: ['200', '250', '300', '350'], selected: '250' }],
-      what: 'The wig unit only. Choose your lace size, length and density above. The featured unit is 30 inches with 250 density.', hairOnly: 'The wig unit only. Styling and installation are not included.', care: 'Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.'
+      id: 'italian-curly-bundles', name: 'Italian Curly Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Defined curls', meta: 'Curly texture · choose length & bundle count',
+      subtitle: 'A defined curl pattern with natural volume.',
+      description: 'Curly bundles with a full, textured finish. Choose the length and number of bundles you need for your style.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Curly hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Installation is not included; take them to your stylist.',
+      care: 'Use your fingers to separate the curls. Refresh with water and leave-in conditioner, and allow the hair to dry fully before storing.'
     },
     {
-      id: 'loose-deep-wave-bundles', name: 'Loose Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '3 bundle set', meta: '3 bundles · 100g each · 12–30 inch',
-      subtitle: 'Defined waves with plenty of movement.', description: 'Three loose deep wave bundles, 100g each. Choose a length from 12 to 30 inches.',
-      options: [{ label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: '3 loose deep wave bundles, 100g each, in the length you select.', hairOnly: 'Bundles only. Installation is not included; take them to your stylist.', care: 'Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern.'
+      id: 'bodywave-bundles', name: 'Bodywave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Soft body wave', meta: 'Bodywave texture · choose length & bundle count',
+      subtitle: 'Smooth body waves with an easy, polished finish.',
+      description: 'Bodywave bundles with a soft S-shaped pattern. Select your length and bundle count to build the set you need.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Bodywave hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Styling and installation are not included.',
+      care: 'Detangle gently and use heat protection when styling. Wrap or store the hair when you are not wearing it.'
     },
     {
-      id: 'bodywave-bundles', name: 'Bodywave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '100g each', meta: 'Cambodian raw or virgin hair',
-      subtitle: 'Soft body waves that are easy to style.', description: '100g bodywave bundles. Choose Cambodian Raw Hair or Cambodian Virgin Hair.',
-      options: [{ label: 'Hair type', hint: 'Choose one', values: ['Cambodian Raw Hair', 'Cambodian Virgin Hair'], selected: '' }],
-      what: 'Bodywave bundles, 100g each, in the hair type you select above.', hairOnly: 'Bundles only. Styling and installation are not included.', care: 'Use heat protection and detangle gently to keep the waves smooth.'
+      id: 'loose-deep-wave-bundles', name: 'Loose Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Colour options', meta: 'Loose deep wave · natural and warm shades',
+      subtitle: 'Loose, defined waves in a range of shades.',
+      description: 'Loose deep wave bundles shown in several tones. Choose your length, bundle count and preferred shade.',
+      options: bundleOptions('22 inch', '3 bundles', ['Natural Black', 'Dark Brown', 'Warm Brown', 'Honey Blonde']),
+      what: 'Loose deep wave bundles in the length, quantity and shade selected above.',
+      hairOnly: 'Bundles only. Styling and installation are not included.',
+      care: 'Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern. Use colour-safe products on lighter shades.'
     },
     {
-      id: 'straight-hair-bundles', name: 'Straight Hair Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '100g each', meta: 'Bone straight or straight · 12–30 inch',
-      subtitle: 'Smooth, straight bundles in two finishes.', description: 'Choose Bone Straight or Straight, then select a length from 12 to 30 inches. Each bundle is 100g.',
-      options: [{ label: 'Texture', hint: 'Choose one', values: ['Bone Straight', 'Straight'], selected: '' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: 'Straight hair bundles, 100g each, in the texture and length you select above.', hairOnly: 'Bundles only. Installation is not included; take them to your stylist.', care: 'Wrap or tie the hair before bed, and use heat protection when styling.'
+      id: 'kinky-curly-wig', name: 'Kinky Curly Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Natural texture', meta: 'Dense kinky curls · lace, length & density options',
+      subtitle: 'A full, natural-looking kinky curl pattern.',
+      description: 'A dense kinky-curly unit with tight, defined texture. Choose your lace size, length and density for the amount of fullness you prefer.',
+      options: wigOptions('22 inch', '250%', '13×6'),
+      what: 'One kinky curly wig unit in the lace size, length and density selected above.',
+      hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
+      care: 'Work through the curls gently with your fingers. Refresh with water and leave-in conditioner, and avoid heavy brushing.'
     },
     {
-      id: 'italian-curly-bundles', name: 'Italian Curly Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '100g each', meta: '12–30 inch · 100g per bundle',
-      subtitle: 'Bouncy curls with a defined shape.', description: 'Italian curly bundles, 100g each, in lengths from 12 to 30 inches.',
-      options: [{ label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: 'Italian curly hair bundles, 100g per bundle, in the length you select above.', hairOnly: 'Bundles only. Installation is not included; take them to your stylist.', care: 'Use your fingers to detangle and refresh the curls with water when needed.'
+      id: 'auburn-bodywave-wig', name: 'Auburn Bodywave Wig', category: 'Colour', categories: ['color', 'wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Warm tone', meta: 'Auburn brown · bodywave texture',
+      subtitle: 'A warm brown tone with soft body waves.',
+      description: 'A rich auburn-brown unit with a smooth bodywave pattern. Choose the lace size, length and density that suit your style.',
+      options: wigOptions('24 inch', '250%', '13×6'),
+      what: 'One auburn bodywave wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Use colour-safe products, detangle gently and apply heat protection before styling.'
     },
     {
-      id: 'human-braiding-hair', name: 'Human Hair for Braids', category: 'Braiding hair', categories: ['braiding'], price: 65, priceLabel: 'Hair from $65', badge: 'Reusable', meta: '14–24 inch · 100g',
-      subtitle: 'Human hair for boho, knotless and goddess braids.', description: '100% human hair for braids. Choose Loose Deep, Deep Wave or Curly in lengths from 14 to 24 inches.',
-      options: [{ label: 'Texture', hint: 'Choose one', values: ['Loose Deep', 'Deep Wave', 'Curly'], selected: '' }, { label: 'Length', hint: '14 to 24 inch', values: ['14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch'], selected: '' }],
-      what: '100g of human braiding hair in the texture and length you select above.', hairOnly: 'The hair is supplied on its own. Your braider can install the style you choose.', care: 'Wash gently, condition and let the hair dry fully before storing it.'
+      id: 'loose-wave-bundles', name: 'Loose Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Soft wave', meta: 'Loose wave texture · choose length & bundle count',
+      subtitle: 'Soft, flowing waves with natural movement.',
+      description: 'Loose wave bundles shown in a close-up texture video. Choose your length and bundle count for your install.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Loose wave hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Installation is not included.',
+      care: 'Brush gently from the ends upward and use a light leave-in product to maintain the wave pattern.'
     },
     {
-      id: 'pre-coloured-bundles', name: 'Pre-Coloured Bundles', category: 'Colour', categories: ['color', 'extensions'], price: 120, priceLabel: 'From $120', badge: 'Colour edit', meta: 'Blonde ombre · honey blonde · more',
-      subtitle: 'Ready-coloured hair in a range of shades.', description: 'Pre-coloured 100% human hair bundles. Choose blonde ombre, honey blonde, balayage, jet black or a bold fashion colour.',
-      options: [{ label: 'Shade', hint: 'Choose your colour', values: ['Blonde Ombre', 'Honey Blonde', 'Balayage Tone', 'Jet Black', 'Bold Fashion Colour'], selected: '' }, { label: 'Length', hint: '12 to 30 inch', values: ['12 inch', '14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'], selected: '' }],
-      what: 'Pre-coloured 100% human hair bundles in the shade and length you select above.', hairOnly: 'Bundles only. Styling and installation are not included.', care: 'Use colour-safe shampoo and conditioner, and avoid excessive heat to protect the colour.'
+      id: 'afro-kinky-wig', name: 'Afro Kinky Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Coily texture', meta: 'Full afro-kinky texture · choose length & density',
+      subtitle: 'A full, tightly coiled natural texture.',
+      description: 'An afro-kinky unit shown in a video close-up. Choose your lace size, length and density to shape the look you want.',
+      options: wigOptions('18 inch', '250%', '13×6'),
+      what: 'One afro-kinky wig unit in the options selected above.',
+      hairOnly: 'The wig unit only. Styling and installation are not included.',
+      care: 'Separate gently with your fingers, moisturize as needed and avoid brushing the hair dry.'
+    },
+    {
+      id: 'deep-wave-bundles', name: 'Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Defined waves', meta: 'Deep wave texture · choose length & bundle count',
+      subtitle: 'A deep wave pattern with plenty of definition.',
+      description: 'Deep wave bundles shown in a close-up movement video. Choose the length and bundle count for your style.',
+      options: bundleOptions('22 inch', '3 bundles'),
+      what: 'Deep wave hair bundles in the length and quantity selected above.',
+      hairOnly: 'Bundles only. Installation is not included.',
+      care: 'Detangle carefully from the ends upward and refresh with water and leave-in conditioner.'
     }
   ];
 
   const clientLooks = [
-    { title: 'Bodywave Frontal Unit', label: '30 inch · 300 density', gallery: 'looks.bodywaveGallery', product: 'bodywave-frontal-unit' },
-    { title: 'Straight Sew-In', label: '3 bundles · 26 inch · 2×6', gallery: 'looks.straightGallery', product: 'straight-sew-in-look' },
+    { title: 'Bodywave Frontal Unit', label: '30 inch · 300 density · 13×6', gallery: 'looks.bodywaveGallery', product: 'bodywave-frontal-unit' },
+    { title: 'Straight Hair Sew-In', label: 'Three bundles · 26 inch', gallery: 'looks.straightGallery', product: 'straight-sew-in-look' },
     { title: 'Blonde Ombre Wig', label: '26 inch · 13×6 · 300 density', gallery: 'looks.blondeGallery', product: 'blonde-ombre-wig' },
-    { title: 'Cambodian Bundles', label: '20, 20, 22 inch · 5×5 closure', gallery: 'looks.cambodianGallery', product: 'cambodian-bundles-look' }
+    { title: 'Loose Wave Frontal Unit', label: 'Full loose waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' }
   ];
 
   function getImage(path) {
@@ -92,8 +179,19 @@
     return IMAGE_MAP.productGalleries?.[product.id] || {};
   }
 
-  function getProductMainImage(product) {
+  function getProductMainMedia(product) {
     return getProductGalleryConfig(product).main || '';
+  }
+
+  function getVideoPoster(src) {
+    return IMAGE_MAP.videoPosters?.[src] || '';
+  }
+
+  function getProductMainImage(product) {
+    const config = getProductGalleryConfig(product);
+    const main = config.main || '';
+    if (!isVideoUrl(main)) return main;
+    return config.poster || (config.thumbnails || []).find((src) => !isVideoUrl(src)) || 'images/logo.webp';
   }
 
   function getProductGallery(product) {
@@ -144,7 +242,7 @@
     const signature = `${product.id}|${optionText(options)}`;
     const existing = cart.find((line) => line.signature === signature);
     if (existing) existing.quantity += quantity;
-    else cart.push({ signature, id: product.id, title: product.name, image: getProductMainImage(product), price: product.price, priceLabel: product.priceLabel, options, quantity });
+    else cart.push({ signature, id: product.id, title: product.name, image: getProductMainMedia(product), price: product.price, priceLabel: product.priceLabel, options, quantity });
     saveCart(cart);
     openCart();
     showToast('Added to your bag');
@@ -164,11 +262,12 @@
     }
     itemsContainer.innerHTML = cart.map((line, index) => `
       <div class="cart-line">
-        <img src="${escapeHtml(line.image || '')}" alt="${escapeHtml(line.title)}">
+        ${mediaPreviewMarkup(line.image || '', line.title, 'cart-line-media')}
         <div><h3>${escapeHtml(line.title)}</h3><p>${escapeHtml(optionText(line.options) || 'Standard selection')}</p><p>Qty ${line.quantity}</p><strong>${money(line.price * line.quantity)}</strong></div>
         <button class="cart-remove" type="button" data-remove-cart="${index}" aria-label="Remove ${escapeHtml(line.title)}"><i class="fa-regular fa-trash-can"></i></button>
       </div>`).join('');
     totalNode.textContent = money(cart.reduce((total, line) => total + line.price * line.quantity, 0));
+    activateInlineVideos(itemsContainer);
   }
 
   function openCart() {
@@ -206,20 +305,30 @@
   }
 
   function isVideoUrl(src) {
-    return /\.(mp4|webm|ogg)(?:\?.*)?$/i.test(String(src || ''));
+    return /\.(mp4|webm|ogg|mov|m4v)(?:\?.*)?$/i.test(String(src || ''));
+  }
+
+  function mediaPreviewMarkup(src, title, className = '') {
+    if (isVideoUrl(src)) {
+      const poster = getVideoPoster(src);
+      return `<video class="${escapeHtml(className)}" src="${escapeHtml(src)}"${poster ? ` poster="${escapeHtml(poster)}"` : ''} muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video" data-inline-video></video>`;
+    }
+    return `<img class="${escapeHtml(className)}" src="${escapeHtml(src || 'images/logo.webp')}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">`;
   }
 
   function galleryMediaMarkup(src, title, index) {
     if (isVideoUrl(src)) {
-      return `<video src="${escapeHtml(src)}" muted controls playsinline preload="metadata" aria-label="${escapeHtml(title)} video ${index + 1}"></video>`;
+      const poster = getVideoPoster(src);
+      return `<video src="${escapeHtml(src)}"${poster ? ` poster="${escapeHtml(poster)}"` : ''} muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video ${index + 1}" data-inline-video></video>`;
     }
-    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)} photo ${index + 1}" loading="lazy">`;
+    return `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)} photo ${index + 1}" loading="lazy" decoding="async">`;
   }
 
   function cardMarkup(product) {
+    const mainMedia = getProductMainMedia(product);
     return `<article class="product-card">
       <a class="product-card-media" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
-        <img src="${escapeHtml(getProductMainImage(product))}" alt="${escapeHtml(product.name)}" loading="lazy">
+        ${mediaPreviewMarkup(mainMedia, product.name)}
       </a>
       <button class="product-quick-add" type="button" data-product-options="${escapeHtml(product.id)}">Choose options <i class="fa-solid fa-arrow-right"></i></button>
       <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${escapeHtml(product.priceLabel)}</span></div>
@@ -229,7 +338,7 @@
   function renderHome() {
     const homeGrid = document.querySelector('[data-home-products]');
     if (homeGrid) {
-      const featuredIds = ['loose-deep-wave-wig', 'loose-deep-wave-bundles', 'italian-curly-bundles', 'pre-coloured-bundles'];
+      const featuredIds = ['loose-deep-wave-wig', 'deep-curly-wig', 'italian-curly-bundles', 'bodywave-bundles'];
       homeGrid.innerHTML = featuredIds.map((id) => products.find((product) => product.id === id)).filter(Boolean).map(cardMarkup).join('');
     }
     const lookTrack = document.querySelector('[data-looks-track]');
@@ -267,6 +376,7 @@
       grid.innerHTML = visible.map(cardMarkup).join('');
       if (resultsLabel) resultsLabel.textContent = `${visible.length} ${visible.length === 1 ? 'piece' : 'pieces'}`;
       if (emptyState) emptyState.hidden = visible.length !== 0;
+      activateInlineVideos(grid);
     }
     filterButtons.forEach((button) => button.addEventListener('click', () => { activeFilter = button.dataset.filter; update(); }));
     sort?.addEventListener('change', update);
@@ -296,9 +406,18 @@
         mainImage.hidden = true;
         mainVideo.hidden = false;
         mainVideo.src = src;
+        mainVideo.controls = true;
+        mainVideo.playsInline = true;
+        mainVideo.muted = true;
+        mainVideo.autoplay = true;
+        mainVideo.loop = true;
+        const poster = getVideoPoster(src);
+        if (poster) mainVideo.poster = poster;
+        else mainVideo.removeAttribute('poster');
         mainVideo.load();
+        mainVideo.play().catch(() => {});
       } else if (mainImage) {
-        if (mainVideo) { mainVideo.pause(); mainVideo.hidden = true; mainVideo.removeAttribute('src'); }
+        if (mainVideo) { mainVideo.pause(); mainVideo.hidden = true; mainVideo.removeAttribute('src'); mainVideo.removeAttribute('poster'); mainVideo.load(); }
         mainImage.hidden = false;
         mainImage.src = src;
         mainImage.alt = product.name;
@@ -307,7 +426,7 @@
     if (gallery[0]) setMainMedia(gallery[0]);
     const thumbs = page.querySelector('[data-product-thumbs]');
     if (thumbs) {
-      thumbs.innerHTML = gallery.map((src, index) => `<button type="button" class="product-thumb ${index === 0 ? 'is-active' : ''}" data-gallery-index="${index}" aria-label="View product media ${index + 1}">${isVideoUrl(src) ? '<span class="thumb-video-label"><i class="fa-solid fa-play"></i> VIDEO</span>' : `<img src="${escapeHtml(src)}" alt="" loading="lazy">`}</button>`).join('');
+      thumbs.innerHTML = gallery.map((src, index) => `<button type="button" class="product-thumb ${index === 0 ? 'is-active' : ''}" data-gallery-index="${index}" aria-label="View product media ${index + 1}">${isVideoUrl(src) ? `<video src="${escapeHtml(src)}"${getVideoPoster(src) ? ` poster="${escapeHtml(getVideoPoster(src))}"` : ''} muted playsinline preload="metadata"></video><span class="thumb-video-label"><i class="fa-solid fa-play"></i></span>` : `<img src="${escapeHtml(src)}" alt="" loading="lazy">`}</button>`).join('');
       thumbs.addEventListener('click', (event) => {
         const button = event.target.closest('[data-gallery-index]');
         if (!button) return;
@@ -448,7 +567,7 @@
     if (itemsNode) {
       itemsNode.innerHTML = cart.map((line) => `
         <article class="checkout-item">
-          <img src="${escapeHtml(line.image || '')}" alt="${escapeHtml(line.title)}">
+          ${mediaPreviewMarkup(line.image || '', line.title, 'checkout-item-media')}
           <div class="checkout-item-copy"><strong>${escapeHtml(line.title)}</strong><span>${escapeHtml(optionText(line.options) || 'Standard selection')}</span><span>Qty ${Number(line.quantity) || 1}</span></div>
           <strong class="checkout-item-price">${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}</strong>
         </article>`).join('');
@@ -604,6 +723,31 @@
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeCart(); document.querySelector('[data-close-menu]')?.click(); document.querySelector('[data-close-credit]')?.click(); } });
   }
 
+  let inlineVideoObserver;
+  const observedInlineVideos = new WeakSet();
+  function activateInlineVideos(root = document) {
+    const videos = [...root.querySelectorAll('video[data-inline-video]')];
+    if (!videos.length) return;
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach((video) => video.play().catch(() => {}));
+      return;
+    }
+    if (!inlineVideoObserver) {
+      inlineVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        });
+      }, { threshold: 0.25 });
+    }
+    videos.forEach((video) => {
+      if (observedInlineVideos.has(video)) return;
+      observedInlineVideos.add(video);
+      inlineVideoObserver.observe(video);
+    });
+  }
+
   function init() {
     fillImages();
     document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = new Date().getFullYear(); });
@@ -614,6 +758,7 @@
     renderProduct();
     renderOrderCart();
     renderCheckout();
+    activateInlineVideos();
     setupCustomForm();
     setupCheckout();
   }

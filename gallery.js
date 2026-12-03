@@ -8,22 +8,23 @@
   const all = [...photos, ...videos];
   const categoryLabel = (category) => ({
     client: 'CLIENT LOOK', texture: 'WIG / TEXTURE', bundles: 'BUNDLES', colour: 'COLOUR RANGE', studio: 'STUDIO MOMENT',
-    'client-video': 'CLIENT VIDEO', 'texture-video': 'TEXTURE VIDEO'
+    'client-video': 'CLIENT VIDEO', 'texture-video': 'TEXTURE VIDEO', 'bundle-video': 'BUNDLE VIDEO'
   }[category] || 'HOUSE MEDIA');
   const filterMatches = (item, filter) => {
     if (filter === 'all') return true;
     if (filter === 'videos') return item.mediaType === 'video';
     if (filter === 'client') return item.category === 'client' || item.category === 'client-video';
     if (filter === 'texture') return item.category === 'texture' || item.category === 'texture-video';
-    if (filter === 'bundles') return item.category === 'bundles' || item.category === 'colour';
+    if (filter === 'bundles') return item.category === 'bundles' || item.category === 'colour' || item.category === 'bundle-video';
     if (filter === 'studio') return item.category === 'studio';
     return true;
   };
   const safe = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const card = (item) => {
     const label = categoryLabel(item.category);
+    const poster = item.poster ? ` poster="${safe(item.poster)}"` : '';
     const media = item.mediaType === 'video'
-      ? `<video controls playsinline preload="none" poster="${safe(item.poster)}" aria-label="${safe(item.alt)}"><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video><span class="media-play"><i class="fa-solid fa-play"></i></span>`
+      ? `<video controls playsinline preload="metadata"${poster} aria-label="${safe(item.alt)}"><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video><span class="media-play"><i class="fa-solid fa-play"></i></span>`
       : `<a class="media-card-image" href="${safe(item.file)}" target="_blank" rel="noopener" aria-label="Open full image: ${safe(item.title)}"><img src="${safe(item.file)}" alt="${safe(item.alt)}" loading="lazy" decoding="async"></a>`;
     return `<figure class="media-card ${item.mediaType === 'video' ? 'is-video' : 'is-photo'}" data-media-kind="${item.mediaType}" data-media-category="${safe(item.category)}">${media}<figcaption><span>${label}</span><h2>${safe(item.title)}</h2></figcaption></figure>`;
   };
