@@ -183,17 +183,6 @@
     return getProductGalleryConfig(product).main || '';
   }
 
-  function getVideoPoster(src) {
-    return IMAGE_MAP.videoPosters?.[src] || '';
-  }
-
-  function getProductMainImage(product) {
-    const config = getProductGalleryConfig(product);
-    const main = config.main || '';
-    if (!isVideoUrl(main)) return main;
-    return config.poster || (config.thumbnails || []).find((src) => !isVideoUrl(src)) || 'images/logo.webp';
-  }
-
   function getProductGallery(product) {
     const config = getProductGalleryConfig(product);
     const main = config.main || '';
@@ -310,16 +299,14 @@
 
   function mediaPreviewMarkup(src, title, className = '') {
     if (isVideoUrl(src)) {
-      const poster = getVideoPoster(src);
-      return `<video class="${escapeHtml(className)}" src="${escapeHtml(src)}"${poster ? ` poster="${escapeHtml(poster)}"` : ''} muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video" data-inline-video></video>`;
+      return `<video class="${escapeHtml(className)}" src="${escapeHtml(src)}" muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video" data-inline-video></video>`;
     }
     return `<img class="${escapeHtml(className)}" src="${escapeHtml(src || 'images/logo.webp')}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">`;
   }
 
   function galleryMediaMarkup(src, title, index) {
     if (isVideoUrl(src)) {
-      const poster = getVideoPoster(src);
-      return `<video src="${escapeHtml(src)}"${poster ? ` poster="${escapeHtml(poster)}"` : ''} muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video ${index + 1}" data-inline-video></video>`;
+      return `<video src="${escapeHtml(src)}" muted autoplay loop playsinline preload="metadata" aria-label="${escapeHtml(title)} video ${index + 1}" data-inline-video></video>`;
     }
     return `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)} photo ${index + 1}" loading="lazy" decoding="async">`;
   }
@@ -411,13 +398,10 @@
         mainVideo.muted = true;
         mainVideo.autoplay = true;
         mainVideo.loop = true;
-        const poster = getVideoPoster(src);
-        if (poster) mainVideo.poster = poster;
-        else mainVideo.removeAttribute('poster');
         mainVideo.load();
         mainVideo.play().catch(() => {});
       } else if (mainImage) {
-        if (mainVideo) { mainVideo.pause(); mainVideo.hidden = true; mainVideo.removeAttribute('src'); mainVideo.removeAttribute('poster'); mainVideo.load(); }
+        if (mainVideo) { mainVideo.pause(); mainVideo.hidden = true; mainVideo.removeAttribute('src'); mainVideo.load(); }
         mainImage.hidden = false;
         mainImage.src = src;
         mainImage.alt = product.name;
@@ -426,7 +410,8 @@
     if (gallery[0]) setMainMedia(gallery[0]);
     const thumbs = page.querySelector('[data-product-thumbs]');
     if (thumbs) {
-      thumbs.innerHTML = gallery.map((src, index) => `<button type="button" class="product-thumb ${index === 0 ? 'is-active' : ''}" data-gallery-index="${index}" aria-label="View product media ${index + 1}">${isVideoUrl(src) ? `<video src="${escapeHtml(src)}"${getVideoPoster(src) ? ` poster="${escapeHtml(getVideoPoster(src))}"` : ''} muted playsinline preload="metadata"></video><span class="thumb-video-label"><i class="fa-solid fa-play"></i></span>` : `<img src="${escapeHtml(src)}" alt="" loading="lazy">`}</button>`).join('');
+      thumbs.innerHTML = gallery.map((src, index) => `<button type="button" class="product-thumb ${index === 0 ? 'is-active' : ''}" data-gallery-index="${index}" aria-label="View product media ${index + 1}">${isVideoUrl(src) ? `<video src="${escapeHtml(src)}" muted autoplay loop playsinline preload="metadata" data-inline-video></video><span class="thumb-video-label"><i class="fa-solid fa-play"></i></span>` : `<img src="${escapeHtml(src)}" alt="" loading="lazy">`}</button>`).join('');
+      activateInlineVideos(thumbs);
       thumbs.addEventListener('click', (event) => {
         const button = event.target.closest('[data-gallery-index]');
         if (!button) return;
