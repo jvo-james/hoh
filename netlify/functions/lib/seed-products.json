@@ -1,0 +1,1099 @@
+[
+  {
+    "id": "bodywave-frontal-unit",
+    "name": "Bodywave Frontal Unit",
+    "category": "Wigs",
+    "categories": [
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Client favourite",
+    "meta": "30 inch · 300 density · 13×6",
+    "subtitle": "Soft, flowing body waves with a full finish.",
+    "description": "A long bodywave unit with the smooth, brushed-out movement shown in the photos. Choose your lace size, length and density to make the look your own.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "30 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "300%"
+      }
+    ],
+    "what": "One bodywave wig unit in the lace size, length and density you select.",
+    "hairOnly": "The unit is supplied on its own. Styling and installation are not included.",
+    "care": "Detangle gently from the ends upward. Use heat protection when styling and store the unit carefully between wears.",
+    "images": [
+      {
+        "url": "images/a1.jpg",
+        "alt": "Bodywave Frontal Unit"
+      },
+      {
+        "url": "images/a2.jpg",
+        "alt": "Bodywave Frontal Unit"
+      },
+      {
+        "url": "images/a3.jpg",
+        "alt": "Bodywave Frontal Unit"
+      },
+      {
+        "url": "images/a4.mp4",
+        "alt": "Bodywave Frontal Unit"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "straight-sew-in-look",
+    "name": "Straight Hair Sew-In Look",
+    "category": "Extensions",
+    "categories": [
+      "extensions"
+    ],
+    "price": 85,
+    "priceLabel": "Bundles from $85",
+    "badge": "Client look",
+    "meta": "3 bundles · 26 inch · closure options",
+    "subtitle": "A sleek, long straight finish.",
+    "description": "A straight sew-in look with a smooth, natural finish. Select your bundle length, bundle count and closure size for the style you have in mind.",
+    "options": [
+      {
+        "label": "Length",
+        "hint": "Choose your bundle length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "26 inch"
+      },
+      {
+        "label": "Bundle set",
+        "hint": "Choose how many bundles you need",
+        "values": [
+          "2 bundles",
+          "3 bundles",
+          "4 bundles"
+        ],
+        "selected": "3 bundles"
+      },
+      {
+        "label": "Closure size",
+        "hint": "Choose your closure",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "2×6"
+      }
+    ],
+    "what": "Straight hair bundles in the length and quantity you select. A closure can be selected above.",
+    "hairOnly": "Hair only. Installation and styling are not included.",
+    "care": "Wrap or tie the hair before bed, brush gently and use heat protection when styling.",
+    "images": [
+      {
+        "url": "images/b1.jpg",
+        "alt": "Straight Hair Sew-In Look"
+      },
+      {
+        "url": "images/b2.jpg",
+        "alt": "Straight Hair Sew-In Look"
+      },
+      {
+        "url": "images/b3.jpg",
+        "alt": "Straight Hair Sew-In Look"
+      },
+      {
+        "url": "images/b4.jpg",
+        "alt": "Straight Hair Sew-In Look"
+      },
+      {
+        "url": "images/b5.jpg",
+        "alt": "Straight Hair Sew-In Look"
+      },
+      {
+        "url": "images/b6.jpg",
+        "alt": "Straight Hair Sew-In Look"
+      },
+      {
+        "url": "images/b7.jpg",
+        "alt": "Straight Hair Sew-In Look"
+      },
+      {
+        "url": "images/b8.mp4",
+        "alt": "Straight Hair Sew-In Look"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "chestnut-straight-wig",
+    "name": "Chestnut Straight Wig",
+    "category": "Wigs",
+    "categories": [
+      "wigs",
+      "color"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "New look",
+    "meta": "Warm chestnut brown · straight finish",
+    "subtitle": "A rich brown shade with a smooth, straight finish.",
+    "description": "A sleek, chestnut-toned unit with long, smooth lengths. Choose the lace size, length and density that suit your look.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "24 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "250%"
+      }
+    ],
+    "what": "One chestnut straight wig unit in the options selected above.",
+    "hairOnly": "The wig unit only. Styling and installation are not included.",
+    "care": "Keep the lengths smooth with gentle brushing and heat protection. Store the unit away from direct sunlight.",
+    "images": [
+      {
+        "url": "images/c1.jpg",
+        "alt": "Chestnut Straight Wig"
+      },
+      {
+        "url": "images/c2.mp4",
+        "alt": "Chestnut Straight Wig"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "deep-curly-wig",
+    "name": "Deep Curly Wig",
+    "category": "Wigs",
+    "categories": [
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Defined texture",
+    "meta": "Deep curl pattern · customizable fullness",
+    "subtitle": "Full curls with plenty of texture.",
+    "description": "A full curly unit with a defined, textured pattern. Select your lace size, length and density to get the amount of volume you prefer.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "24 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "250%"
+      }
+    ],
+    "what": "One deep curly wig unit in the lace size, length and density selected above.",
+    "hairOnly": "The unit is supplied on its own. Installation and styling are not included.",
+    "care": "Separate curls gently with your fingers, refresh with water and a light leave-in product, and avoid brushing the hair dry.",
+    "images": [
+      {
+        "url": "images/d1.jpg",
+        "alt": "Deep Curly Wig"
+      },
+      {
+        "url": "images/d2.jpg",
+        "alt": "Deep Curly Wig"
+      },
+      {
+        "url": "images/d3.mp4",
+        "alt": "Deep Curly Wig"
+      },
+      {
+        "url": "images/d4.mp4",
+        "alt": "Deep Curly Wig"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "loose-deep-wave-wig",
+    "name": "Loose Deep Wave Wig",
+    "category": "Wigs",
+    "categories": [
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Soft waves",
+    "meta": "Loose deep wave · choose length & density",
+    "subtitle": "Defined waves that keep their shape.",
+    "description": "A loose deep wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "26 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "250%"
+      }
+    ],
+    "what": "One loose deep wave wig unit in the options selected above.",
+    "hairOnly": "The wig unit only. Styling and installation are not included.",
+    "care": "Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.",
+    "images": [
+      {
+        "url": "images/e1.jpg",
+        "alt": "Loose Deep Wave Wig"
+      },
+      {
+        "url": "images/e2.jpg",
+        "alt": "Loose Deep Wave Wig"
+      },
+      {
+        "url": "images/e3.jpg",
+        "alt": "Loose Deep Wave Wig"
+      },
+      {
+        "url": "images/e4.jpg",
+        "alt": "Loose Deep Wave Wig"
+      },
+      {
+        "url": "images/e5.jpg",
+        "alt": "Loose Deep Wave Wig"
+      },
+      {
+        "url": "images/e6.mp4",
+        "alt": "Loose Deep Wave Wig"
+      },
+      {
+        "url": "images/e7.mp4",
+        "alt": "Loose Deep Wave Wig"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "blonde-ombre-wig",
+    "name": "Blonde Ombre Wig",
+    "category": "Colour",
+    "categories": [
+      "color",
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Client look",
+    "meta": "26 inch · 13×6 · 300 density",
+    "subtitle": "Warm blonde lengths with darker roots.",
+    "description": "A blonde ombre unit with darker roots and warm, flowing lengths. Choose the lace size, length and density for your preferred finish.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "26 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "300%"
+      }
+    ],
+    "what": "One blonde ombre wig unit in the options selected above.",
+    "hairOnly": "The wig unit only. Styling and installation are not included.",
+    "care": "Use colour-safe shampoo and conditioner, keep heat to a moderate setting and protect the lighter lengths from excessive sun exposure.",
+    "images": [
+      {
+        "url": "images/f1.jpg",
+        "alt": "Blonde Ombre Wig"
+      },
+      {
+        "url": "images/f2.jpg",
+        "alt": "Blonde Ombre Wig"
+      },
+      {
+        "url": "images/f3.jpg",
+        "alt": "Blonde Ombre Wig"
+      },
+      {
+        "url": "images/f4.jpg",
+        "alt": "Blonde Ombre Wig"
+      },
+      {
+        "url": "images/f5.jpg",
+        "alt": "Blonde Ombre Wig"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "loose-wave-frontal-unit",
+    "name": "Loose Wave Frontal Unit",
+    "category": "Wigs",
+    "categories": [
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Client look",
+    "meta": "Full loose waves · lace, length & density options",
+    "subtitle": "Long, voluminous waves with a soft finish.",
+    "description": "A full loose-wave look shown on a client. Choose your lace size, length and density to create a finish that feels right for you.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "26 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "250%"
+      }
+    ],
+    "what": "One loose wave wig unit in the lace size, length and density selected above.",
+    "hairOnly": "The unit is supplied on its own. Styling and installation are not included.",
+    "care": "Brush gently from the ends upward and use heat protection. Refresh the wave pattern with a little water and leave-in conditioner.",
+    "images": [
+      {
+        "url": "images/g1.jpg",
+        "alt": "Loose Wave Frontal Unit"
+      },
+      {
+        "url": "images/g2.jpg",
+        "alt": "Loose Wave Frontal Unit"
+      },
+      {
+        "url": "images/g3.jpg",
+        "alt": "Loose Wave Frontal Unit"
+      },
+      {
+        "url": "images/g4.mp4",
+        "alt": "Loose Wave Frontal Unit"
+      },
+      {
+        "url": "images/g5.mp4",
+        "alt": "Loose Wave Frontal Unit"
+      },
+      {
+        "url": "images/g6.mp4",
+        "alt": "Loose Wave Frontal Unit"
+      },
+      {
+        "url": "images/g7.mp4",
+        "alt": "Loose Wave Frontal Unit"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "italian-curly-bundles",
+    "name": "Italian Curly Bundles",
+    "category": "Extensions",
+    "categories": [
+      "extensions"
+    ],
+    "price": 85,
+    "priceLabel": "Bundles from $85",
+    "badge": "Defined curls",
+    "meta": "Curly texture · choose length & bundle count",
+    "subtitle": "A defined curl pattern with natural volume.",
+    "description": "Curly bundles with a full, textured finish. Choose the length and number of bundles you need for your style.",
+    "options": [
+      {
+        "label": "Length",
+        "hint": "Choose your bundle length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "22 inch"
+      },
+      {
+        "label": "Bundle set",
+        "hint": "Choose how many bundles you need",
+        "values": [
+          "2 bundles",
+          "3 bundles",
+          "4 bundles"
+        ],
+        "selected": "3 bundles"
+      }
+    ],
+    "what": "Curly hair bundles in the length and quantity selected above.",
+    "hairOnly": "Bundles only. Installation is not included; take them to your stylist.",
+    "care": "Use your fingers to separate the curls. Refresh with water and leave-in conditioner, and allow the hair to dry fully before storing.",
+    "images": [
+      {
+        "url": "images/h1.jpg",
+        "alt": "Italian Curly Bundles"
+      },
+      {
+        "url": "images/h2.jpg",
+        "alt": "Italian Curly Bundles"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "bodywave-bundles",
+    "name": "Bodywave Bundles",
+    "category": "Extensions",
+    "categories": [
+      "extensions"
+    ],
+    "price": 85,
+    "priceLabel": "Bundles from $85",
+    "badge": "Soft body wave",
+    "meta": "Bodywave texture · choose length & bundle count",
+    "subtitle": "Smooth body waves with an easy, polished finish.",
+    "description": "Bodywave bundles with a soft S-shaped pattern. Select your length and bundle count to build the set you need.",
+    "options": [
+      {
+        "label": "Length",
+        "hint": "Choose your bundle length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "22 inch"
+      },
+      {
+        "label": "Bundle set",
+        "hint": "Choose how many bundles you need",
+        "values": [
+          "2 bundles",
+          "3 bundles",
+          "4 bundles"
+        ],
+        "selected": "3 bundles"
+      }
+    ],
+    "what": "Bodywave hair bundles in the length and quantity selected above.",
+    "hairOnly": "Bundles only. Styling and installation are not included.",
+    "care": "Detangle gently and use heat protection when styling. Wrap or store the hair when you are not wearing it.",
+    "images": [
+      {
+        "url": "images/i1.jpg",
+        "alt": "Bodywave Bundles"
+      },
+      {
+        "url": "images/i2.jpg",
+        "alt": "Bodywave Bundles"
+      },
+      {
+        "url": "images/i3.mp4",
+        "alt": "Bodywave Bundles"
+      },
+      {
+        "url": "images/i4.mp4",
+        "alt": "Bodywave Bundles"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "loose-deep-wave-bundles",
+    "name": "Loose Deep Wave Bundles",
+    "category": "Extensions",
+    "categories": [
+      "extensions"
+    ],
+    "price": 85,
+    "priceLabel": "Bundles from $85",
+    "badge": "Colour options",
+    "meta": "Loose deep wave · natural and warm shades",
+    "subtitle": "Loose, defined waves in a range of shades.",
+    "description": "Loose deep wave bundles shown in several tones. Choose your length, bundle count and preferred shade.",
+    "options": [
+      {
+        "label": "Length",
+        "hint": "Choose your bundle length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "22 inch"
+      },
+      {
+        "label": "Bundle set",
+        "hint": "Choose how many bundles you need",
+        "values": [
+          "2 bundles",
+          "3 bundles",
+          "4 bundles"
+        ],
+        "selected": "3 bundles"
+      },
+      {
+        "label": "Shade",
+        "hint": "Choose your colour",
+        "values": [
+          "Natural Black",
+          "Dark Brown",
+          "Warm Brown",
+          "Honey Blonde"
+        ],
+        "selected": "Natural Black"
+      }
+    ],
+    "what": "Loose deep wave bundles in the length, quantity and shade selected above.",
+    "hairOnly": "Bundles only. Styling and installation are not included.",
+    "care": "Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern. Use colour-safe products on lighter shades.",
+    "images": [
+      {
+        "url": "images/j1.jpg",
+        "alt": "Loose Deep Wave Bundles"
+      },
+      {
+        "url": "images/j2.jpg",
+        "alt": "Loose Deep Wave Bundles"
+      },
+      {
+        "url": "images/j3.jpg",
+        "alt": "Loose Deep Wave Bundles"
+      },
+      {
+        "url": "images/j4.jpg",
+        "alt": "Loose Deep Wave Bundles"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "kinky-curly-wig",
+    "name": "Kinky Curly Wig",
+    "category": "Wigs",
+    "categories": [
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Natural texture",
+    "meta": "Dense kinky curls · lace, length & density options",
+    "subtitle": "A full, natural-looking kinky curl pattern.",
+    "description": "A dense kinky-curly unit with tight, defined texture. Choose your lace size, length and density for the amount of fullness you prefer.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "22 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "250%"
+      }
+    ],
+    "what": "One kinky curly wig unit in the lace size, length and density selected above.",
+    "hairOnly": "The unit is supplied on its own. Styling and installation are not included.",
+    "care": "Work through the curls gently with your fingers. Refresh with water and leave-in conditioner, and avoid heavy brushing.",
+    "images": [
+      {
+        "url": "images/m1.jpg",
+        "alt": "Kinky Curly Wig"
+      },
+      {
+        "url": "images/m2.jpg",
+        "alt": "Kinky Curly Wig"
+      },
+      {
+        "url": "images/m3.mp4",
+        "alt": "Kinky Curly Wig"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "auburn-bodywave-wig",
+    "name": "Auburn Bodywave Wig",
+    "category": "Colour",
+    "categories": [
+      "color",
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Warm tone",
+    "meta": "Auburn brown · bodywave texture",
+    "subtitle": "A warm brown tone with soft body waves.",
+    "description": "A rich auburn-brown unit with a smooth bodywave pattern. Choose the lace size, length and density that suit your style.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "24 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "250%"
+      }
+    ],
+    "what": "One auburn bodywave wig unit in the options selected above.",
+    "hairOnly": "The wig unit only. Styling and installation are not included.",
+    "care": "Use colour-safe products, detangle gently and apply heat protection before styling.",
+    "images": [
+      {
+        "url": "images/n1.jpg",
+        "alt": "Auburn Bodywave Wig"
+      },
+      {
+        "url": "images/n2.mp4",
+        "alt": "Auburn Bodywave Wig"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "loose-wave-bundles",
+    "name": "Loose Wave Bundles",
+    "category": "Extensions",
+    "categories": [
+      "extensions"
+    ],
+    "price": 85,
+    "priceLabel": "Bundles from $85",
+    "badge": "Soft wave",
+    "meta": "Loose wave texture · choose length & bundle count",
+    "subtitle": "Soft, flowing waves with natural movement.",
+    "description": "Loose wave bundles shown in a close-up texture video. Choose your length and bundle count for your install.",
+    "options": [
+      {
+        "label": "Length",
+        "hint": "Choose your bundle length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "22 inch"
+      },
+      {
+        "label": "Bundle set",
+        "hint": "Choose how many bundles you need",
+        "values": [
+          "2 bundles",
+          "3 bundles",
+          "4 bundles"
+        ],
+        "selected": "3 bundles"
+      }
+    ],
+    "what": "Loose wave hair bundles in the length and quantity selected above.",
+    "hairOnly": "Bundles only. Installation is not included.",
+    "care": "Brush gently from the ends upward and use a light leave-in product to maintain the wave pattern.",
+    "images": [
+      {
+        "url": "images/o.mp4",
+        "alt": "Loose Wave Bundles"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "afro-kinky-wig",
+    "name": "Afro Kinky Wig",
+    "category": "Wigs",
+    "categories": [
+      "wigs"
+    ],
+    "price": 150,
+    "priceLabel": "Units from $150",
+    "badge": "Coily texture",
+    "meta": "Full afro-kinky texture · choose length & density",
+    "subtitle": "A full, tightly coiled natural texture.",
+    "description": "An afro-kinky unit shown in a video close-up. Choose your lace size, length and density to shape the look you want.",
+    "options": [
+      {
+        "label": "Lace size",
+        "hint": "Choose your lace size",
+        "values": [
+          "2×6",
+          "5×5",
+          "13×4",
+          "13×6"
+        ],
+        "selected": "13×6"
+      },
+      {
+        "label": "Length",
+        "hint": "Choose your length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "18 inch"
+      },
+      {
+        "label": "Density",
+        "hint": "Choose how full you want your unit",
+        "values": [
+          "180%",
+          "200%",
+          "250%",
+          "300%",
+          "350%"
+        ],
+        "selected": "250%"
+      }
+    ],
+    "what": "One afro-kinky wig unit in the options selected above.",
+    "hairOnly": "The wig unit only. Styling and installation are not included.",
+    "care": "Separate gently with your fingers, moisturize as needed and avoid brushing the hair dry.",
+    "images": [
+      {
+        "url": "images/p.mp4",
+        "alt": "Afro Kinky Wig"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  },
+  {
+    "id": "deep-wave-bundles",
+    "name": "Deep Wave Bundles",
+    "category": "Extensions",
+    "categories": [
+      "extensions"
+    ],
+    "price": 85,
+    "priceLabel": "Bundles from $85",
+    "badge": "Defined waves",
+    "meta": "Deep wave texture · choose length & bundle count",
+    "subtitle": "A deep wave pattern with plenty of definition.",
+    "description": "Deep wave bundles shown in a close-up movement video. Choose the length and bundle count for your style.",
+    "options": [
+      {
+        "label": "Length",
+        "hint": "Choose your bundle length",
+        "values": [
+          "14 inch",
+          "16 inch",
+          "18 inch",
+          "20 inch",
+          "22 inch",
+          "24 inch",
+          "26 inch",
+          "28 inch",
+          "30 inch"
+        ],
+        "selected": "22 inch"
+      },
+      {
+        "label": "Bundle set",
+        "hint": "Choose how many bundles you need",
+        "values": [
+          "2 bundles",
+          "3 bundles",
+          "4 bundles"
+        ],
+        "selected": "3 bundles"
+      }
+    ],
+    "what": "Deep wave hair bundles in the length and quantity selected above.",
+    "hairOnly": "Bundles only. Installation is not included.",
+    "care": "Detangle carefully from the ends upward and refresh with water and leave-in conditioner.",
+    "images": [
+      {
+        "url": "images/q.mp4",
+        "alt": "Deep Wave Bundles"
+      }
+    ],
+    "specifications": {},
+    "isActive": true
+  }
+]
