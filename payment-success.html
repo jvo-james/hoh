@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F3ED">
+  <meta name="description" content="Your House of Hair order confirmation and invoice.">
+  <title>Order confirmed | House of Hair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="payment-success.js" defer></script>
+</head>
+<body id="top" class="payment-success-page">
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="index.html" aria-label="House of Hair home"><span class="brand-mark"><span class="success-brand-monogram">H</span></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="shop.html">Shop all</a><a href="gallery.html">Gallery</a><a href="custom-order.html">Custom order</a></nav>
+    <div class="header-actions"><a class="custom-link" href="shop.html">Keep browsing <i class="fa-solid fa-arrow-right"></i></a></div>
+  </div></header>
+  <main class="payment-success-main page-wrap">
+    <div class="payment-success-loading" id="paymentLoading"><span class="payment-loader"></span><span class="eyebrow">CONFIRMING YOUR PAYMENT</span><h1>One moment<br><em>while we check.</em></h1><p>We’re checking the payment confirmation with Stripe. This page will update as soon as it is verified.</p></div>
+    <section class="payment-success-card" id="paymentConfirmed" hidden>
+      <div class="payment-success-top"><div class="payment-check"><i class="fa-solid fa-check"></i></div><span class="eyebrow">PAYMENT RECEIVED · THANK YOU</span><h1>You’re all set.<br><em>We’ve got your order.</em></h1><p>Your payment has been confirmed and your order is now with the House of Hair team. A confirmation email will follow shortly.</p><div class="payment-order-reference"><span>YOUR ORDER NUMBER</span><strong id="successOrderNumber">HOH-00000</strong><span id="successOrderDate"></span></div></div>
+      <div class="payment-order-content"><div class="payment-order-heading"><div><span class="eyebrow">A LITTLE LOOK BACK</span><h2>Your order details</h2></div><span class="payment-status-label"><i class="fa-solid fa-circle-check"></i> Paid</span></div><div class="payment-success-items" id="successItems"></div><div class="payment-success-totals"><div><span>Subtotal</span><strong id="successSubtotal">$0.00</strong></div><div><span>Shipping</span><strong id="successShipping">$0.00</strong></div><div class="payment-grand-total"><span>Total paid</span><strong id="successTotal">$0.00</strong></div></div><div class="payment-customer-block"><div><span class="eyebrow">CONFIRMATION SENT TO</span><strong id="successCustomerName"></strong><span id="successCustomerEmail"></span></div><div><span class="eyebrow">ORDER STATUS</span><strong id="successOrderStatus">Processing</strong><span>We’ll email you when this changes.</span></div></div><div class="payment-success-actions"><a class="button button-dark" id="invoiceDownload" href="#"><i class="fa-solid fa-file-pdf"></i> Download your invoice</a><a class="button button-outline" href="shop.html">Back to the shop <i class="fa-solid fa-arrow-right"></i></a></div><p class="payment-invoice-note">Your invoice is a PDF, ready to save or print. Keep your order number for any questions.</p></div>
+    </section>
+    <section class="payment-success-error" id="paymentError" hidden><span class="eyebrow">WE COULDN’T VERIFY THIS PAYMENT</span><h1>Let’s check<br><em>that again.</em></h1><p id="paymentErrorMessage">The payment confirmation hasn’t reached us yet. Please refresh this page in a moment or contact the House of Hair team.</p><a class="button button-dark" href="shop.html">Return to the shop <i class="fa-solid fa-arrow-right"></i></a></section>
+    <div class="payment-success-signoff"><span>HOUSE OF HAIR</span><span>Good hair days, ahead.</span></div>
+  </main>
+  <footer class="site-footer"><div class="footer-main page-wrap"><div class="footer-brand"><a class="wordmark footer-wordmark" href="index.html"><span class="brand-mark"><span class="success-brand-monogram">H</span></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a><p>Quality human hair for your next style.</p><div class="footer-social" data-footer-social aria-label="Follow House of Hair"><a href="#" data-social="instagram" aria-label="Instagram" hidden><i class="fa-brands fa-instagram"></i></a><a href="#" data-social="snapchat" aria-label="Snapchat" hidden><i class="fa-brands fa-snapchat"></i></a><a href="#" data-social="tiktok" aria-label="TikTok" hidden><i class="fa-brands fa-tiktok"></i></a><a href="#" data-social="whatsapp" aria-label="WhatsApp" hidden><i class="fa-brands fa-whatsapp"></i></a></div></div><div class="footer-col"><span class="footer-heading">SHOP</span><a href="shop.html">All hair</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=extensions">Bundles</a></div><div class="footer-col"><span class="footer-heading">NEED HELP?</span><a href="custom-order.html">Custom order</a><a href="gallery.html">Gallery</a></div><div class="footer-note"><span class="eyebrow">THANK YOU</span><p>We’re grateful you chose the House of Hair. We’ll take it from here.</p></div></div><div class="footer-bottom page-wrap"><span>© <span data-year></span> House of Hair</span><a class="back-to-top" href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div></footer>
+</body>
+</html>

@@ -21,7 +21,7 @@
     ...(shades ? [{ label: 'Shade', hint: 'Choose your colour', values: shades, selected: shades[0] }] : [])
   ];
 
-  const products = [
+  let products = [
     {
       id: 'bodywave-frontal-unit', name: 'Bodywave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client favourite', meta: '30 inch · 300 density · 13×6',
       subtitle: 'Soft, flowing body waves with a full finish.',
@@ -179,15 +179,18 @@
     return IMAGE_MAP.productGalleries?.[product.id] || {};
   }
 
+  function imageUrl(image) { return typeof image === 'string' ? image : String(image?.url || ''); }
+
   function getProductMainMedia(product) {
-    return getProductGalleryConfig(product).main || '';
+    const uploaded = Array.isArray(product.images) ? imageUrl(product.images[0]) : '';
+    return uploaded || getProductGalleryConfig(product).main || '';
   }
 
   function getProductGallery(product) {
+    if (Array.isArray(product.images) && product.images.length) return product.images.map(imageUrl).filter(Boolean);
     const config = getProductGalleryConfig(product);
     const main = config.main || '';
     const thumbnails = Array.isArray(config.thumbnails) ? config.thumbnails : [];
-    // The main image is also the first selectable thumbnail.
     return [main, ...thumbnails].filter(Boolean);
   }
 
@@ -199,7 +202,7 @@
   }
 
   function productById(id) {
-    return products.find((item) => item.id === id) || products[0];
+    return products.find((item) => item.id === id) || (id ? null : products[0]);
   }
 
   function optionText(options) {
@@ -351,6 +354,8 @@
     const queryCategory = params.get('category');
     if (queryCategory) activeFilter = queryCategory;
     const filterButtons = [...document.querySelectorAll('[data-filter]')];
+    const allCount = document.querySelector('[data-count-all]');
+    if (allCount) allCount.textContent = String(products.length);
     const sort = document.querySelector('[data-sort]');
     const emptyState = document.querySelector('[data-empty-state]');
     const resultsLabel = document.querySelector('[data-results-label]');
@@ -376,6 +381,11 @@
     if (!page) return;
     const params = new URLSearchParams(window.location.search);
     const product = productById(params.get('id'));
+    if (!product) {
+      document.title = 'Product unavailable | House of Hair';
+      page.innerHTML = '<div class="product-unavailable"><span class="eyebrow">A LITTLE CHANGE IN THE COLLECTION</span><h1>This piece is no longer <em>available.</em></h1><p>Have something similar in mind? We can help you find it or put together a custom piece.</p><div><a class="button button-dark" href="shop.html">Explore the shop</a><a class="under-link" href="custom-order.html">Request a custom piece</a></div></div>';
+      return;
+    }
     document.title = `${product.name} | House of Hair`;
     const setText = (selector, text) => { const node = page.querySelector(selector); if (node) node.textContent = text; };
     setText('[data-breadcrumb-name]', product.name);
@@ -393,7 +403,8 @@
         mainImage.hidden = true;
         mainVideo.hidden = false;
         mainVideo.src = src;
-        mainVideo.controls = true;
+        mainVideo.controls = false;
+        mainVideo.removeAttribute('controls');
         mainVideo.playsInline = true;
         mainVideo.muted = true;
         mainVideo.autoplay = true;
@@ -438,7 +449,12 @@
 
     const accordion = page.querySelector('[data-product-accordions]');
     if (accordion) {
+      const specifications = Object.entries(product.specifications || {}).filter(([key, value]) => String(key).trim() && String(value).trim());
+      const specificationDetails = specifications.length
+        ? `<details><summary>Product specifications</summary><dl class="product-spec-grid">${specifications.map(([key, value]) => `<div><dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></details>`
+        : '';
       accordion.innerHTML = `
+        ${specificationDetails}
         <details open><summary>What you're buying</summary><p>${escapeHtml(product.what)}</p></details>
         <details><summary>Styling and installation</summary><p>${escapeHtml(product.hairOnly)}</p></details>
         <details><summary>Care notes</summary><p>${escapeHtml(product.care)}</p></details>`;
@@ -484,47 +500,72 @@
   function setupCustomForm() {
     const form = document.querySelector('[data-custom-form]');
     if (!form) return;
-    form.addEventListener('submit', (event) => {
+    const fileInput = form.querySelector('[name="referenceImages"]');
+    const preview = form.querySelector('[data-upload-preview]');
+    const submit = form.querySelector('[type="submit"]');
+    const selectedFiles = () => [...(fileInput?.files || [])].slice(0, 8);
+    fileInput?.addEventListener('change', () => {
+      const files = selectedFiles();
+      if (fileInput.files.length > 8) showToast('Please choose up to eight reference photos.');
+      if (preview) preview.innerHTML = files.map((file) => `<span class="upload-preview-item"><img src="${URL.createObjectURL(file)}" alt=""><span>${escapeHtml(file.name)}</span></span>`).join('');
+    });
+
+    async function uploadReference(file) {
+      const signatureResponse = await fetch('/api/cloudinary-signature', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ purpose: 'custom-order' })
+      });
+      const signature = await signatureResponse.json();
+      if (!signatureResponse.ok) throw new Error(signature.error || 'Image upload is not configured yet.');
+      const upload = new FormData();
+      upload.append('file', file);
+      upload.append('api_key', signature.apiKey);
+      upload.append('timestamp', signature.timestamp);
+      upload.append('folder', signature.folder);
+      upload.append('signature', signature.signature);
+      const result = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(signature.cloudName)}/image/upload`, { method: 'POST', body: upload });
+      const uploaded = await result.json();
+      if (!result.ok || !uploaded.secure_url) throw new Error(uploaded.error?.message || 'One of the photos could not be uploaded.');
+      return uploaded.secure_url;
+    }
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
+      const files = selectedFiles();
+      if (files.some((file) => !file.type.startsWith('image/'))) { showToast('Please upload image files only.'); return; }
+      if (files.some((file) => file.size > 10 * 1024 * 1024)) { showToast('Each reference photo must be 10 MB or smaller.'); return; }
       const data = new FormData(form);
-      const fields = [
-        ['Product type', 'productType'], ['Texture', 'texture'], ['Length', 'length'], ['Colour', 'colour'], ['Lace size', 'lace'], ['Density', 'density'], ['Hair type', 'hairType'], ['Quantity', 'quantity'], ['Additional details', 'details']
-      ];
-      const lines = ['HOUSE OF HAIR · CUSTOM ORDER REQUEST', ''];
-      fields.forEach(([label, key]) => { const value = String(data.get(key) || '').trim(); if (value) lines.push(`${label}: ${value}`); });
-      lines.push('', 'CUSTOMER DETAILS');
-      lines.push(`Name: ${String(data.get('name') || '').trim()}`);
-      lines.push(`Email: ${String(data.get('email') || '').trim()}`);
-      lines.push(`Phone / WhatsApp: ${String(data.get('phone') || '').trim()}`);
-      lines.push(`Preferred contact: ${String(data.get('contact') || '').trim()}`);
-      const cart = readCart();
-      if (cart.length) {
-        lines.push('', 'BAG ITEMS');
-        cart.forEach((line) => lines.push(`${line.quantity} × ${line.title} | ${optionText(line.options)} | ${money(line.price * line.quantity)}`));
+      const payload = {};
+      ['productType','texture','length','colour','lace','density','hairType','quantity','budget','neededBy','details','name','email','phone','contact'].forEach((key) => { payload[key] = String(data.get(key) || '').trim(); });
+      payload.cartItems = readCart().map((line) => ({ id: line.id, title: line.title, image: line.image || '', quantity: line.quantity, options: line.options }));
+      payload.marketingConsent = data.get('marketingConsent') === 'yes';
+      if (submit) { submit.disabled = true; submit.dataset.originalText = submit.innerText; submit.innerText = 'Sending your request…'; }
+      try {
+        const images = [];
+        for (const file of files) images.push(await uploadReference(file));
+        payload.images = images;
+        const result = await fetch('/api/custom-order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const responseData = await result.json();
+        if (!result.ok) throw new Error(responseData.error || 'Your request could not be sent.');
+        const layout = document.querySelector('.custom-layout');
+        const success = document.querySelector('[data-request-success]');
+        const output = document.querySelector('[data-request-output]');
+        if (output) output.value = `Your request number is ${responseData.requestNumber}.\n\n${responseData.customerEmailSent ? `We’ve sent a confirmation to ${payload.email}.` : 'Your request has been received, but the confirmation email could not be sent just now.'} The House of Hair team will review your details and get in touch using your preferred contact method.`;
+        if (layout) layout.hidden = true;
+        if (success) { success.hidden = false; success.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      } catch (error) {
+        showToast(error.message || 'Something went wrong. Please try again.');
+      } finally {
+        if (submit) { submit.disabled = false; submit.innerText = submit.dataset.originalText || 'Send my request'; }
       }
-      lines.push('', 'Please confirm availability and the final price.');
-      const output = document.querySelector('[data-request-output]');
-      const success = document.querySelector('[data-request-success]');
-      const layout = document.querySelector('.custom-layout');
-      if (output) output.value = lines.join('\n');
-      if (layout) layout.hidden = true;
-      if (success) { success.hidden = false; success.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      document.querySelector('[data-copy-request]')?.focus();
     });
     document.querySelector('[data-copy-request]')?.addEventListener('click', async () => {
       const output = document.querySelector('[data-request-output]');
       if (!output) return;
-      try {
-        await navigator.clipboard.writeText(output.value);
-        showToast('Order request copied');
-      } catch (error) {
-        output.focus(); output.select();
-        showToast('Select and copy your order request');
-      }
+      try { await navigator.clipboard.writeText(output.value); showToast('Request details copied'); }
+      catch (_) { output.focus(); output.select(); showToast('Select and copy your request details'); }
     });
   }
-
 
   function renderCheckout() {
     const page = document.querySelector('[data-checkout-page]');
@@ -562,63 +603,36 @@
   function setupCheckout() {
     const form = document.querySelector('[data-checkout-form]');
     if (!form) return;
+    const submit = form.querySelector('[type="submit"]');
+    if (new URLSearchParams(window.location.search).get('payment') === 'cancelled') showToast('Payment was not completed. Your bag is still here.');
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const cart = readCart();
-      if (!cart.length) {
-        showToast('Your bag is empty. Add something before checking out.');
-        return;
-      }
+      if (!cart.length) { showToast('Your bag is empty. Add something before checking out.'); return; }
       const data = new FormData(form);
       const value = (key) => String(data.get(key) || '').trim();
-      const subtotal = cart.reduce((sum, line) => sum + (Number(line.price) || 0) * (Number(line.quantity) || 0), 0);
-      const addressLine = [value('address1'), value('address2')].filter(Boolean).join(', ');
-      const lines = [
-        'HOUSE OF HAIR · ORDER REQUEST',
-        '',
-        'ORDER DETAILS'
-      ];
-      cart.forEach((line) => {
-        lines.push(`${Number(line.quantity) || 1} × ${line.title}`);
-        const options = optionText(line.options);
-        if (options) lines.push(`   ${options}`);
-        lines.push(`   ${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}`);
-      });
-      lines.push('', `Subtotal: ${money(subtotal)}`, 'Shipping: To be confirmed', 'Final total: To be confirmed');
-      lines.push('', 'CUSTOMER DETAILS', `Name: ${value('name')}`, `Email: ${value('email')}`, `Phone: ${value('phone')}`);
-      lines.push('', 'SHIPPING ADDRESS', `Address: ${addressLine}`, `City: ${value('city')}`, `State: ${value('state')}`, `ZIP code: ${value('zip')}`, `Country: ${value('country')}`);
-      if (value('deliveryNotes')) lines.push(`Delivery notes: ${value('deliveryNotes')}`);
-      lines.push('', `SHIPPING PREFERENCE: ${value('shipping') || 'Standard shipping'}`);
-      lines.push('', `PAYMENT PREFERENCE: ${value('payment') || 'Please contact me about payment options'}`);
-      if (value('orderNotes')) lines.push('', `CUSTOMER NOTE: ${value('orderNotes')}`);
-      lines.push('', 'Please confirm product availability, shipping cost and the final total before payment.');
-
-      const output = document.querySelector('[data-checkout-message]');
-      const layout = document.querySelector('[data-checkout-layout]');
-      const steps = document.querySelector('.checkout-steps');
-      const confirmation = document.querySelector('[data-checkout-confirmation]');
-      if (output) output.value = lines.join('\n');
-      if (layout) layout.hidden = true;
-      if (steps) steps.hidden = true;
-      if (confirmation) {
-        confirmation.hidden = false;
-        confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-
-    document.querySelector('[data-copy-checkout]')?.addEventListener('click', async () => {
-      const output = document.querySelector('[data-checkout-message]');
-      if (!output) return;
+      const payload = {
+        customer: { name: value('name'), email: value('email'), phone: value('phone') },
+        marketingConsent: value('marketingConsent') === 'yes',
+        address: {
+          address1: value('address1'), address2: value('address2'), city: value('city'), state: value('state'),
+          postalCode: value('zip'), country: value('country'), deliveryNotes: value('deliveryNotes'),
+          shippingPreference: value('shipping') || 'Standard shipping'
+        },
+        orderNotes: value('orderNotes'),
+        items: cart.map((line) => ({ id: line.id, quantity: Number(line.quantity) || 1, options: line.options || {} }))
+      };
+      if (submit) { submit.disabled = true; submit.dataset.originalText = submit.innerText; submit.innerText = 'Opening secure checkout…'; }
       try {
-        if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
-        await navigator.clipboard.writeText(output.value);
-        showToast('Order details copied');
+        const result = await fetch('/api/create-checkout-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const responseData = await result.json();
+        if (!result.ok || !responseData.checkoutUrl) throw new Error(responseData.error || 'Secure checkout could not be started.');
+        window.location.assign(responseData.checkoutUrl);
       } catch (error) {
-        output.focus();
-        output.select();
-        showToast('Select and copy your order details');
+        showToast(error.message || 'Could not open secure checkout. Please try again.');
+        if (submit) { submit.disabled = false; submit.innerText = submit.dataset.originalText || 'Continue to secure payment'; }
       }
     });
   }
@@ -715,11 +729,10 @@
     if (!videos.length) return;
 
     const enableManualPlayback = (video) => {
-      video.controls = true;
+      video.controls = false;
+      video.removeAttribute('controls');
       video.dataset.autoplayBlocked = 'true';
-      // Preview videos sit inside clickable product/look cards. Keep the native
-      // controls usable instead of navigating away when a shopper taps them.
-      video.addEventListener('click', (event) => event.stopPropagation());
+      video.addEventListener('click', (event) => { event.stopPropagation(); if (video.paused) video.play().catch(() => {}); });
     };
     const startVideo = (video) => {
       video.muted = true;
@@ -763,7 +776,41 @@
     });
   }
 
-  function init() {
+  function resolveSocialUrl(platform, value) {
+    const raw = String(value || '').trim();
+    if (!raw) return '';
+    if (/^https?:\/\//i.test(raw)) return raw;
+    const handle = raw.replace(/^@/, '').replace(/^\/+/, '');
+    if (platform === 'instagram') return `https://www.instagram.com/${handle}`;
+    if (platform === 'snapchat') return `https://www.snapchat.com/add/${handle}`;
+    if (platform === 'tiktok') return `https://www.tiktok.com/@${handle}`;
+    if (platform === 'whatsapp') return `https://wa.me/${raw.replace(/\D/g, '')}`;
+    return '';
+  }
+
+  function applySocialLinks(socials = {}) {
+    document.querySelectorAll('[data-footer-social] [data-social]').forEach((link) => {
+      const platform = link.dataset.social;
+      const target = resolveSocialUrl(platform, socials[platform]);
+      if (target) { link.href = target; link.hidden = false; }
+      else { link.hidden = true; link.removeAttribute('href'); }
+    });
+  }
+
+  async function loadStorefrontData() {
+    try {
+      const result = await fetch('/api/store-data', { headers: { Accept: 'application/json' } });
+      if (!result.ok) return;
+      const data = await result.json();
+      if (Array.isArray(data.products)) products = data.products.filter((product) => product.isActive !== false);
+      applySocialLinks(data.socials || {});
+    } catch (_) {
+      // The static catalogue remains usable in local preview without Netlify Functions.
+    }
+  }
+
+  async function init() {
+    await loadStorefrontData();
     fillImages();
     document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = new Date().getFullYear(); });
     setupGlobalInteractions();
@@ -778,5 +825,5 @@
     setupCheckout();
   }
 
-  init();
+  init().catch((error) => console.error('House of Hair storefront initialisation failed:', error));
 })();

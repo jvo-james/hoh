@@ -1,0 +1,22 @@
+{
+  "name": "house-of-hair-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "House of Hair storefront with Firebase, Stripe, Resend and Cloudinary integrations for Netlify.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "check": "node --check script.js && node --check admin.js && node --check payment-success.js && find netlify/functions -name '*.js' -print0 | xargs -0 -n1 node --check"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "pdfkit": "^0.21.0",
+    "resend": "^6.42.0",
+    "stripe": "^23.2.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^23.12.0"
+  }
+}

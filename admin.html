@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211914">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Studio | House of Hair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <main class="admin-login" id="loginView">
+    <a class="admin-login-brand" href="index.html"><span class="admin-monogram">H</span><span>HOUSE OF HAIR<small>ADMIN STUDIO</small></span></a>
+    <div class="admin-login-card">
+      <span class="eyebrow">THE HOUSE, BEHIND THE SCENES</span>
+      <h1>Welcome<br><em>back.</em></h1>
+      <p>Sign in with the admin account set up in Firebase Authentication.</p>
+      <form id="loginForm">
+        <label class="admin-field"><span>Email address</span><input type="email" name="email" autocomplete="username" required placeholder="you@houseofhair.com"></label>
+        <label class="admin-field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required placeholder="Your password"></label>
+        <p class="admin-form-error" id="loginError" role="alert" hidden></p>
+        <button class="admin-primary-button" type="submit">Enter the studio <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <a class="admin-back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to the storefront</a>
+    </div>
+    <p class="admin-login-foot">Private access · House of Hair</p>
+  </main>
+
+  <div class="admin-app" id="appView" hidden>
+    <aside class="admin-sidebar">
+      <a class="admin-side-brand" href="index.html"><span class="admin-monogram">H</span><span>HOUSE OF HAIR<small>ADMIN STUDIO</small></span></a>
+      <div class="admin-side-label">WORKSPACE</div>
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <button class="is-active" data-tab="overview"><i class="fa-solid fa-chart-line"></i><span>Overview</span></button>
+        <button data-tab="orders"><i class="fa-solid fa-box-open"></i><span>Orders</span><span class="admin-nav-count" id="navOrdersCount">0</span></button>
+        <button data-tab="custom"><i class="fa-regular fa-gem"></i><span>Custom requests</span></button>
+        <button data-tab="products"><i class="fa-solid fa-cubes-stacked"></i><span>Products</span></button>
+        <button data-tab="customers"><i class="fa-regular fa-address-book"></i><span>Customers & email</span></button>
+        <button data-tab="storefront"><i class="fa-solid fa-sliders"></i><span>Storefront</span></button>
+      </nav>
+      <div class="admin-sidebar-bottom"><a href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</a><button id="logoutButton"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</button></div>
+    </aside>
+
+    <div class="admin-main-wrap">
+      <header class="admin-topbar">
+        <div><span class="admin-topbar-kicker">HOUSE OF HAIR / MANAGEMENT</span><h1 id="pageHeading">Overview</h1></div>
+        <div class="admin-topbar-right"><span class="admin-live-dot"></span><span>Store admin</span><span class="admin-avatar" id="adminInitials">H</span></div>
+      </header>
+      <main class="admin-content">
+        <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+        <section class="admin-view is-active" data-view="overview">
+          <div class="admin-welcome-row"><div><span class="eyebrow">YOUR STORE AT A GLANCE</span><h2>Good to have you<br><em>back in the House.</em></h2><p>Here’s how things are moving today.</p></div><button class="admin-quiet-button" id="refreshDashboard"><i class="fa-solid fa-rotate"></i> Refresh data</button></div>
+          <div class="admin-stat-grid">
+            <article class="admin-stat-card"><span>GROSS SALES</span><strong id="statSales">$0</strong><small id="statSalesNote">Paid orders only</small><i class="fa-solid fa-coins"></i></article>
+            <article class="admin-stat-card"><span>PAID ORDERS</span><strong id="statOrders">0</strong><small id="statOrdersNote">Across all time</small><i class="fa-solid fa-bag-shopping"></i></article>
+            <article class="admin-stat-card"><span>WAITING TO SHIP</span><strong id="statFulfilment">0</strong><small>Processing or preparing</small><i class="fa-solid fa-truck-fast"></i></article>
+            <article class="admin-stat-card"><span>CUSTOMERS</span><strong id="statCustomers">0</strong><small>Saved customer contacts</small><i class="fa-regular fa-heart"></i></article>
+          </div>
+          <div class="admin-overview-grid">
+            <section class="admin-panel admin-sales-panel"><div class="admin-panel-head"><div><span class="eyebrow">SALES MOVEMENT</span><h3>Last six months</h3></div><span class="admin-panel-tag">PAID ORDERS</span></div><div class="sales-chart" id="salesChart"></div></section>
+            <section class="admin-panel"><div class="admin-panel-head"><div><span class="eyebrow">NEEDS A LOOK</span><h3>Order pulse</h3></div><button class="admin-text-button" data-jump="orders">See orders <i class="fa-solid fa-arrow-right"></i></button></div><div class="order-pulse" id="orderPulse"></div></section>
+          </div>
+          <section class="admin-panel admin-recent-panel"><div class="admin-panel-head"><div><span class="eyebrow">JUST LANDED</span><h3>Recent orders</h3></div><button class="admin-text-button" data-jump="orders">All orders <i class="fa-solid fa-arrow-right"></i></button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="recentOrdersBody"></tbody></table></div></section>
+        </section>
+
+        <section class="admin-view" data-view="orders">
+          <div class="admin-section-intro"><div><span class="eyebrow">EVERY DETAIL, ALL IN ONE PLACE</span><h2>Orders <em>desk.</em></h2><p>Open any order to see what was chosen, when it came in and where it needs to go.</p></div><div class="admin-toolbar"><input type="search" id="orderSearch" placeholder="Search order or customer…"><select id="orderFilter"><option value="all">All statuses</option><option>Awaiting payment</option><option>Processing</option><option>Preparing order</option><option>Ready to ship</option><option>Shipped</option><option>Out for delivery</option><option>Delivered</option><option>On hold</option><option>Cancelled</option></select></div></div>
+          <div class="admin-panel"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order number</th><th>Customer</th><th>Placed</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table></div><div class="admin-empty" id="ordersEmpty" hidden>There aren’t any orders yet.</div></div>
+        </section>
+
+        <section class="admin-view" data-view="custom">
+          <div class="admin-section-intro"><div><span class="eyebrow">MADE TO ORDER</span><h2>Custom <em>requests.</em></h2><p>Reference images, customer preferences and every note they sent are kept with the request.</p></div><div class="admin-toolbar"><input type="search" id="customSearch" placeholder="Search name or request…"></div></div>
+          <div class="admin-custom-grid" id="customOrdersGrid"></div><div class="admin-empty" id="customEmpty" hidden>No custom requests have come in yet.</div>
+        </section>
+
+        <section class="admin-view" data-view="products">
+          <div class="admin-section-intro"><div><span class="eyebrow">THE COLLECTION</span><h2>Products <em>library.</em></h2><p>Edit the details customers see, manage all product photos and shape the options they can choose.</p></div><button class="admin-primary-button admin-inline-button" id="addProductButton"><i class="fa-solid fa-plus"></i> Add a product</button></div>
+          <div class="admin-product-tools"><input type="search" id="productSearch" placeholder="Search products…"><span id="productCountLabel">0 products</span></div>
+          <div class="admin-product-grid" id="productsGrid"></div>
+        </section>
+
+        <section class="admin-view" data-view="customers">
+          <div class="admin-section-intro"><div><span class="eyebrow">YOUR HOUSE LIST</span><h2>Customers & <em>email.</em></h2><p>Reach everyone, a particular order group or one customer without exporting a list.</p></div><span class="admin-count-pill" id="customerCountLabel">0 customers</span></div>
+          <div class="admin-customer-layout">
+            <section class="admin-panel admin-customer-panel"><div class="admin-panel-head"><div><span class="eyebrow">CUSTOMER BOOK</span><h3>Customer list</h3></div><input class="admin-small-search" type="search" id="customerSearch" placeholder="Find a customer…"></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Email updates</th><th>Last seen</th></tr></thead><tbody id="customersBody"></tbody></table></div></section>
+            <section class="admin-panel admin-email-panel"><div class="admin-panel-head"><div><span class="eyebrow">A NOTE FROM THE HOUSE</span><h3>Send an email</h3></div><span class="admin-email-icon"><i class="fa-regular fa-paper-plane"></i></span></div>
+              <form id="broadcastForm">
+                <label class="admin-field"><span>Who should receive this?</span><select id="emailAudience" name="audience"><option value="all">All customers</option><option value="delivered">Customers with delivered orders</option><option value="status">Customers at a particular order stage</option><option value="single">One customer</option></select></label>
+                <label class="admin-field" id="stageAudienceField" hidden><span>Order stage</span><select id="emailStage"><option>Awaiting payment</option><option>Processing</option><option>Preparing order</option><option>Ready to ship</option><option>Shipped</option><option>Out for delivery</option><option>Delivered</option><option>On hold</option><option>Cancelled</option></select></label>
+                <label class="admin-field" id="singleAudienceField" hidden><span>Choose customer</span><select id="emailCustomer"></select></label>
+                <label class="admin-field"><span>Subject</span><input id="emailSubject" required maxlength="180" placeholder="A little update from House of Hair"></label>
+                <label class="admin-field"><span>Message</span><textarea id="emailBody" rows="7" required placeholder="Write your message here…"></textarea></label>
+                <div class="admin-email-footer"><p id="emailAudienceNote">Campaigns are sent only to customers who opted in to House of Hair news and offers. Order updates are sent separately.</p><button class="admin-primary-button" type="submit" id="sendEmailButton">Send email <i class="fa-solid fa-paper-plane"></i></button></div>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-view" data-view="storefront">
+          <div class="admin-section-intro"><div><span class="eyebrow">THE LITTLE DETAILS</span><h2>Storefront <em>settings.</em></h2><p>Choose which social accounts appear under the House of Hair line in your website footer.</p></div></div>
+          <section class="admin-panel admin-social-panel"><div class="admin-panel-head"><div><span class="eyebrow">STAY CONNECTED</span><h3>Social links</h3></div><span class="admin-social-mark"><i class="fa-solid fa-share-nodes"></i></span></div>
+            <form id="socialForm" class="admin-social-grid">
+              <label class="admin-field"><span><i class="fa-brands fa-instagram"></i> Instagram</span><input name="instagram" id="socialInstagram" placeholder="@yourhandle or full profile URL"></label>
+              <label class="admin-field"><span><i class="fa-brands fa-snapchat"></i> Snapchat</span><input name="snapchat" id="socialSnapchat" placeholder="Your Snapchat username"></label>
+              <label class="admin-field"><span><i class="fa-brands fa-tiktok"></i> TikTok</span><input name="tiktok" id="socialTiktok" placeholder="@yourhandle or full profile URL"></label>
+              <label class="admin-field"><span><i class="fa-brands fa-whatsapp"></i> WhatsApp</span><input name="whatsapp" id="socialWhatsapp" placeholder="Country code + number or wa.me link"></label>
+              <div class="admin-social-actions"><p>Leave a field blank to hide that icon from the website.</p><button class="admin-primary-button" type="submit">Save social links <i class="fa-solid fa-check"></i></button></div>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="admin-drawer-scrim" id="drawerScrim"></div>
+  <aside class="admin-order-drawer" id="orderDrawer" aria-hidden="true"><div class="admin-drawer-head"><div><span class="eyebrow">ORDER RECORD</span><h2 id="drawerOrderNumber">HOH-00000</h2></div><button class="admin-icon-button" data-close-drawer aria-label="Close order details"><i class="fa-solid fa-xmark"></i></button></div><div class="admin-order-drawer-body" id="orderDrawerBody"></div></aside>
+
+  <div class="admin-modal-backdrop" id="productModalBackdrop"></div>
+  <section class="admin-product-modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="admin-modal-head"><div><span class="eyebrow">COLLECTION EDITOR</span><h2 id="productModalTitle">Add a product</h2></div><button class="admin-icon-button" id="closeProductModal" aria-label="Close product editor"><i class="fa-solid fa-xmark"></i></button></div>
+    <form id="productForm" class="admin-product-form">
+      <input type="hidden" name="originalId" id="productOriginalId">
+      <div class="admin-editor-section"><h3>Product details</h3><div class="admin-editor-grid">
+        <label class="admin-field"><span>Product name</span><input id="productName" required placeholder="Name customers will see"></label>
+        <label class="admin-field"><span>Product ID</span><input id="productId" required placeholder="lowercase-product-name"></label>
+        <label class="admin-field"><span>Category</span><input id="productCategory" placeholder="Wigs, Extensions…"></label>
+        <label class="admin-field"><span>Categories (comma separated)</span><input id="productCategories" placeholder="wigs, color"></label>
+        <label class="admin-field"><span>Price (USD)</span><input id="productPrice" type="number" min="0" step="0.01" required></label>
+        <label class="admin-field"><span>Price label</span><input id="productPriceLabel" placeholder="Units from $150"></label>
+        <label class="admin-field"><span>Badge</span><input id="productBadge" placeholder="Client favourite"></label>
+        <label class="admin-field"><span>Short details / meta</span><input id="productMeta" placeholder="26 inch · 250% density"></label>
+        <label class="admin-field admin-field-full"><span>Short subtitle</span><input id="productSubtitle" placeholder="A short line beneath the product name"></label>
+        <label class="admin-field admin-field-full"><span>Description</span><textarea id="productDescription" rows="4" placeholder="Describe the hair, finish and what makes it special."></textarea></label>
+        <label class="admin-field admin-field-full"><span>What the customer is buying</span><textarea id="productWhat" rows="2"></textarea></label>
+        <label class="admin-field admin-field-full"><span>Styling / installation note</span><textarea id="productHairOnly" rows="2"></textarea></label>
+        <label class="admin-field admin-field-full"><span>Care notes</span><textarea id="productCare" rows="2"></textarea></label>
+        <label class="admin-toggle-field"><input type="checkbox" id="productActive" checked><span>Show this product in the shop</span></label>
+      </div></div>
+      <div class="admin-editor-section"><div class="admin-editor-section-head"><div><h3>Specifications</h3><p>Add any details customers should be able to see, such as length, density, size, texture or hair type.</p></div><button class="admin-text-button" type="button" id="addSpecButton"><i class="fa-solid fa-plus"></i> Add a detail</button></div><div class="admin-dynamic-rows" id="specRows"></div></div>
+      <div class="admin-editor-section"><div class="admin-editor-section-head"><div><h3>Selectable options</h3><p>Give shoppers choices for lace size, length, bundle count, density and more.</p></div><button class="admin-text-button" type="button" id="addOptionButton"><i class="fa-solid fa-plus"></i> Add an option group</button></div><div id="optionRows" class="admin-option-rows"></div></div>
+      <div class="admin-editor-section"><div class="admin-editor-section-head"><div><h3>Product photos & video</h3><p>The first image is the main product image. Add as many thumbnails as you need.</p></div><label class="admin-upload-button"><input type="file" id="productImageUpload" accept="image/*,video/mp4,video/webm" multiple><i class="fa-solid fa-cloud-arrow-up"></i> Upload media</label></div><div class="admin-image-grid" id="productImageGrid"></div><div class="admin-add-url"><input id="productImageUrl" placeholder="Or paste an image / video URL"><button type="button" class="admin-quiet-button" id="addImageUrl">Add URL</button></div></div>
+      <div class="admin-editor-actions"><button type="button" class="admin-quiet-button" id="deleteProductButton" hidden><i class="fa-regular fa-trash-can"></i> Remove product</button><span></span><button type="button" class="admin-quiet-button" id="cancelProductEdit">Cancel</button><button type="submit" class="admin-primary-button" id="saveProductButton">Save product <i class="fa-solid fa-check"></i></button></div>
+    </form>
+  </section>
+
+  <div class="admin-toast-global" id="globalToast" role="status" aria-live="polite"></div>
+</body>
+</html>

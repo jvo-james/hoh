@@ -23,7 +23,7 @@
   const card = (item) => {
     const label = categoryLabel(item.category);
     const media = item.mediaType === 'video'
-      ? `<video controls autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${safe(item.alt)}" data-gallery-video><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video>`
+      ? `<video autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${safe(item.alt)}" data-gallery-video><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video>`
       : `<a class="media-card-image" href="${safe(item.file)}" target="_blank" rel="noopener" aria-label="Open full image: ${safe(item.title)}"><img src="${safe(item.file)}" alt="${safe(item.alt)}" loading="lazy" decoding="async"></a>`;
     return `<figure class="media-card ${item.mediaType === 'video' ? 'is-video' : 'is-photo'}" data-media-kind="${item.mediaType}" data-media-category="${safe(item.category)}">${media}<figcaption><span>${label}</span><h2>${safe(item.title)}</h2></figcaption></figure>`;
   };
@@ -36,8 +36,7 @@
     const playback = video.play();
     if (playback && typeof playback.catch === 'function') {
       playback.catch((error) => {
-        // Controls are already visible; this records the browser's autoplay
-        // decision without replacing the actual video with a still image.
+        // Keep the video clean and control-free when autoplay is blocked.
         video.dataset.autoplayBlocked = 'true';
         video.dataset.playbackError = error?.name || 'PlaybackError';
       });

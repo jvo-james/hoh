@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All storefront and admin data access is performed by the Netlify
+    // Functions using the Firebase Admin SDK. Browser clients get no direct
+    // access to customer, order, product or settings documents.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
