@@ -1,5 +1,6 @@
 'use strict';
 const { FieldValue, db, stripe, response, parseBody, nextHumanNumber, siteUrl } = require('./lib/shared');
+const { isWigProduct, getWigOptionGroups, calculateWigPrice } = require('./lib/wig-pricing');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return response(405, { error: 'Use POST.' }, { Allow: 'POST' });
@@ -24,18 +25,23 @@ exports.handler = async (event) => {
       const product = snapshot.data();
       const quantity = Math.max(1, Math.min(20, Math.trunc(Number(line.quantity) || 1)));
       const options = line.options && typeof line.options === 'object' ? line.options : {};
-      for (const group of (product.options || [])) {
+      const wigProduct = isWigProduct(product);
+      const optionGroups = wigProduct ? getWigOptionGroups(product, options) : (product.options || []);
+      for (const group of optionGroups) {
         const chosen = options[group.label];
         if (!chosen) return response(400, { error: `Please choose ${group.label.toLowerCase()} for ${product.name}.` });
         if (!(group.values || []).includes(chosen)) return response(400, { error: `Please select a valid ${group.label.toLowerCase()} for ${product.name}.` });
       }
-      const unitPriceCents = Math.round(Number(product.price || 0) * 100);
+      const wigPrice = wigProduct ? calculateWigPrice(product, options) : null;
+      if (wigProduct && !wigPrice) return response(400, { error: `That lace size, length and density combination is not available for ${product.name}. Please update your bag.` });
+      const unitPriceCents = Math.round((wigProduct ? wigPrice.salePrice : Number(product.price || 0)) * 100);
+      const compareAtPriceCents = wigProduct ? Math.round(wigPrice.compareAtPrice * 100) : null;
       const lineTotalCents = unitPriceCents * quantity;
       subtotalCents += lineTotalCents;
       const primaryImage = Array.isArray(product.images) ? product.images[0]?.url || '' : '';
       orderItems.push({
         productId: snapshot.id, name: product.name, image: primaryImage,
-        quantity, options, unitPriceCents, lineTotalCents
+        quantity, options, unitPriceCents, compareAtPriceCents, lineTotalCents
       });
     }
     const configuredShipping = Number(process.env.STRIPE_SHIPPING_AMOUNT_CENTS || 0);
