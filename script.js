@@ -5,6 +5,7 @@
   const IMAGE_MAP = window.HOH_IMAGES || {};
   const CART_KEY = 'houseOfHairCartV1';
   const money = (amount) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Number(amount) || 0);
+  let wigPricing = null;
 
 
   const productLengths = ['14 inch', '16 inch', '18 inch', '20 inch', '22 inch', '24 inch', '26 inch', '28 inch', '30 inch'];
@@ -205,14 +206,108 @@
     return products.find((item) => item.id === id) || (id ? null : products[0]);
   }
 
+  function isWigProduct(product) {
+    return Boolean(product && ((Array.isArray(product.categories) && product.categories.includes('wigs')) || String(product.category || '').toLowerCase() === 'wigs'));
+  }
+
+  function getWigOptionGroups(product, selected = {}) {
+    const densityValues = Object.keys(wigPricing?.densities || {});
+    if (!densityValues.length) return product.options || [];
+    const density = densityValues.includes(selected.Density) ? selected.Density : '200%';
+    const densityConfig = wigPricing.densities[density];
+    const oldValue = (label) => (product.options || []).find((option) => option.label === label)?.selected;
+    const lace = densityConfig.laces.includes(selected['Lace size'])
+      ? selected['Lace size']
+      : densityConfig.laces.includes(oldValue('Lace size')) ? oldValue('Lace size') : densityConfig.laces[0];
+    const profile = wigPricing.productProfiles?.[product.id] || 'otherTexture';
+    const profileTable = densityConfig.profiles?.[profile] || densityConfig.profiles?.otherTexture;
+    const availableLengths = densityConfig.lengths.filter((length) => Number.isFinite(profileTable?.[length]?.[lace]?.salePrice));
+    const length = availableLengths.includes(selected.Length)
+      ? selected.Length
+      : availableLengths.includes(oldValue('Length')) ? oldValue('Length') : availableLengths[0];
+    return [
+      { label: 'Density', hint: 'Choose how full you want your unit', values: densityValues, selected: density },
+      { label: 'Lace size', hint: 'Choose your lace size', values: densityConfig.laces, selected: lace },
+      { label: 'Length', hint: 'Choose your length', values: availableLengths, selected: length }
+    ];
+  }
+
+  function calculateWigPrice(product, options = {}) {
+    if (!isWigProduct(product) || !wigPricing) return null;
+    const groups = getWigOptionGroups(product, options);
+    const selected = Object.fromEntries(groups.map((group) => [group.label, options[group.label] || group.selected]));
+    const densityConfig = wigPricing.densities[selected.Density];
+    const profile = wigPricing.productProfiles?.[product.id] || 'otherTexture';
+    const price = densityConfig?.profiles?.[profile]?.[selected.Length]?.[selected['Lace size']];
+    if (!price || !Number.isFinite(price.salePrice)) return null;
+    return { salePrice: price.salePrice, compareAtPrice: price.compareAtPrice };
+  }
+
+  function configuredPrice(product, options = {}) {
+    if (isWigProduct(product) && wigPricing) return calculateWigPrice(product, options);
+    return product ? { salePrice: Number(product.price) || 0, compareAtPrice: null } : null;
+  }
+
+  function startingPrice(product) {
+    if (!isWigProduct(product) || !wigPricing) return Number(product?.price) || 0;
+    let lowest = null;
+    Object.entries(wigPricing.densities).forEach(([density, config]) => {
+      config.lengths.forEach((length) => config.laces.forEach((lace) => {
+        const result = calculateWigPrice(product, { Density: density, Length: length, 'Lace size': lace });
+        if (result && (!lowest || result.salePrice < lowest.salePrice)) lowest = result;
+      }));
+    });
+    return lowest ? lowest.salePrice : (Number(product.price) || 0);
+  }
+
+  function productPriceMarkup(product) {
+    if (isWigProduct(product) && wigPricing) {
+      let lowest = null;
+      Object.entries(wigPricing.densities).forEach(([density, config]) => {
+        config.lengths.forEach((length) => config.laces.forEach((lace) => {
+          const result = calculateWigPrice(product, { Density: density, Length: length, 'Lace size': lace });
+          if (result && (!lowest || result.salePrice < lowest.salePrice)) lowest = result;
+        }));
+      });
+      if (lowest) return `<span class="product-card-price-current">From ${money(lowest.salePrice)}</span><del class="product-card-price-was">${money(lowest.compareAtPrice)}</del>`;
+    }
+    return escapeHtml(product.priceLabel || (product.price ? `From ${money(product.price)}` : 'Price on request'));
+  }
+
   function optionText(options) {
     return Object.entries(options || {}).map(([key, value]) => `${key}: ${value}`).join(' · ');
   }
 
   function defaultOptions(product) {
     const result = {};
+    if (isWigProduct(product) && wigPricing) {
+      getWigOptionGroups(product, { Density: '200%' }).forEach((group) => { result[group.label] = group.selected; });
+      return result;
+    }
     (product.options || []).forEach((group) => { result[group.label] = group.selected || group.values[0]; });
     return result;
+  }
+
+  function currentCart() {
+    const cart = readCart();
+    let changed = false;
+    cart.forEach((line) => {
+      const product = productById(line.id);
+      if (!product) return;
+      if (isWigProduct(product) && wigPricing) {
+        const normalized = Object.fromEntries(getWigOptionGroups(product, line.options || {}).map((group) => [group.label, group.selected]));
+        if (JSON.stringify(normalized) !== JSON.stringify(line.options || {})) { line.options = normalized; changed = true; }
+        const signature = `${line.id}|${optionText(line.options)}`;
+        if (line.signature !== signature) { line.signature = signature; changed = true; }
+      }
+      const price = configuredPrice(product, line.options || {});
+      if (price && Number(line.price) !== price.salePrice) { line.price = price.salePrice; changed = true; }
+      if (price && Number(line.originalPrice || 0) !== Number(price.compareAtPrice || 0)) { line.originalPrice = price.compareAtPrice || null; changed = true; }
+    });
+    if (changed) {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) { /* Keep the in-memory cart usable. */ }
+    }
+    return cart;
   }
 
   function readCart() {
@@ -230,18 +325,23 @@
   }
 
   function addToCart(product, quantity = 1, options = defaultOptions(product)) {
-    const cart = readCart();
+    const cart = currentCart();
+    const price = configuredPrice(product, options);
+    if (!price || !Number.isFinite(price.salePrice)) {
+      showToast('That combination is not available. Please choose another lace size or length.');
+      return;
+    }
     const signature = `${product.id}|${optionText(options)}`;
     const existing = cart.find((line) => line.signature === signature);
     if (existing) existing.quantity += quantity;
-    else cart.push({ signature, id: product.id, title: product.name, image: getProductMainMedia(product), price: product.price, priceLabel: product.priceLabel, options, quantity });
+    else cart.push({ signature, id: product.id, title: product.name, image: getProductMainMedia(product), price: price.salePrice, originalPrice: price.compareAtPrice || null, options, quantity });
     saveCart(cart);
     openCart();
     showToast('Added to your bag');
   }
 
   function renderCart() {
-    const cart = readCart();
+    const cart = currentCart();
     const count = cart.reduce((total, line) => total + line.quantity, 0);
     document.querySelectorAll('.cart-count').forEach((node) => { node.textContent = count; });
     const itemsContainer = document.querySelector('[data-cart-items]');
@@ -255,7 +355,7 @@
     itemsContainer.innerHTML = cart.map((line, index) => `
       <div class="cart-line">
         ${mediaPreviewMarkup(line.image || '', line.title, 'cart-line-media')}
-        <div><h3>${escapeHtml(line.title)}</h3><p>${escapeHtml(optionText(line.options) || 'Standard selection')}</p><p>Qty ${line.quantity}</p><strong>${money(line.price * line.quantity)}</strong></div>
+        <div><h3>${escapeHtml(line.title)}</h3><p>${escapeHtml(optionText(line.options) || 'Standard selection')}</p><p>Qty ${line.quantity}</p><strong>${money(line.price * line.quantity)}</strong>${line.originalPrice > line.price ? `<del class="cart-line-was">${money(line.originalPrice * line.quantity)}</del>` : ''}</div>
         <button class="cart-remove" type="button" data-remove-cart="${index}" aria-label="Remove ${escapeHtml(line.title)}"><i class="fa-regular fa-trash-can"></i></button>
       </div>`).join('');
     totalNode.textContent = money(cart.reduce((total, line) => total + line.price * line.quantity, 0));
@@ -321,7 +421,7 @@
         ${mediaPreviewMarkup(mainMedia, product.name)}
       </a>
       <button class="product-quick-add" type="button" data-product-options="${escapeHtml(product.id)}">Choose options <i class="fa-solid fa-arrow-right"></i></button>
-      <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${escapeHtml(product.priceLabel)}</span></div>
+      <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${productPriceMarkup(product)}</span></div>
     </article>`;
   }
 
@@ -364,7 +464,7 @@
       filterButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.filter === activeFilter));
       let visible = products.filter((product) => activeFilter === 'all' || product.categories.includes(activeFilter));
       if (sort?.value === 'name') visible = [...visible].sort((a, b) => a.name.localeCompare(b.name));
-      if (sort?.value === 'price-low') visible = [...visible].sort((a, b) => a.price - b.price);
+      if (sort?.value === 'price-low') visible = [...visible].sort((a, b) => startingPrice(a) - startingPrice(b));
       grid.innerHTML = visible.map(cardMarkup).join('');
       if (resultsLabel) resultsLabel.textContent = `${visible.length} ${visible.length === 1 ? 'piece' : 'pieces'}`;
       if (emptyState) emptyState.hidden = visible.length !== 0;
@@ -392,7 +492,6 @@
     setText('[data-product-category]', product.category.toUpperCase());
     setText('[data-product-title]', product.name);
     setText('[data-product-subtitle]', product.subtitle);
-    setText('[data-product-price]', product.priceLabel);
     setText('[data-product-description]', product.description);
 
     const mainImage = page.querySelector('[data-product-image]');
@@ -433,17 +532,45 @@
     }
 
     const optionsNode = page.querySelector('[data-option-groups]');
+    const selectedOptions = defaultOptions(product);
+    const renderOptionGroups = () => {
+      const groups = isWigProduct(product) && wigPricing
+        ? getWigOptionGroups(product, selectedOptions)
+        : (product.options || []).map((group) => ({ ...group, selected: selectedOptions[group.label] || group.selected || group.values[0] }));
+      groups.forEach((group) => { selectedOptions[group.label] = group.selected; });
+      if (optionsNode) {
+        optionsNode.innerHTML = groups.map((group, groupIndex) => `
+          <div class="option-group" data-option-group="${groupIndex}" data-option-label="${escapeHtml(group.label)}">
+            <div class="option-group-head"><strong>${escapeHtml(group.label)}</strong><span>${escapeHtml(group.hint || 'Choose one')}</span></div>
+            <div class="option-values">${group.values.map((value) => `<button type="button" class="option-value ${value === group.selected ? 'is-selected' : ''}" data-option-value="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join('')}</div>
+          </div>`).join('');
+      }
+      updateProductPrice();
+    };
+    const updateProductPrice = () => {
+      const node = page.querySelector('[data-product-price]');
+      if (!node) return;
+      const price = configuredPrice(product, selectedOptions);
+      if (price && Number.isFinite(price.salePrice)) {
+        node.innerHTML = `<span class="product-price-current">${money(price.salePrice)}</span>${price.compareAtPrice > price.salePrice ? `<del class="product-price-was">${money(price.compareAtPrice)}</del><span class="product-price-note">Sale price</span>` : ''}`;
+      } else {
+        node.textContent = 'Please choose an available lace size and length.';
+      }
+    };
+    renderOptionGroups();
     if (optionsNode) {
-      optionsNode.innerHTML = (product.options || []).map((group, groupIndex) => `
-        <div class="option-group" data-option-group="${groupIndex}">
-          <div class="option-group-head"><strong>${escapeHtml(group.label)}</strong><span>${escapeHtml(group.hint || 'Choose one')}</span></div>
-          <div class="option-values">${group.values.map((value) => `<button type="button" class="option-value ${value === group.selected ? 'is-selected' : ''}" data-option-value="${escapeHtml(value)}">${escapeHtml(value)}</button>`).join('')}</div>
-        </div>`).join('');
       optionsNode.addEventListener('click', (event) => {
         const button = event.target.closest('[data-option-value]');
         if (!button) return;
         const group = button.closest('[data-option-group]');
-        group.querySelectorAll('.option-value').forEach((option) => option.classList.toggle('is-selected', option === button));
+        const label = group?.dataset.optionLabel;
+        if (!label) return;
+        const previousLength = selectedOptions.Length;
+        selectedOptions[label] = button.dataset.optionValue;
+        renderOptionGroups();
+        if (isWigProduct(product) && label === 'Lace size' && selectedOptions.Length !== previousLength) {
+          showToast(`Length updated to ${selectedOptions.Length} for this lace size.`);
+        }
       });
     }
 
@@ -465,16 +592,11 @@
     page.querySelector('[data-qty-minus]')?.addEventListener('click', () => { quantity = Math.max(1, quantity - 1); quantityNode.textContent = quantity; });
     page.querySelector('[data-qty-plus]')?.addEventListener('click', () => { quantity = Math.min(20, quantity + 1); quantityNode.textContent = quantity; });
     page.querySelector('[data-add-product]')?.addEventListener('click', () => {
-      const chosen = {};
-      let missingGroup = null;
-      optionsNode?.querySelectorAll('[data-option-group]').forEach((group, index) => {
-        const selection = group.querySelector('.option-value.is-selected');
-        if (selection && product.options[index]) chosen[product.options[index].label] = selection.dataset.optionValue;
-        else if (product.options[index] && !missingGroup) missingGroup = group;
-      });
+      const chosen = { ...selectedOptions };
+      const groups = isWigProduct(product) && wigPricing ? getWigOptionGroups(product, chosen) : (product.options || []);
+      const missingGroup = groups.find((group) => !chosen[group.label]);
       if (missingGroup) {
-        showToast(`Choose ${product.options[Number(missingGroup.dataset.optionGroup)].label.toLowerCase()} first`);
-        missingGroup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`Choose ${missingGroup.label.toLowerCase()} first`);
         return;
       }
       addToCart(product, quantity, chosen);
@@ -491,10 +613,10 @@
     const summary = document.querySelector('[data-order-summary]');
     const items = document.querySelector('[data-order-summary-items]');
     if (!summary || !items) return;
-    const cart = readCart();
+    const cart = currentCart();
     if (!cart.length) return;
     summary.hidden = false;
-    items.innerHTML = cart.map((line) => `<p><strong>${escapeHtml(line.title)}</strong><br>${escapeHtml(optionText(line.options))}<br>Qty ${line.quantity} · ${money(line.price * line.quantity)}</p>`).join('');
+    items.innerHTML = cart.map((line) => `<p><strong>${escapeHtml(line.title)}</strong><br>${escapeHtml(optionText(line.options))}<br>Qty ${line.quantity} · ${money(line.price * line.quantity)}${line.originalPrice > line.price ? ` <del>${money(line.originalPrice * line.quantity)}</del>` : ''}</p>`).join('');
   }
 
   function setupCustomForm() {
@@ -537,7 +659,7 @@
       const data = new FormData(form);
       const payload = {};
       ['productType','texture','length','colour','lace','density','hairType','quantity','budget','neededBy','details','name','email','phone','contact'].forEach((key) => { payload[key] = String(data.get(key) || '').trim(); });
-      payload.cartItems = readCart().map((line) => ({ id: line.id, title: line.title, image: line.image || '', quantity: line.quantity, options: line.options }));
+      payload.cartItems = currentCart().map((line) => ({ id: line.id, title: line.title, image: line.image || '', quantity: line.quantity, options: line.options }));
       payload.marketingConsent = data.get('marketingConsent') === 'yes';
       if (submit) { submit.disabled = true; submit.dataset.originalText = submit.innerText; submit.innerText = 'Sending your request…'; }
       try {
@@ -570,7 +692,7 @@
   function renderCheckout() {
     const page = document.querySelector('[data-checkout-page]');
     if (!page) return;
-    const cart = readCart();
+    const cart = currentCart();
     const layout = page.querySelector('[data-checkout-layout]');
     const empty = page.querySelector('[data-checkout-empty]');
     if (!cart.length) {
@@ -595,7 +717,7 @@
         <article class="checkout-item">
           ${mediaPreviewMarkup(line.image || '', line.title, 'checkout-item-media')}
           <div class="checkout-item-copy"><strong>${escapeHtml(line.title)}</strong><span>${escapeHtml(optionText(line.options) || 'Standard selection')}</span><span>Qty ${Number(line.quantity) || 1}</span></div>
-          <strong class="checkout-item-price">${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}</strong>
+          <strong class="checkout-item-price">${money((Number(line.price) || 0) * (Number(line.quantity) || 0))}${line.originalPrice > line.price ? `<del class="cart-line-was">${money(line.originalPrice * (Number(line.quantity) || 0))}</del>` : ''}</strong>
         </article>`).join('');
     }
   }
@@ -609,7 +731,7 @@
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      const cart = readCart();
+      const cart = currentCart();
       if (!cart.length) { showToast('Your bag is empty. Add something before checking out.'); return; }
       const data = new FormData(form);
       const value = (key) => String(data.get(key) || '').trim();
@@ -798,14 +920,19 @@
   }
 
   async function loadStorefrontData() {
-    try {
-      const result = await fetch('/api/store-data', { headers: { Accept: 'application/json' } });
-      if (!result.ok) return;
-      const data = await result.json();
-      if (Array.isArray(data.products)) products = data.products.filter((product) => product.isActive !== false);
-      applySocialLinks(data.socials || {});
-    } catch (_) {
-      // The static catalogue remains usable in local preview without Netlify Functions.
+    const [catalogueResult, pricingResult] = await Promise.allSettled([
+      fetch('/api/store-data', { headers: { Accept: 'application/json' } }),
+      fetch('/wig-pricing.json', { headers: { Accept: 'application/json' } })
+    ]);
+    if (pricingResult.status === 'fulfilled' && pricingResult.value.ok) {
+      try { wigPricing = await pricingResult.value.json(); } catch (_) { wigPricing = null; }
+    }
+    if (catalogueResult.status === 'fulfilled' && catalogueResult.value.ok) {
+      try {
+        const data = await catalogueResult.value.json();
+        if (Array.isArray(data.products)) products = data.products.filter((product) => product.isActive !== false);
+        applySocialLinks(data.socials || {});
+      } catch (_) { /* The static catalogue remains usable in local preview. */ }
     }
   }
 

@@ -1,0 +1,2055 @@
+{
+  "currency": "USD",
+  "densities": {
+    "200%": {
+      "lengths": [
+        "10 inch",
+        "12 inch",
+        "14 inch",
+        "16 inch",
+        "18 inch",
+        "20 inch",
+        "22 inch",
+        "24 inch",
+        "26 inch",
+        "28 inch",
+        "30 inch",
+        "32 inch",
+        "34 inch",
+        "36 inch",
+        "38 inch",
+        "40 inch"
+      ],
+      "laces": [
+        "4\u00d74",
+        "5\u00d75",
+        "13\u00d74",
+        "13\u00d76",
+        "360 lace"
+      ],
+      "profiles": {
+        "standard": {
+          "10 inch": {
+            "4\u00d74": {
+              "salePrice": 139,
+              "compareAtPrice": 154
+            },
+            "5\u00d75": {
+              "salePrice": 145,
+              "compareAtPrice": 161
+            },
+            "13\u00d74": {
+              "salePrice": 158,
+              "compareAtPrice": 175
+            },
+            "13\u00d76": {
+              "salePrice": 166,
+              "compareAtPrice": 185
+            },
+            "360 lace": null
+          },
+          "12 inch": {
+            "4\u00d74": {
+              "salePrice": 146,
+              "compareAtPrice": 162
+            },
+            "5\u00d75": {
+              "salePrice": 152,
+              "compareAtPrice": 169
+            },
+            "13\u00d74": {
+              "salePrice": 166,
+              "compareAtPrice": 185
+            },
+            "13\u00d76": {
+              "salePrice": 175,
+              "compareAtPrice": 194
+            },
+            "360 lace": {
+              "salePrice": 193,
+              "compareAtPrice": 214
+            }
+          },
+          "14 inch": {
+            "4\u00d74": {
+              "salePrice": 157,
+              "compareAtPrice": 174
+            },
+            "5\u00d75": {
+              "salePrice": 162,
+              "compareAtPrice": 180
+            },
+            "13\u00d74": {
+              "salePrice": 176,
+              "compareAtPrice": 196
+            },
+            "13\u00d76": {
+              "salePrice": 184,
+              "compareAtPrice": 204
+            },
+            "360 lace": {
+              "salePrice": 200,
+              "compareAtPrice": 222
+            }
+          },
+          "16 inch": {
+            "4\u00d74": {
+              "salePrice": 164,
+              "compareAtPrice": 182
+            },
+            "5\u00d75": {
+              "salePrice": 171,
+              "compareAtPrice": 190
+            },
+            "13\u00d74": {
+              "salePrice": 184,
+              "compareAtPrice": 204
+            },
+            "13\u00d76": {
+              "salePrice": 191,
+              "compareAtPrice": 212
+            },
+            "360 lace": {
+              "salePrice": 207,
+              "compareAtPrice": 230
+            }
+          },
+          "18 inch": {
+            "4\u00d74": {
+              "salePrice": 178,
+              "compareAtPrice": 198
+            },
+            "5\u00d75": {
+              "salePrice": 184,
+              "compareAtPrice": 204
+            },
+            "13\u00d74": {
+              "salePrice": 198,
+              "compareAtPrice": 220
+            },
+            "13\u00d76": {
+              "salePrice": 207,
+              "compareAtPrice": 230
+            },
+            "360 lace": {
+              "salePrice": 222,
+              "compareAtPrice": 247
+            }
+          },
+          "20 inch": {
+            "4\u00d74": {
+              "salePrice": 198,
+              "compareAtPrice": 220
+            },
+            "5\u00d75": {
+              "salePrice": 203,
+              "compareAtPrice": 226
+            },
+            "13\u00d74": {
+              "salePrice": 217,
+              "compareAtPrice": 241
+            },
+            "13\u00d76": {
+              "salePrice": 227,
+              "compareAtPrice": 252
+            },
+            "360 lace": {
+              "salePrice": 243,
+              "compareAtPrice": 270
+            }
+          },
+          "22 inch": {
+            "4\u00d74": {
+              "salePrice": 217,
+              "compareAtPrice": 241
+            },
+            "5\u00d75": {
+              "salePrice": 222,
+              "compareAtPrice": 247
+            },
+            "13\u00d74": {
+              "salePrice": 238,
+              "compareAtPrice": 264
+            },
+            "13\u00d76": {
+              "salePrice": 248,
+              "compareAtPrice": 275
+            },
+            "360 lace": {
+              "salePrice": 266,
+              "compareAtPrice": 296
+            }
+          },
+          "24 inch": {
+            "4\u00d74": {
+              "salePrice": 259,
+              "compareAtPrice": 288
+            },
+            "5\u00d75": {
+              "salePrice": 266,
+              "compareAtPrice": 295
+            },
+            "13\u00d74": {
+              "salePrice": 276,
+              "compareAtPrice": 307
+            },
+            "13\u00d76": {
+              "salePrice": 292,
+              "compareAtPrice": 324
+            },
+            "360 lace": {
+              "salePrice": 302,
+              "compareAtPrice": 335
+            }
+          },
+          "26 inch": {
+            "4\u00d74": {
+              "salePrice": 297,
+              "compareAtPrice": 330
+            },
+            "5\u00d75": {
+              "salePrice": 302,
+              "compareAtPrice": 336
+            },
+            "13\u00d74": {
+              "salePrice": 310,
+              "compareAtPrice": 344
+            },
+            "13\u00d76": {
+              "salePrice": 325,
+              "compareAtPrice": 361
+            },
+            "360 lace": {
+              "salePrice": 344,
+              "compareAtPrice": 382
+            }
+          },
+          "28 inch": {
+            "4\u00d74": {
+              "salePrice": 330,
+              "compareAtPrice": 367
+            },
+            "5\u00d75": {
+              "salePrice": 337,
+              "compareAtPrice": 374
+            },
+            "13\u00d74": {
+              "salePrice": 345,
+              "compareAtPrice": 383
+            },
+            "13\u00d76": {
+              "salePrice": 362,
+              "compareAtPrice": 402
+            },
+            "360 lace": {
+              "salePrice": 372,
+              "compareAtPrice": 413
+            }
+          },
+          "30 inch": {
+            "4\u00d74": {
+              "salePrice": 372,
+              "compareAtPrice": 413
+            },
+            "5\u00d75": {
+              "salePrice": 378,
+              "compareAtPrice": 420
+            },
+            "13\u00d74": {
+              "salePrice": 384,
+              "compareAtPrice": 427
+            },
+            "13\u00d76": {
+              "salePrice": 400,
+              "compareAtPrice": 444
+            },
+            "360 lace": {
+              "salePrice": 410,
+              "compareAtPrice": 456
+            }
+          },
+          "32 inch": {
+            "4\u00d74": {
+              "salePrice": 395,
+              "compareAtPrice": 439
+            },
+            "5\u00d75": {
+              "salePrice": 400,
+              "compareAtPrice": 445
+            },
+            "13\u00d74": {
+              "salePrice": 422,
+              "compareAtPrice": 469
+            },
+            "13\u00d76": {
+              "salePrice": 421,
+              "compareAtPrice": 468
+            },
+            "360 lace": null
+          },
+          "34 inch": {
+            "4\u00d74": {
+              "salePrice": 443,
+              "compareAtPrice": 492
+            },
+            "5\u00d75": {
+              "salePrice": 459,
+              "compareAtPrice": 510
+            },
+            "13\u00d74": {
+              "salePrice": 463,
+              "compareAtPrice": 514
+            },
+            "13\u00d76": {
+              "salePrice": 481,
+              "compareAtPrice": 534
+            },
+            "360 lace": null
+          },
+          "36 inch": {
+            "4\u00d74": {
+              "salePrice": 518,
+              "compareAtPrice": 576
+            },
+            "5\u00d75": {
+              "salePrice": 538,
+              "compareAtPrice": 598
+            },
+            "13\u00d74": {
+              "salePrice": 538,
+              "compareAtPrice": 598
+            },
+            "13\u00d76": {
+              "salePrice": 555,
+              "compareAtPrice": 617
+            },
+            "360 lace": null
+          },
+          "38 inch": {
+            "4\u00d74": {
+              "salePrice": 626,
+              "compareAtPrice": 696
+            },
+            "5\u00d75": {
+              "salePrice": 641,
+              "compareAtPrice": 712
+            },
+            "13\u00d74": {
+              "salePrice": 652,
+              "compareAtPrice": 724
+            },
+            "13\u00d76": {
+              "salePrice": 674,
+              "compareAtPrice": 749
+            },
+            "360 lace": null
+          },
+          "40 inch": {
+            "4\u00d74": {
+              "salePrice": 747,
+              "compareAtPrice": 830
+            },
+            "5\u00d75": {
+              "salePrice": 760,
+              "compareAtPrice": 845
+            },
+            "13\u00d74": {
+              "salePrice": 763,
+              "compareAtPrice": 848
+            },
+            "13\u00d76": {
+              "salePrice": 768,
+              "compareAtPrice": 853
+            },
+            "360 lace": null
+          }
+        },
+        "otherTexture": {
+          "10 inch": {
+            "4\u00d74": {
+              "salePrice": 149,
+              "compareAtPrice": 166
+            },
+            "5\u00d75": {
+              "salePrice": 156,
+              "compareAtPrice": 173
+            },
+            "13\u00d74": {
+              "salePrice": 168,
+              "compareAtPrice": 187
+            },
+            "13\u00d76": {
+              "salePrice": 177,
+              "compareAtPrice": 197
+            },
+            "360 lace": null
+          },
+          "12 inch": {
+            "4\u00d74": {
+              "salePrice": 157,
+              "compareAtPrice": 174
+            },
+            "5\u00d75": {
+              "salePrice": 163,
+              "compareAtPrice": 181
+            },
+            "13\u00d74": {
+              "salePrice": 177,
+              "compareAtPrice": 197
+            },
+            "13\u00d76": {
+              "salePrice": 185,
+              "compareAtPrice": 206
+            },
+            "360 lace": {
+              "salePrice": 203,
+              "compareAtPrice": 226
+            }
+          },
+          "14 inch": {
+            "4\u00d74": {
+              "salePrice": 167,
+              "compareAtPrice": 186
+            },
+            "5\u00d75": {
+              "salePrice": 173,
+              "compareAtPrice": 192
+            },
+            "13\u00d74": {
+              "salePrice": 187,
+              "compareAtPrice": 208
+            },
+            "13\u00d76": {
+              "salePrice": 194,
+              "compareAtPrice": 216
+            },
+            "360 lace": {
+              "salePrice": 211,
+              "compareAtPrice": 234
+            }
+          },
+          "16 inch": {
+            "4\u00d74": {
+              "salePrice": 175,
+              "compareAtPrice": 194
+            },
+            "5\u00d75": {
+              "salePrice": 182,
+              "compareAtPrice": 202
+            },
+            "13\u00d74": {
+              "salePrice": 194,
+              "compareAtPrice": 216
+            },
+            "13\u00d76": {
+              "salePrice": 202,
+              "compareAtPrice": 224
+            },
+            "360 lace": {
+              "salePrice": 218,
+              "compareAtPrice": 242
+            }
+          },
+          "18 inch": {
+            "4\u00d74": {
+              "salePrice": 189,
+              "compareAtPrice": 210
+            },
+            "5\u00d75": {
+              "salePrice": 194,
+              "compareAtPrice": 216
+            },
+            "13\u00d74": {
+              "salePrice": 209,
+              "compareAtPrice": 232
+            },
+            "13\u00d76": {
+              "salePrice": 218,
+              "compareAtPrice": 242
+            },
+            "360 lace": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            }
+          },
+          "20 inch": {
+            "4\u00d74": {
+              "salePrice": 209,
+              "compareAtPrice": 232
+            },
+            "5\u00d75": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            },
+            "13\u00d74": {
+              "salePrice": 228,
+              "compareAtPrice": 253
+            },
+            "13\u00d76": {
+              "salePrice": 238,
+              "compareAtPrice": 264
+            },
+            "360 lace": {
+              "salePrice": 254,
+              "compareAtPrice": 282
+            }
+          },
+          "22 inch": {
+            "4\u00d74": {
+              "salePrice": 228,
+              "compareAtPrice": 253
+            },
+            "5\u00d75": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            },
+            "13\u00d74": {
+              "salePrice": 248,
+              "compareAtPrice": 276
+            },
+            "13\u00d76": {
+              "salePrice": 258,
+              "compareAtPrice": 287
+            },
+            "360 lace": {
+              "salePrice": 277,
+              "compareAtPrice": 308
+            }
+          },
+          "24 inch": {
+            "4\u00d74": {
+              "salePrice": 270,
+              "compareAtPrice": 300
+            },
+            "5\u00d75": {
+              "salePrice": 276,
+              "compareAtPrice": 307
+            },
+            "13\u00d74": {
+              "salePrice": 287,
+              "compareAtPrice": 319
+            },
+            "13\u00d76": {
+              "salePrice": 302,
+              "compareAtPrice": 336
+            },
+            "360 lace": {
+              "salePrice": 312,
+              "compareAtPrice": 347
+            }
+          },
+          "26 inch": {
+            "4\u00d74": {
+              "salePrice": 308,
+              "compareAtPrice": 342
+            },
+            "5\u00d75": {
+              "salePrice": 313,
+              "compareAtPrice": 348
+            },
+            "13\u00d74": {
+              "salePrice": 320,
+              "compareAtPrice": 356
+            },
+            "13\u00d76": {
+              "salePrice": 336,
+              "compareAtPrice": 373
+            },
+            "360 lace": {
+              "salePrice": 355,
+              "compareAtPrice": 394
+            }
+          },
+          "28 inch": {
+            "4\u00d74": {
+              "salePrice": 341,
+              "compareAtPrice": 379
+            },
+            "5\u00d75": {
+              "salePrice": 347,
+              "compareAtPrice": 386
+            },
+            "13\u00d74": {
+              "salePrice": 356,
+              "compareAtPrice": 395
+            },
+            "13\u00d76": {
+              "salePrice": 373,
+              "compareAtPrice": 414
+            },
+            "360 lace": {
+              "salePrice": 382,
+              "compareAtPrice": 425
+            }
+          },
+          "30 inch": {
+            "4\u00d74": {
+              "salePrice": 382,
+              "compareAtPrice": 425
+            },
+            "5\u00d75": {
+              "salePrice": 389,
+              "compareAtPrice": 432
+            },
+            "13\u00d74": {
+              "salePrice": 395,
+              "compareAtPrice": 439
+            },
+            "13\u00d76": {
+              "salePrice": 410,
+              "compareAtPrice": 456
+            },
+            "360 lace": {
+              "salePrice": 421,
+              "compareAtPrice": 468
+            }
+          },
+          "32 inch": {
+            "4\u00d74": {
+              "salePrice": 406,
+              "compareAtPrice": 451
+            },
+            "5\u00d75": {
+              "salePrice": 411,
+              "compareAtPrice": 457
+            },
+            "13\u00d74": {
+              "salePrice": 433,
+              "compareAtPrice": 481
+            },
+            "13\u00d76": {
+              "salePrice": 432,
+              "compareAtPrice": 480
+            },
+            "360 lace": null
+          },
+          "34 inch": {
+            "4\u00d74": {
+              "salePrice": 454,
+              "compareAtPrice": 504
+            },
+            "5\u00d75": {
+              "salePrice": 470,
+              "compareAtPrice": 522
+            },
+            "13\u00d74": {
+              "salePrice": 473,
+              "compareAtPrice": 526
+            },
+            "13\u00d76": {
+              "salePrice": 491,
+              "compareAtPrice": 546
+            },
+            "360 lace": null
+          },
+          "36 inch": {
+            "4\u00d74": {
+              "salePrice": 529,
+              "compareAtPrice": 588
+            },
+            "5\u00d75": {
+              "salePrice": 549,
+              "compareAtPrice": 610
+            },
+            "13\u00d74": {
+              "salePrice": 549,
+              "compareAtPrice": 610
+            },
+            "13\u00d76": {
+              "salePrice": 566,
+              "compareAtPrice": 629
+            },
+            "360 lace": null
+          },
+          "38 inch": {
+            "4\u00d74": {
+              "salePrice": 637,
+              "compareAtPrice": 708
+            },
+            "5\u00d75": {
+              "salePrice": 652,
+              "compareAtPrice": 724
+            },
+            "13\u00d74": {
+              "salePrice": 662,
+              "compareAtPrice": 736
+            },
+            "13\u00d76": {
+              "salePrice": 685,
+              "compareAtPrice": 761
+            },
+            "360 lace": null
+          },
+          "40 inch": {
+            "4\u00d74": {
+              "salePrice": 758,
+              "compareAtPrice": 842
+            },
+            "5\u00d75": {
+              "salePrice": 771,
+              "compareAtPrice": 857
+            },
+            "13\u00d74": {
+              "salePrice": 774,
+              "compareAtPrice": 860
+            },
+            "13\u00d76": {
+              "salePrice": 778,
+              "compareAtPrice": 865
+            },
+            "360 lace": null
+          }
+        },
+        "customColor": {
+          "10 inch": {
+            "4\u00d74": {
+              "salePrice": 155,
+              "compareAtPrice": 172
+            },
+            "5\u00d75": {
+              "salePrice": 161,
+              "compareAtPrice": 179
+            },
+            "13\u00d74": {
+              "salePrice": 174,
+              "compareAtPrice": 193
+            },
+            "13\u00d76": {
+              "salePrice": 183,
+              "compareAtPrice": 203
+            },
+            "360 lace": null
+          },
+          "12 inch": {
+            "4\u00d74": {
+              "salePrice": 162,
+              "compareAtPrice": 180
+            },
+            "5\u00d75": {
+              "salePrice": 168,
+              "compareAtPrice": 187
+            },
+            "13\u00d74": {
+              "salePrice": 183,
+              "compareAtPrice": 203
+            },
+            "13\u00d76": {
+              "salePrice": 191,
+              "compareAtPrice": 212
+            },
+            "360 lace": {
+              "salePrice": 209,
+              "compareAtPrice": 232
+            }
+          },
+          "14 inch": {
+            "4\u00d74": {
+              "salePrice": 173,
+              "compareAtPrice": 192
+            },
+            "5\u00d75": {
+              "salePrice": 178,
+              "compareAtPrice": 198
+            },
+            "13\u00d74": {
+              "salePrice": 193,
+              "compareAtPrice": 214
+            },
+            "13\u00d76": {
+              "salePrice": 200,
+              "compareAtPrice": 222
+            },
+            "360 lace": {
+              "salePrice": 216,
+              "compareAtPrice": 240
+            }
+          },
+          "16 inch": {
+            "4\u00d74": {
+              "salePrice": 180,
+              "compareAtPrice": 200
+            },
+            "5\u00d75": {
+              "salePrice": 187,
+              "compareAtPrice": 208
+            },
+            "13\u00d74": {
+              "salePrice": 200,
+              "compareAtPrice": 222
+            },
+            "13\u00d76": {
+              "salePrice": 207,
+              "compareAtPrice": 230
+            },
+            "360 lace": {
+              "salePrice": 223,
+              "compareAtPrice": 248
+            }
+          },
+          "18 inch": {
+            "4\u00d74": {
+              "salePrice": 194,
+              "compareAtPrice": 216
+            },
+            "5\u00d75": {
+              "salePrice": 200,
+              "compareAtPrice": 222
+            },
+            "13\u00d74": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            },
+            "13\u00d76": {
+              "salePrice": 223,
+              "compareAtPrice": 248
+            },
+            "360 lace": {
+              "salePrice": 238,
+              "compareAtPrice": 265
+            }
+          },
+          "20 inch": {
+            "4\u00d74": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            },
+            "5\u00d75": {
+              "salePrice": 220,
+              "compareAtPrice": 244
+            },
+            "13\u00d74": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            },
+            "13\u00d76": {
+              "salePrice": 243,
+              "compareAtPrice": 270
+            },
+            "360 lace": {
+              "salePrice": 259,
+              "compareAtPrice": 288
+            }
+          },
+          "22 inch": {
+            "4\u00d74": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            },
+            "5\u00d75": {
+              "salePrice": 238,
+              "compareAtPrice": 265
+            },
+            "13\u00d74": {
+              "salePrice": 254,
+              "compareAtPrice": 282
+            },
+            "13\u00d76": {
+              "salePrice": 264,
+              "compareAtPrice": 293
+            },
+            "360 lace": {
+              "salePrice": 283,
+              "compareAtPrice": 314
+            }
+          },
+          "24 inch": {
+            "4\u00d74": {
+              "salePrice": 275,
+              "compareAtPrice": 306
+            },
+            "5\u00d75": {
+              "salePrice": 282,
+              "compareAtPrice": 313
+            },
+            "13\u00d74": {
+              "salePrice": 292,
+              "compareAtPrice": 325
+            },
+            "13\u00d76": {
+              "salePrice": 308,
+              "compareAtPrice": 342
+            },
+            "360 lace": {
+              "salePrice": 318,
+              "compareAtPrice": 353
+            }
+          },
+          "26 inch": {
+            "4\u00d74": {
+              "salePrice": 313,
+              "compareAtPrice": 348
+            },
+            "5\u00d75": {
+              "salePrice": 319,
+              "compareAtPrice": 354
+            },
+            "13\u00d74": {
+              "salePrice": 326,
+              "compareAtPrice": 362
+            },
+            "13\u00d76": {
+              "salePrice": 341,
+              "compareAtPrice": 379
+            },
+            "360 lace": {
+              "salePrice": 360,
+              "compareAtPrice": 400
+            }
+          },
+          "28 inch": {
+            "4\u00d74": {
+              "salePrice": 346,
+              "compareAtPrice": 385
+            },
+            "5\u00d75": {
+              "salePrice": 353,
+              "compareAtPrice": 392
+            },
+            "13\u00d74": {
+              "salePrice": 361,
+              "compareAtPrice": 401
+            },
+            "13\u00d76": {
+              "salePrice": 378,
+              "compareAtPrice": 420
+            },
+            "360 lace": {
+              "salePrice": 388,
+              "compareAtPrice": 431
+            }
+          },
+          "30 inch": {
+            "4\u00d74": {
+              "salePrice": 388,
+              "compareAtPrice": 431
+            },
+            "5\u00d75": {
+              "salePrice": 394,
+              "compareAtPrice": 438
+            },
+            "13\u00d74": {
+              "salePrice": 400,
+              "compareAtPrice": 445
+            },
+            "13\u00d76": {
+              "salePrice": 416,
+              "compareAtPrice": 462
+            },
+            "360 lace": {
+              "salePrice": 427,
+              "compareAtPrice": 474
+            }
+          },
+          "32 inch": {
+            "4\u00d74": {
+              "salePrice": 411,
+              "compareAtPrice": 457
+            },
+            "5\u00d75": {
+              "salePrice": 417,
+              "compareAtPrice": 463
+            },
+            "13\u00d74": {
+              "salePrice": 438,
+              "compareAtPrice": 487
+            },
+            "13\u00d76": {
+              "salePrice": 437,
+              "compareAtPrice": 486
+            },
+            "360 lace": null
+          },
+          "34 inch": {
+            "4\u00d74": {
+              "salePrice": 459,
+              "compareAtPrice": 510
+            },
+            "5\u00d75": {
+              "salePrice": 475,
+              "compareAtPrice": 528
+            },
+            "13\u00d74": {
+              "salePrice": 479,
+              "compareAtPrice": 532
+            },
+            "13\u00d76": {
+              "salePrice": 497,
+              "compareAtPrice": 552
+            },
+            "360 lace": null
+          },
+          "36 inch": {
+            "4\u00d74": {
+              "salePrice": 535,
+              "compareAtPrice": 594
+            },
+            "5\u00d75": {
+              "salePrice": 554,
+              "compareAtPrice": 616
+            },
+            "13\u00d74": {
+              "salePrice": 554,
+              "compareAtPrice": 616
+            },
+            "13\u00d76": {
+              "salePrice": 572,
+              "compareAtPrice": 635
+            },
+            "360 lace": null
+          },
+          "38 inch": {
+            "4\u00d74": {
+              "salePrice": 643,
+              "compareAtPrice": 714
+            },
+            "5\u00d75": {
+              "salePrice": 657,
+              "compareAtPrice": 730
+            },
+            "13\u00d74": {
+              "salePrice": 668,
+              "compareAtPrice": 742
+            },
+            "13\u00d76": {
+              "salePrice": 690,
+              "compareAtPrice": 767
+            },
+            "360 lace": null
+          },
+          "40 inch": {
+            "4\u00d74": {
+              "salePrice": 763,
+              "compareAtPrice": 848
+            },
+            "5\u00d75": {
+              "salePrice": 777,
+              "compareAtPrice": 863
+            },
+            "13\u00d74": {
+              "salePrice": 779,
+              "compareAtPrice": 866
+            },
+            "13\u00d76": {
+              "salePrice": 784,
+              "compareAtPrice": 871
+            },
+            "360 lace": null
+          }
+        },
+        "otherTextureCustomColor": {
+          "10 inch": {
+            "4\u00d74": {
+              "salePrice": 166,
+              "compareAtPrice": 184
+            },
+            "5\u00d75": {
+              "salePrice": 172,
+              "compareAtPrice": 191
+            },
+            "13\u00d74": {
+              "salePrice": 184,
+              "compareAtPrice": 205
+            },
+            "13\u00d76": {
+              "salePrice": 194,
+              "compareAtPrice": 215
+            },
+            "360 lace": null
+          },
+          "12 inch": {
+            "4\u00d74": {
+              "salePrice": 173,
+              "compareAtPrice": 192
+            },
+            "5\u00d75": {
+              "salePrice": 179,
+              "compareAtPrice": 199
+            },
+            "13\u00d74": {
+              "salePrice": 194,
+              "compareAtPrice": 215
+            },
+            "13\u00d76": {
+              "salePrice": 202,
+              "compareAtPrice": 224
+            },
+            "360 lace": {
+              "salePrice": 220,
+              "compareAtPrice": 244
+            }
+          },
+          "14 inch": {
+            "4\u00d74": {
+              "salePrice": 184,
+              "compareAtPrice": 204
+            },
+            "5\u00d75": {
+              "salePrice": 189,
+              "compareAtPrice": 210
+            },
+            "13\u00d74": {
+              "salePrice": 203,
+              "compareAtPrice": 226
+            },
+            "13\u00d76": {
+              "salePrice": 211,
+              "compareAtPrice": 234
+            },
+            "360 lace": {
+              "salePrice": 227,
+              "compareAtPrice": 252
+            }
+          },
+          "16 inch": {
+            "4\u00d74": {
+              "salePrice": 191,
+              "compareAtPrice": 212
+            },
+            "5\u00d75": {
+              "salePrice": 198,
+              "compareAtPrice": 220
+            },
+            "13\u00d74": {
+              "salePrice": 211,
+              "compareAtPrice": 234
+            },
+            "13\u00d76": {
+              "salePrice": 218,
+              "compareAtPrice": 242
+            },
+            "360 lace": {
+              "salePrice": 234,
+              "compareAtPrice": 260
+            }
+          },
+          "18 inch": {
+            "4\u00d74": {
+              "salePrice": 205,
+              "compareAtPrice": 228
+            },
+            "5\u00d75": {
+              "salePrice": 211,
+              "compareAtPrice": 234
+            },
+            "13\u00d74": {
+              "salePrice": 225,
+              "compareAtPrice": 250
+            },
+            "13\u00d76": {
+              "salePrice": 234,
+              "compareAtPrice": 260
+            },
+            "360 lace": {
+              "salePrice": 249,
+              "compareAtPrice": 277
+            }
+          },
+          "20 inch": {
+            "4\u00d74": {
+              "salePrice": 225,
+              "compareAtPrice": 250
+            },
+            "5\u00d75": {
+              "salePrice": 230,
+              "compareAtPrice": 256
+            },
+            "13\u00d74": {
+              "salePrice": 244,
+              "compareAtPrice": 271
+            },
+            "13\u00d76": {
+              "salePrice": 254,
+              "compareAtPrice": 282
+            },
+            "360 lace": {
+              "salePrice": 270,
+              "compareAtPrice": 300
+            }
+          },
+          "22 inch": {
+            "4\u00d74": {
+              "salePrice": 244,
+              "compareAtPrice": 271
+            },
+            "5\u00d75": {
+              "salePrice": 249,
+              "compareAtPrice": 277
+            },
+            "13\u00d74": {
+              "salePrice": 265,
+              "compareAtPrice": 294
+            },
+            "13\u00d76": {
+              "salePrice": 274,
+              "compareAtPrice": 305
+            },
+            "360 lace": {
+              "salePrice": 293,
+              "compareAtPrice": 326
+            }
+          },
+          "24 inch": {
+            "4\u00d74": {
+              "salePrice": 286,
+              "compareAtPrice": 318
+            },
+            "5\u00d75": {
+              "salePrice": 292,
+              "compareAtPrice": 325
+            },
+            "13\u00d74": {
+              "salePrice": 303,
+              "compareAtPrice": 337
+            },
+            "13\u00d76": {
+              "salePrice": 319,
+              "compareAtPrice": 354
+            },
+            "360 lace": {
+              "salePrice": 328,
+              "compareAtPrice": 365
+            }
+          },
+          "26 inch": {
+            "4\u00d74": {
+              "salePrice": 324,
+              "compareAtPrice": 360
+            },
+            "5\u00d75": {
+              "salePrice": 329,
+              "compareAtPrice": 366
+            },
+            "13\u00d74": {
+              "salePrice": 337,
+              "compareAtPrice": 374
+            },
+            "13\u00d76": {
+              "salePrice": 352,
+              "compareAtPrice": 391
+            },
+            "360 lace": {
+              "salePrice": 371,
+              "compareAtPrice": 412
+            }
+          },
+          "28 inch": {
+            "4\u00d74": {
+              "salePrice": 357,
+              "compareAtPrice": 397
+            },
+            "5\u00d75": {
+              "salePrice": 364,
+              "compareAtPrice": 404
+            },
+            "13\u00d74": {
+              "salePrice": 372,
+              "compareAtPrice": 413
+            },
+            "13\u00d76": {
+              "salePrice": 389,
+              "compareAtPrice": 432
+            },
+            "360 lace": {
+              "salePrice": 399,
+              "compareAtPrice": 443
+            }
+          },
+          "30 inch": {
+            "4\u00d74": {
+              "salePrice": 399,
+              "compareAtPrice": 443
+            },
+            "5\u00d75": {
+              "salePrice": 405,
+              "compareAtPrice": 450
+            },
+            "13\u00d74": {
+              "salePrice": 411,
+              "compareAtPrice": 457
+            },
+            "13\u00d76": {
+              "salePrice": 427,
+              "compareAtPrice": 474
+            },
+            "360 lace": {
+              "salePrice": 437,
+              "compareAtPrice": 486
+            }
+          },
+          "32 inch": {
+            "4\u00d74": {
+              "salePrice": 422,
+              "compareAtPrice": 469
+            },
+            "5\u00d75": {
+              "salePrice": 428,
+              "compareAtPrice": 475
+            },
+            "13\u00d74": {
+              "salePrice": 449,
+              "compareAtPrice": 499
+            },
+            "13\u00d76": {
+              "salePrice": 448,
+              "compareAtPrice": 498
+            },
+            "360 lace": null
+          },
+          "34 inch": {
+            "4\u00d74": {
+              "salePrice": 470,
+              "compareAtPrice": 522
+            },
+            "5\u00d75": {
+              "salePrice": 486,
+              "compareAtPrice": 540
+            },
+            "13\u00d74": {
+              "salePrice": 490,
+              "compareAtPrice": 544
+            },
+            "13\u00d76": {
+              "salePrice": 508,
+              "compareAtPrice": 564
+            },
+            "360 lace": null
+          },
+          "36 inch": {
+            "4\u00d74": {
+              "salePrice": 545,
+              "compareAtPrice": 606
+            },
+            "5\u00d75": {
+              "salePrice": 565,
+              "compareAtPrice": 628
+            },
+            "13\u00d74": {
+              "salePrice": 565,
+              "compareAtPrice": 628
+            },
+            "13\u00d76": {
+              "salePrice": 582,
+              "compareAtPrice": 647
+            },
+            "360 lace": null
+          },
+          "38 inch": {
+            "4\u00d74": {
+              "salePrice": 653,
+              "compareAtPrice": 726
+            },
+            "5\u00d75": {
+              "salePrice": 668,
+              "compareAtPrice": 742
+            },
+            "13\u00d74": {
+              "salePrice": 679,
+              "compareAtPrice": 754
+            },
+            "13\u00d76": {
+              "salePrice": 701,
+              "compareAtPrice": 779
+            },
+            "360 lace": null
+          },
+          "40 inch": {
+            "4\u00d74": {
+              "salePrice": 774,
+              "compareAtPrice": 860
+            },
+            "5\u00d75": {
+              "salePrice": 788,
+              "compareAtPrice": 875
+            },
+            "13\u00d74": {
+              "salePrice": 790,
+              "compareAtPrice": 878
+            },
+            "13\u00d76": {
+              "salePrice": 795,
+              "compareAtPrice": 883
+            },
+            "360 lace": null
+          }
+        },
+        "burmeseCurly": {
+          "10 inch": {
+            "4\u00d74": {
+              "salePrice": 155,
+              "compareAtPrice": 172
+            },
+            "5\u00d75": {
+              "salePrice": 161,
+              "compareAtPrice": 179
+            },
+            "13\u00d74": {
+              "salePrice": 174,
+              "compareAtPrice": 193
+            },
+            "13\u00d76": {
+              "salePrice": 183,
+              "compareAtPrice": 203
+            },
+            "360 lace": null
+          },
+          "12 inch": {
+            "4\u00d74": {
+              "salePrice": 162,
+              "compareAtPrice": 180
+            },
+            "5\u00d75": {
+              "salePrice": 168,
+              "compareAtPrice": 187
+            },
+            "13\u00d74": {
+              "salePrice": 183,
+              "compareAtPrice": 203
+            },
+            "13\u00d76": {
+              "salePrice": 191,
+              "compareAtPrice": 212
+            },
+            "360 lace": {
+              "salePrice": 209,
+              "compareAtPrice": 232
+            }
+          },
+          "14 inch": {
+            "4\u00d74": {
+              "salePrice": 173,
+              "compareAtPrice": 192
+            },
+            "5\u00d75": {
+              "salePrice": 178,
+              "compareAtPrice": 198
+            },
+            "13\u00d74": {
+              "salePrice": 193,
+              "compareAtPrice": 214
+            },
+            "13\u00d76": {
+              "salePrice": 200,
+              "compareAtPrice": 222
+            },
+            "360 lace": {
+              "salePrice": 216,
+              "compareAtPrice": 240
+            }
+          },
+          "16 inch": {
+            "4\u00d74": {
+              "salePrice": 180,
+              "compareAtPrice": 200
+            },
+            "5\u00d75": {
+              "salePrice": 187,
+              "compareAtPrice": 208
+            },
+            "13\u00d74": {
+              "salePrice": 200,
+              "compareAtPrice": 222
+            },
+            "13\u00d76": {
+              "salePrice": 207,
+              "compareAtPrice": 230
+            },
+            "360 lace": {
+              "salePrice": 223,
+              "compareAtPrice": 248
+            }
+          },
+          "18 inch": {
+            "4\u00d74": {
+              "salePrice": 194,
+              "compareAtPrice": 216
+            },
+            "5\u00d75": {
+              "salePrice": 200,
+              "compareAtPrice": 222
+            },
+            "13\u00d74": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            },
+            "13\u00d76": {
+              "salePrice": 223,
+              "compareAtPrice": 248
+            },
+            "360 lace": {
+              "salePrice": 238,
+              "compareAtPrice": 265
+            }
+          },
+          "20 inch": {
+            "4\u00d74": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            },
+            "5\u00d75": {
+              "salePrice": 220,
+              "compareAtPrice": 244
+            },
+            "13\u00d74": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            },
+            "13\u00d76": {
+              "salePrice": 243,
+              "compareAtPrice": 270
+            },
+            "360 lace": {
+              "salePrice": 259,
+              "compareAtPrice": 288
+            }
+          },
+          "22 inch": {
+            "4\u00d74": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            },
+            "5\u00d75": {
+              "salePrice": 238,
+              "compareAtPrice": 265
+            },
+            "13\u00d74": {
+              "salePrice": 254,
+              "compareAtPrice": 282
+            },
+            "13\u00d76": {
+              "salePrice": 264,
+              "compareAtPrice": 293
+            },
+            "360 lace": {
+              "salePrice": 283,
+              "compareAtPrice": 314
+            }
+          },
+          "24 inch": {
+            "4\u00d74": {
+              "salePrice": 275,
+              "compareAtPrice": 306
+            },
+            "5\u00d75": {
+              "salePrice": 282,
+              "compareAtPrice": 313
+            },
+            "13\u00d74": {
+              "salePrice": 292,
+              "compareAtPrice": 325
+            },
+            "13\u00d76": {
+              "salePrice": 308,
+              "compareAtPrice": 342
+            },
+            "360 lace": {
+              "salePrice": 318,
+              "compareAtPrice": 353
+            }
+          },
+          "26 inch": {
+            "4\u00d74": {
+              "salePrice": 313,
+              "compareAtPrice": 348
+            },
+            "5\u00d75": {
+              "salePrice": 319,
+              "compareAtPrice": 354
+            },
+            "13\u00d74": {
+              "salePrice": 326,
+              "compareAtPrice": 362
+            },
+            "13\u00d76": {
+              "salePrice": 341,
+              "compareAtPrice": 379
+            },
+            "360 lace": {
+              "salePrice": 360,
+              "compareAtPrice": 400
+            }
+          },
+          "28 inch": {
+            "4\u00d74": {
+              "salePrice": 346,
+              "compareAtPrice": 385
+            },
+            "5\u00d75": {
+              "salePrice": 353,
+              "compareAtPrice": 392
+            },
+            "13\u00d74": {
+              "salePrice": 361,
+              "compareAtPrice": 401
+            },
+            "13\u00d76": {
+              "salePrice": 378,
+              "compareAtPrice": 420
+            },
+            "360 lace": {
+              "salePrice": 388,
+              "compareAtPrice": 431
+            }
+          },
+          "30 inch": {
+            "4\u00d74": {
+              "salePrice": 388,
+              "compareAtPrice": 431
+            },
+            "5\u00d75": {
+              "salePrice": 394,
+              "compareAtPrice": 438
+            },
+            "13\u00d74": {
+              "salePrice": 400,
+              "compareAtPrice": 445
+            },
+            "13\u00d76": {
+              "salePrice": 416,
+              "compareAtPrice": 462
+            },
+            "360 lace": {
+              "salePrice": 427,
+              "compareAtPrice": 474
+            }
+          },
+          "32 inch": {
+            "4\u00d74": {
+              "salePrice": 411,
+              "compareAtPrice": 457
+            },
+            "5\u00d75": {
+              "salePrice": 417,
+              "compareAtPrice": 463
+            },
+            "13\u00d74": {
+              "salePrice": 438,
+              "compareAtPrice": 487
+            },
+            "13\u00d76": {
+              "salePrice": 437,
+              "compareAtPrice": 486
+            },
+            "360 lace": null
+          },
+          "34 inch": {
+            "4\u00d74": {
+              "salePrice": 459,
+              "compareAtPrice": 510
+            },
+            "5\u00d75": {
+              "salePrice": 475,
+              "compareAtPrice": 528
+            },
+            "13\u00d74": {
+              "salePrice": 479,
+              "compareAtPrice": 532
+            },
+            "13\u00d76": {
+              "salePrice": 497,
+              "compareAtPrice": 552
+            },
+            "360 lace": null
+          },
+          "36 inch": {
+            "4\u00d74": {
+              "salePrice": 535,
+              "compareAtPrice": 594
+            },
+            "5\u00d75": {
+              "salePrice": 554,
+              "compareAtPrice": 616
+            },
+            "13\u00d74": {
+              "salePrice": 554,
+              "compareAtPrice": 616
+            },
+            "13\u00d76": {
+              "salePrice": 572,
+              "compareAtPrice": 635
+            },
+            "360 lace": null
+          },
+          "38 inch": {
+            "4\u00d74": {
+              "salePrice": 643,
+              "compareAtPrice": 714
+            },
+            "5\u00d75": {
+              "salePrice": 657,
+              "compareAtPrice": 730
+            },
+            "13\u00d74": {
+              "salePrice": 668,
+              "compareAtPrice": 742
+            },
+            "13\u00d76": {
+              "salePrice": 690,
+              "compareAtPrice": 767
+            },
+            "360 lace": null
+          },
+          "40 inch": {
+            "4\u00d74": {
+              "salePrice": 763,
+              "compareAtPrice": 848
+            },
+            "5\u00d75": {
+              "salePrice": 777,
+              "compareAtPrice": 863
+            },
+            "13\u00d74": {
+              "salePrice": 779,
+              "compareAtPrice": 866
+            },
+            "13\u00d76": {
+              "salePrice": 784,
+              "compareAtPrice": 871
+            },
+            "360 lace": null
+          }
+        }
+      }
+    },
+    "250%": {
+      "lengths": [
+        "14 inch",
+        "16 inch",
+        "20 inch",
+        "24 inch",
+        "26 inch",
+        "30 inch"
+      ],
+      "laces": [
+        "5\u00d75",
+        "6\u00d76"
+      ],
+      "profiles": {
+        "standard": {
+          "14 inch": {
+            "5\u00d75": {
+              "salePrice": 188,
+              "compareAtPrice": 209
+            },
+            "6\u00d76": {
+              "salePrice": 203,
+              "compareAtPrice": 226
+            }
+          },
+          "16 inch": {
+            "5\u00d75": {
+              "salePrice": 204,
+              "compareAtPrice": 227
+            },
+            "6\u00d76": {
+              "salePrice": 222,
+              "compareAtPrice": 247
+            }
+          },
+          "20 inch": {
+            "5\u00d75": {
+              "salePrice": 236,
+              "compareAtPrice": 262
+            },
+            "6\u00d76": {
+              "salePrice": 257,
+              "compareAtPrice": 286
+            }
+          },
+          "24 inch": {
+            "5\u00d75": {
+              "salePrice": 288,
+              "compareAtPrice": 320
+            },
+            "6\u00d76": {
+              "salePrice": 319,
+              "compareAtPrice": 354
+            }
+          },
+          "26 inch": {
+            "5\u00d75": {
+              "salePrice": 336,
+              "compareAtPrice": 373
+            },
+            "6\u00d76": {
+              "salePrice": 252,
+              "compareAtPrice": 280
+            }
+          },
+          "30 inch": {
+            "5\u00d75": {
+              "salePrice": 388,
+              "compareAtPrice": 431
+            },
+            "6\u00d76": {
+              "salePrice": 396,
+              "compareAtPrice": 440
+            }
+          }
+        },
+        "otherTexture": {
+          "14 inch": {
+            "5\u00d75": {
+              "salePrice": 199,
+              "compareAtPrice": 221
+            },
+            "6\u00d76": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            }
+          },
+          "16 inch": {
+            "5\u00d75": {
+              "salePrice": 215,
+              "compareAtPrice": 239
+            },
+            "6\u00d76": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            }
+          },
+          "20 inch": {
+            "5\u00d75": {
+              "salePrice": 247,
+              "compareAtPrice": 274
+            },
+            "6\u00d76": {
+              "salePrice": 268,
+              "compareAtPrice": 298
+            }
+          },
+          "24 inch": {
+            "5\u00d75": {
+              "salePrice": 299,
+              "compareAtPrice": 332
+            },
+            "6\u00d76": {
+              "salePrice": 329,
+              "compareAtPrice": 366
+            }
+          },
+          "26 inch": {
+            "5\u00d75": {
+              "salePrice": 346,
+              "compareAtPrice": 385
+            },
+            "6\u00d76": {
+              "salePrice": 263,
+              "compareAtPrice": 292
+            }
+          },
+          "30 inch": {
+            "5\u00d75": {
+              "salePrice": 399,
+              "compareAtPrice": 443
+            },
+            "6\u00d76": {
+              "salePrice": 407,
+              "compareAtPrice": 452
+            }
+          }
+        },
+        "customColor": {
+          "14 inch": {
+            "5\u00d75": {
+              "salePrice": 199,
+              "compareAtPrice": 221
+            },
+            "6\u00d76": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            }
+          },
+          "16 inch": {
+            "5\u00d75": {
+              "salePrice": 215,
+              "compareAtPrice": 239
+            },
+            "6\u00d76": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            }
+          },
+          "20 inch": {
+            "5\u00d75": {
+              "salePrice": 247,
+              "compareAtPrice": 274
+            },
+            "6\u00d76": {
+              "salePrice": 268,
+              "compareAtPrice": 298
+            }
+          },
+          "24 inch": {
+            "5\u00d75": {
+              "salePrice": 299,
+              "compareAtPrice": 332
+            },
+            "6\u00d76": {
+              "salePrice": 329,
+              "compareAtPrice": 366
+            }
+          },
+          "26 inch": {
+            "5\u00d75": {
+              "salePrice": 346,
+              "compareAtPrice": 385
+            },
+            "6\u00d76": {
+              "salePrice": 263,
+              "compareAtPrice": 292
+            }
+          },
+          "30 inch": {
+            "5\u00d75": {
+              "salePrice": 399,
+              "compareAtPrice": 443
+            },
+            "6\u00d76": {
+              "salePrice": 407,
+              "compareAtPrice": 452
+            }
+          }
+        },
+        "otherTextureCustomColor": {
+          "14 inch": {
+            "5\u00d75": {
+              "salePrice": 210,
+              "compareAtPrice": 233
+            },
+            "6\u00d76": {
+              "salePrice": 225,
+              "compareAtPrice": 250
+            }
+          },
+          "16 inch": {
+            "5\u00d75": {
+              "salePrice": 226,
+              "compareAtPrice": 251
+            },
+            "6\u00d76": {
+              "salePrice": 244,
+              "compareAtPrice": 271
+            }
+          },
+          "20 inch": {
+            "5\u00d75": {
+              "salePrice": 257,
+              "compareAtPrice": 286
+            },
+            "6\u00d76": {
+              "salePrice": 279,
+              "compareAtPrice": 310
+            }
+          },
+          "24 inch": {
+            "5\u00d75": {
+              "salePrice": 310,
+              "compareAtPrice": 344
+            },
+            "6\u00d76": {
+              "salePrice": 340,
+              "compareAtPrice": 378
+            }
+          },
+          "26 inch": {
+            "5\u00d75": {
+              "salePrice": 357,
+              "compareAtPrice": 397
+            },
+            "6\u00d76": {
+              "salePrice": 274,
+              "compareAtPrice": 304
+            }
+          },
+          "30 inch": {
+            "5\u00d75": {
+              "salePrice": 410,
+              "compareAtPrice": 455
+            },
+            "6\u00d76": {
+              "salePrice": 418,
+              "compareAtPrice": 464
+            }
+          }
+        },
+        "burmeseCurly": {
+          "14 inch": {
+            "5\u00d75": {
+              "salePrice": 199,
+              "compareAtPrice": 221
+            },
+            "6\u00d76": {
+              "salePrice": 214,
+              "compareAtPrice": 238
+            }
+          },
+          "16 inch": {
+            "5\u00d75": {
+              "salePrice": 215,
+              "compareAtPrice": 239
+            },
+            "6\u00d76": {
+              "salePrice": 233,
+              "compareAtPrice": 259
+            }
+          },
+          "20 inch": {
+            "5\u00d75": {
+              "salePrice": 247,
+              "compareAtPrice": 274
+            },
+            "6\u00d76": {
+              "salePrice": 268,
+              "compareAtPrice": 298
+            }
+          },
+          "24 inch": {
+            "5\u00d75": {
+              "salePrice": 299,
+              "compareAtPrice": 332
+            },
+            "6\u00d76": {
+              "salePrice": 329,
+              "compareAtPrice": 366
+            }
+          },
+          "26 inch": {
+            "5\u00d75": {
+              "salePrice": 346,
+              "compareAtPrice": 385
+            },
+            "6\u00d76": {
+              "salePrice": 263,
+              "compareAtPrice": 292
+            }
+          },
+          "30 inch": {
+            "5\u00d75": {
+              "salePrice": 399,
+              "compareAtPrice": 443
+            },
+            "6\u00d76": {
+              "salePrice": 407,
+              "compareAtPrice": 452
+            }
+          }
+        }
+      }
+    }
+  },
+  "productProfiles": {
+    "bodywave-frontal-unit": "standard",
+    "chestnut-straight-wig": "customColor",
+    "deep-curly-wig": "otherTexture",
+    "loose-deep-wave-wig": "otherTexture",
+    "blonde-ombre-wig": "customColor",
+    "loose-wave-frontal-unit": "otherTexture",
+    "kinky-curly-wig": "otherTexture",
+    "auburn-bodywave-wig": "customColor",
+    "afro-kinky-wig": "otherTexture"
+  },
+  "display": {
+    "showCompareAtPrice": true,
+    "priceLabel": "Sale price"
+  }
+}
