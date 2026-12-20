@@ -18,7 +18,7 @@
   ];
   const bundleOptions = (length = '22 inch', count = '3 bundles', shades = null) => [
     { label: 'Length', hint: 'Choose your bundle length', values: productLengths, selected: length },
-    { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['2 bundles', '3 bundles', '4 bundles'], selected: count },
+    { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['1 bundle', '2 bundles', '3 bundles', '4 bundles'], selected: count },
     ...(shades ? [{ label: 'Shade', hint: 'Choose your colour', values: shades, selected: shades[0] }] : [])
   ];
 
@@ -38,7 +38,7 @@
       description: 'A straight sew-in look with a smooth, natural finish. Select your bundle length, bundle count and closure size for the style you have in mind.',
       options: [
         { label: 'Length', hint: 'Choose your bundle length', values: productLengths, selected: '26 inch' },
-        { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['2 bundles', '3 bundles', '4 bundles'], selected: '3 bundles' },
+        { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['1 bundle', '2 bundles', '3 bundles', '4 bundles'], selected: '3 bundles' },
         { label: 'Closure size', hint: 'Choose your closure', values: ['2×6', '5×5', '13×4', '13×6'], selected: '2×6' }
       ],
       what: 'Straight hair bundles in the length and quantity you select. A closure can be selected above.',
@@ -46,11 +46,11 @@
       care: 'Wrap or tie the hair before bed, brush gently and use heat protection when styling.'
     },
     {
-      id: 'chestnut-straight-wig', name: 'Chestnut Straight Wig', category: 'Wigs', categories: ['wigs', 'color'], price: 150, priceLabel: 'Units from $150', badge: 'New look', meta: 'Warm chestnut brown · straight finish',
-      subtitle: 'A rich brown shade with a smooth, straight finish.',
-      description: 'A sleek, chestnut-toned unit with long, smooth lengths. Choose the lace size, length and density that suit your look.',
+      id: 'chestnut-straight-wig', name: 'Ombre Brown Straight Unit', category: 'Wigs', categories: ['wigs', 'color'], price: 150, priceLabel: 'Units from $150', badge: 'New look', meta: 'Ombre brown · smooth straight finish',
+      subtitle: 'A beautiful brown ombre shade with a smooth, straight finish.',
+      description: 'A sleek ombre-brown unit with long, smooth lengths. Choose the lace size, length and density that suit your look.',
       options: wigOptions('24 inch', '250%', '13×6'),
-      what: 'One chestnut straight wig unit in the options selected above.',
+      what: 'One ombre brown straight unit in the options selected above.',
       hairOnly: 'The wig unit only. Styling and installation are not included.',
       care: 'Keep the lengths smooth with gentle brushing and heat protection. Store the unit away from direct sunlight.'
     },
@@ -64,11 +64,11 @@
       care: 'Separate curls gently with your fingers, refresh with water and a light leave-in product, and avoid brushing the hair dry.'
     },
     {
-      id: 'loose-deep-wave-wig', name: 'Loose Deep Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Soft waves', meta: 'Loose deep wave · choose length & density',
+      id: 'loose-deep-wave-wig', name: 'Pineapple Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Soft waves', meta: 'Pineapple wave · choose length & density',
       subtitle: 'Defined waves that keep their shape.',
-      description: 'A loose deep wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.',
+      description: 'A pineapple wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.',
       options: wigOptions('26 inch', '250%', '13×6'),
-      what: 'One loose deep wave wig unit in the options selected above.',
+      what: 'One pineapple wave wig unit in the options selected above.',
       hairOnly: 'The wig unit only. Styling and installation are not included.',
       care: 'Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.'
     },
@@ -82,11 +82,11 @@
       care: 'Use colour-safe shampoo and conditioner, keep heat to a moderate setting and protect the lighter lengths from excessive sun exposure.'
     },
     {
-      id: 'loose-wave-frontal-unit', name: 'Loose Wave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: 'Full loose waves · lace, length & density options',
-      subtitle: 'Long, voluminous waves with a soft finish.',
-      description: 'A full loose-wave look shown on a client. Choose your lace size, length and density to create a finish that feels right for you.',
+      id: 'loose-wave-frontal-unit', name: 'Body Wave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: 'Full body waves · lace, length & density options',
+      subtitle: 'Soft, full body waves with plenty of movement.',
+      description: 'A body wave look shown on a client. Choose your lace size, length and density to create a finish that feels right for you.',
       options: wigOptions('26 inch', '250%', '13×6'),
-      what: 'One loose wave wig unit in the lace size, length and density selected above.',
+      what: 'One body wave wig unit in the lace size, length and density selected above.',
       hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
       care: 'Brush gently from the ends upward and use heat protection. Refresh the wave pattern with a little water and leave-in conditioner.'
     },
@@ -109,11 +109,11 @@
       care: 'Detangle gently and use heat protection when styling. Wrap or store the hair when you are not wearing it.'
     },
     {
-      id: 'loose-deep-wave-bundles', name: 'Loose Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Colour options', meta: 'Loose deep wave · natural and warm shades',
+      id: 'loose-deep-wave-bundles', name: 'Boho Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Colour options', meta: 'Boho texture · natural and warm shades',
       subtitle: 'Loose, defined waves in a range of shades.',
-      description: 'Loose deep wave bundles shown in several tones. Choose your length, bundle count and preferred shade.',
+      description: 'Boho bundles shown in several tones. Choose your length, bundle count and preferred shade.',
       options: bundleOptions('22 inch', '3 bundles', ['Natural Black', 'Dark Brown', 'Warm Brown', 'Honey Blonde']),
-      what: 'Loose deep wave bundles in the length, quantity and shade selected above.',
+      what: 'Boho bundles in the length, quantity and shade selected above.',
       hairOnly: 'Bundles only. Styling and installation are not included.',
       care: 'Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern. Use colour-safe products on lighter shades.'
     },
@@ -154,11 +154,11 @@
       care: 'Separate gently with your fingers, moisturize as needed and avoid brushing the hair dry.'
     },
     {
-      id: 'deep-wave-bundles', name: 'Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Defined waves', meta: 'Deep wave texture · choose length & bundle count',
+      id: 'deep-wave-bundles', name: 'Italian Curly Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Defined waves', meta: 'Deep wave texture · choose length & bundle count',
       subtitle: 'A deep wave pattern with plenty of definition.',
-      description: 'Deep wave bundles shown in a close-up movement video. Choose the length and bundle count for your style.',
+      description: 'Italian curly bundles shown in a close-up movement video. Choose the length and bundle count for your style.',
       options: bundleOptions('22 inch', '3 bundles'),
-      what: 'Deep wave hair bundles in the length and quantity selected above.',
+      what: 'Italian curly hair bundles in the length and quantity selected above.',
       hairOnly: 'Bundles only. Installation is not included.',
       care: 'Detangle carefully from the ends upward and refresh with water and leave-in conditioner.'
     }
@@ -168,7 +168,7 @@
     { title: 'Bodywave Frontal Unit', label: '30 inch · 300 density · 13×6', gallery: 'looks.bodywaveGallery', product: 'bodywave-frontal-unit' },
     { title: 'Straight Hair Sew-In', label: 'Three bundles · 26 inch', gallery: 'looks.straightGallery', product: 'straight-sew-in-look' },
     { title: 'Blonde Ombre Wig', label: '26 inch · 13×6 · 300 density', gallery: 'looks.blondeGallery', product: 'blonde-ombre-wig' },
-    { title: 'Loose Wave Frontal Unit', label: 'Full loose waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' }
+    { title: 'Body Wave Frontal Unit', label: 'Full body waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' }
   ];
 
   function getImage(path) {

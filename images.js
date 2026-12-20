@@ -506,7 +506,7 @@ window.HOH_IMAGES = {
         "source": "c2.MP4",
         "file": "images/c2.mp4",
         "category": "texture-video",
-        "title": "Chestnut straight hair · movement video",
+        "title": "Ombre brown straight · movement video",
         "alt": "Chestnut straight hair shown from the back in a video.",
         "duration_seconds": 8.47
       },
@@ -531,7 +531,7 @@ window.HOH_IMAGES = {
         "file": "images/e6.mp4",
         "category": "texture-video",
         "title": "Loose deep wave · movement video",
-        "alt": "A loose deep wave unit shown in motion.",
+        "alt": "A pineapple wave unit shown in motion.",
         "duration_seconds": 11.3
       },
       {
@@ -565,15 +565,7 @@ window.HOH_IMAGES = {
         "title": "Loose wave install · styling video",
         "alt": "A stylist working on a loose wave hairstyle.",
         "duration_seconds": 10.1
-      },
-      {
-        "source": "g7.MOV",
-        "file": "images/g7.mp4",
-        "category": "client-video",
-        "title": "Loose wave install · client video",
-        "alt": "A client showing a finished loose wave look.",
-        "duration_seconds": 3.44
-      },
+      },,
       {
         "source": "i3.MP4",
         "file": "images/i3.mp4",
