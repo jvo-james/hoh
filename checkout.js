@@ -1,0 +1,257 @@
+(() => {
+  const $ = id => document.getElementById(id);
+  const CART_KEY = 'shopsey_cart_v1';
+  const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  const money = amount => `GH₵${Number(amount || 0).toLocaleString('en-GH', { minimumFractionDigits:2, maximumFractionDigits:2 })}`;
+  const products = () => Array.isArray(window.SHOPSEY_PRODUCTS) ? window.SHOPSEY_PRODUCTS : [];
+  const productFor = id => products().find(item => item.id === id);
+  let cart = read(CART_KEY, []).filter(line => productFor(line.id));
+  let activeDiscountCode = '';
+  let discountRate = 0;
+  let subtotal = 0, discount = 0, deliveryFee = 0, processingFee = 0, amountDue = 0;
+  let dealPricing = { subtotal:0, regularSubtotal:0, lineTotals:[], deals:[] };
+  let deliverySettings = null;
+  let deliveryIsAccra = null;
+
+  function accraDate() {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Africa/Accra', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+    const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+    return new Date(Date.UTC(Number(p.year), Number(p.month)-1, Number(p.day), 12));
+  }
+  function addWorkingDays(date, count) {
+    const d = new Date(date);
+    let n = 0;
+    while (n < count) { d.setUTCDate(d.getUTCDate()+1); const day = d.getUTCDay(); const christmas = d.getUTCMonth() === 11 && d.getUTCDate() === 25; if (day !== 0 && day !== 6 && !christmas) n++; }
+    return d;
+  }
+  const dateLabel = date => new Intl.DateTimeFormat('en-GH', { timeZone:'UTC', weekday:'long', day:'numeric', month:'long' }).format(date);
+  function customDates() { const today = accraDate(); return `${dateLabel(addWorkingDays(today,5))} to ${dateLabel(addWorkingDays(today,7))}`; }
+  function selectedDeliveryMethod() {
+    return document.querySelector('input[name="deliveryMethod"]:checked')?.value || '';
+  }
+  function calculate() {
+    const dealCalculator = window.SHOPSEY_CALCULATE_DEALS;
+    dealPricing = typeof dealCalculator === 'function'
+      ? dealCalculator(cart, productFor)
+      : { subtotal:cart.reduce((sum,line) => sum + Number(productFor(line.id)?.price || 0) * Number(line.quantity || 1), 0), regularSubtotal:0, lineTotals:[], deals:[] };
+    subtotal = Number(dealPricing.subtotal || 0);
+    discount = Math.round(Math.min(subtotal, subtotal * discountRate) * 100) / 100;
+    deliveryFee = selectedDeliveryMethod() === 'Bus delivery' ? 25 : 0;
+    const paymentBase = Math.round(Math.max(0, subtotal - discount + deliveryFee) * 100) / 100;
+    processingFee = Math.round(paymentBase * 0.0195 * 100) / 100;
+    amountDue = Math.round((paymentBase + processingFee) * 100) / 100;
+  }
+  function deliveryChoice(value, icon, title, description, price, detail = '') {
+    return `<label class="delivery-choice"><input type="radio" name="deliveryMethod" value="${value}" required><span class="delivery-choice-card"><span class="delivery-choice-icon"><i class="fa-solid ${icon}" aria-hidden="true"></i></span><span class="delivery-choice-copy"><strong>${title}</strong><small>${description}</small></span><span class="delivery-choice-price"><strong>${price}</strong>${detail ? `<small>${detail}</small>` : ''}</span><span class="delivery-choice-indicator" aria-hidden="true"></span></span></label>`;
+  }
+  function updateDeliveryOptions() {
+    const region = $('region')?.value || '';
+    const options = $('delivery-method-options');
+    const note = $('delivery-method-note');
+    if (!options) return;
+    const previous = selectedDeliveryMethod();
+    deliveryIsAccra = region ? region.toLowerCase() === 'greater accra' : null;
+
+    if (!region) {
+      options.innerHTML = '<p class="delivery-placeholder">Choose your region to see available delivery methods.</p>';
+      if (note) note.innerHTML = 'Your delivery choices will appear here once you select your region.';
+    } else if (deliveryIsAccra) {
+      options.innerHTML = deliveryChoice('Dispatch', 'fa-motorcycle', 'Accra', 'Standard dispatch to your address.', 'Pay on arrival', 'Rider fee depends on your location');
+      if (note) note.innerHTML = '<strong>Accra delivery:</strong> Your order will be sent by dispatch. The rider’s fee depends on your exact location and is paid directly to the rider when your order arrives. Nothing is added to today’s checkout total. For Yango or another arrangement, <a href="https://wa.me/233249001690" target="_blank" rel="noreferrer">message SHOP SEY on WhatsApp</a>.';
+    } else {
+      options.innerHTML = deliveryChoice('Delivery company', 'fa-truck-fast', 'Delivery company', 'Delivered by a courier to your doorstep.', 'No fee today', 'No charge at checkout') + deliveryChoice('Bus delivery', 'fa-bus', 'Bus delivery', 'Your parcel is sent through a bus service.', 'GH₵25 today', 'Added to your checkout total');
+      if (note) note.innerHTML = '<strong>Outside Accra:</strong> Choose a delivery company for doorstep delivery, or choose bus delivery. The GH₵25 bus delivery fee is added to your checkout total and paid with your order. The delivery company brings the parcel to your doorstep. No delivery charge is added to this checkout.';
+    }
+    const matching = [...options.querySelectorAll('input[name="deliveryMethod"]')].find(input => input.value === previous);
+    if (matching) matching.checked = true;
+    render();
+  }
+
+  function render() {
+    const list = $('checkout-items');
+    if (!cart.length) {
+      list.innerHTML = '<div class="checkout-empty"><p>Your cart is empty.</p><a href="shop.html">Return to the shop</a></div>';
+      $('pay-button').disabled = true;
+      $('checkout-error').textContent = 'Add a piece to your cart before continuing.';
+      return;
+    }
+    calculate();
+    list.innerHTML = cart.map((line, index) => {
+      const product = productFor(line.id); if (!product) return '';
+      const quantity = Number(line.quantity || 1);
+      const original = Number(product.price || 0) * quantity;
+      const activePrice = Number(dealPricing.lineTotals[index] ?? original);
+      const status = product.availability === 'china' ? 'China order · full payment' : product.availability === 'handmade' ? 'Custom made · full payment' : 'Readily available';
+      const selectedVariant = (product.variants || []).find(variant => String(variant.name || '').toLowerCase() === String(line.colour || '').toLowerCase());
+      const legacyMulti = selectedVariant && (selectedVariant.isColorSet || selectedVariant.colorSetId || selectedVariant.breakdown || (Array.isArray(selectedVariant.setColors) && selectedVariant.setColors.length));
+      const optionLabel = selectedVariant?.displayName || (legacyMulti ? `Multicolour ${(product.variants || []).indexOf(selectedVariant) + 1}` : line.colour) || '';
+      const variantText = [line.size || 'One size', optionLabel ? `Colour: ${optionLabel}` : '', `Qty ${quantity}`].filter(Boolean).join(' · ');
+      const optionImage = selectedVariant?.images?.[0]?.url || selectedVariant?.images?.[0] || product.images?.[0] || '';
+      const priceMarkup = activePrice < original - .005 ? `<s>${money(original)}</s><strong>${money(activePrice)}</strong>` : `<strong>${money(activePrice)}</strong>`;
+      return `<div class="checkout-item"><img src="${optionImage}" alt="${product.name}"><div class="checkout-item-info"><h3>${product.name}</h3><p>${variantText}</p><p>${status}</p></div><div class="checkout-item-price">${priceMarkup}</div></div>`;
+    }).join('');
+    const dealNotice = $('checkout-deal-progress');
+    if (dealNotice) {
+      dealNotice.innerHTML = (dealPricing.deals || []).map(deal => {
+        const title = deal.label || `${deal.required} item bundle`;
+        if (deal.applied) return `<div class="checkout-deal-status is-applied"><i class="fa-solid fa-check"></i><div><strong>${title} deal applied</strong><small>You saved ${money(deal.savings)} on this bundle.</small></div><span class="checkout-deal-price-compare"><s>${money(deal.retailBundleTotal)}</s><strong>${money(deal.dealTotal)}</strong></span></div>`;
+        return `<div class="checkout-deal-status"><i class="fa-solid fa-bag-shopping"></i><div><strong>Add ${deal.remaining} more for ${deal.label}</strong><small>${deal.quantity} items unlock this bundle price.</small></div><a href="shop.html?deal=${encodeURIComponent(deal.id)}">Shop deal</a></div>`;
+      }).join('');
+      dealNotice.hidden = !dealPricing.deals?.length;
+    }
+    $('checkout-subtotal').textContent = money(subtotal);
+    $('checkout-discount').textContent = `−${money(discount)}`;
+    $('discount-row').hidden = discount <= 0;
+    $('checkout-total').textContent = money(amountDue);
+    $('delivery-fee-row').hidden = deliveryFee <= 0;
+    $('checkout-delivery-fee').textContent = money(deliveryFee);
+    $('processing-fee-row').hidden = processingFee <= 0;
+    $('checkout-processing-fee').textContent = money(processingFee);
+    const method = selectedDeliveryMethod();
+    $('summary-shipping-note').textContent = method === 'Bus delivery' ? 'The GH₵25 bus delivery fee is included in today’s payment.' : method === 'Dispatch' ? 'Your dispatch rider’s fee is paid directly to the rider on arrival.' : method === 'Delivery company' ? 'Your delivery company will bring the order to your doorstep. No delivery fee is collected by SHOP SEY at checkout.' : 'Choose your delivery method to see whether a delivery charge is due at checkout.';
+    $('payment-explainer').textContent = 'Full payment is required for readily available items, custom-made items and China orders.';
+    const groups = { ready:[], handmade:[], china:[] };
+    cart.forEach(line => { const p = productFor(line.id); if (p && groups[p.availability]) groups[p.availability].push(p); });
+    const notes = [];
+    if (groups.ready.length) {
+      const days = deliverySettings?.dispatchDays ? ` Our dispatch days are ${deliverySettings.dispatchDays}.` : '';
+      const customInfo = deliverySettings?.deliveryInfo ? `<p>${String(deliverySettings.deliveryInfo).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</p>` : '';
+      notes.push(`<div class="delivery-note"><i class="fa-solid fa-box-open"></i><div><strong>Readily available</strong><p>Dispatched on SHOP SEY delivery days.${days} The dispatch or delivery option you selected above determines how your parcel will reach you.</p>${customInfo}</div></div>`);
+    }
+    if (groups.handmade.length) notes.push(`<div class="delivery-note delivery-note-dated"><i class="fa-solid fa-scissors"></i><div><strong>Custom made</strong><p class="delivery-date-label">Estimated delivery window</p><strong class="delivery-date-range">${customDates()}</strong><p>Based on 5–7 working days from today. Public holidays and larger quantities may affect the final date.</p></div></div>`);
+    if (groups.china.length) notes.push(`<div class="delivery-note"><i class="fa-solid fa-earth-africa"></i><div><strong>China orders</strong><p class="delivery-date-label">Estimated delivery window</p><strong class="delivery-date-range">4–6 weeks after shipment</strong><p>The calendar dates can only be confirmed once the items have shipped from China. SHOP SEY will share the updated window then.</p></div></div>`);
+    $('delivery-summary').innerHTML = notes.join('');
+    $('pay-button').disabled = false;
+  }
+  function setError(message) { $('checkout-error').textContent = message || ''; }
+  async function applyDiscount() {
+    const code = $('discount-code').value.trim().toUpperCase();
+    const feedback = $('discount-feedback');
+    if (!code) { activeDiscountCode = ''; discountRate = 0; feedback.textContent = 'Enter a code first.'; render(); return; }
+    try {
+      const firebase = window.SHOPSEY_FIREBASE;
+      if (!firebase?.db) {
+        activeDiscountCode = code; discountRate = 0;
+        feedback.textContent = `${code} will be checked securely when payment starts.`;
+        feedback.classList.add('success'); render(); return;
+      }
+      const snap = await firebase.firestore.getDoc(firebase.firestore.doc(firebase.db, 'discounts', code));
+      if (!snap.exists() || snap.data().active === false) throw new Error('That code is not available.');
+      const offer = snap.data();
+      if (offer.expiresAt && new Date(offer.expiresAt).getTime() < Date.now()) throw new Error('That code has expired.');
+      if (Number(offer.minSpend || 0) > subtotal) throw new Error(`Minimum spend is ${money(offer.minSpend)}.`);
+      activeDiscountCode = code;
+      discountRate = offer.type === 'fixed' ? Number(offer.value || 0) / Math.max(subtotal, 1) : Number(offer.value || 0) / 100;
+      discountRate = Math.min(1, Math.max(0, discountRate));
+      feedback.textContent = `${code} has been applied.`;
+      feedback.classList.add('success');
+      render();
+    } catch (error) {
+      activeDiscountCode = ''; discountRate = 0; feedback.textContent = error.message; feedback.classList.remove('success'); render();
+    }
+  }
+
+  function fillCheckoutFromAccount() {
+    const user = window.SHOPSEY_FIREBASE?.customerAuth?.currentUser;
+    const data = window.SHOPSEY_CUSTOMER_DATA;
+    if (!user || !data) return;
+    const profile = data.profile || {};
+    const fillIfEmpty = (id, value) => { const field = $(id); if (field && !field.value && value) field.value = value; };
+    fillIfEmpty('customer-email', user.email || data.email);
+    fillIfEmpty('first-name', profile.firstName);
+    fillIfEmpty('last-name', profile.lastName);
+    fillIfEmpty('phone', profile.phone);
+    const addresses = Array.isArray(data.addresses) ? data.addresses : [];
+    if (!addresses.length) { $('save-account-details-wrap')?.removeAttribute('hidden'); return; }
+    const wrap = $('saved-address-select-wrap');
+    const select = $('saved-address-select');
+    if (wrap && select) {
+      wrap.hidden = false;
+      select.innerHTML = `<option value="">Enter a new address</option>${addresses.map(address => `<option value="${String(address.id).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}">${String(address.label || 'Saved address')} · ${String(address.city || '')}</option>`).join('')}`;
+      const preferred = addresses.find(address => address.isDefault) || addresses[0];
+      if (preferred) { select.value = preferred.id; applySavedAddress(preferred); }
+      select.addEventListener('change', () => {
+        const selected = addresses.find(address => address.id === select.value);
+        if (selected) applySavedAddress(selected);
+      });
+    }
+    $('save-account-details-wrap')?.removeAttribute('hidden');
+  }
+  function applySavedAddress(address) {
+    if (!address) return;
+    const fields = { 'first-name':address.firstName, 'last-name':address.lastName, 'phone':address.phone, 'address':address.address, 'city':address.city, 'region':address.region };
+    Object.entries(fields).forEach(([id,value]) => { if ($(id)) $(id).value = value || ''; });
+    updateDeliveryOptions();
+  }
+  async function saveCustomerDetailsBeforePayment(customer) {
+    const user = window.SHOPSEY_FIREBASE?.customerAuth?.currentUser;
+    const checked = $('save-account-details')?.checked;
+    if (!user || !checked || String(user.email || '').trim().toLowerCase() !== String(customer.email || '').trim().toLowerCase()) return;
+    const api = window.SHOPSEY_CUSTOMER_ACCOUNT;
+    if (!api) return;
+    const existing = window.SHOPSEY_CUSTOMER_DATA || { addresses:[] };
+    const addresses = [...(existing.addresses || [])];
+    const addressMatch = addresses.find(address => String(address.address || '').toLowerCase() === customer.address.toLowerCase() && String(address.city || '').toLowerCase() === customer.city.toLowerCase() && String(address.region || '').toLowerCase() === customer.region.toLowerCase());
+    const saved = {
+      id: addressMatch?.id || (crypto.randomUUID ? crypto.randomUUID() : `address-${Date.now()}`),
+      label: addressMatch?.label || 'Recent delivery', firstName:customer.firstName, lastName:customer.lastName,
+      phone:customer.phone, address:customer.address, city:customer.city, region:customer.region, country:'Ghana',
+      isDefault: Boolean(addressMatch?.isDefault) || addresses.length === 0
+    };
+    if (addressMatch) addresses[addresses.indexOf(addressMatch)] = saved;
+    else addresses.push(saved);
+    addresses.forEach(item => item.isDefault = item.id === saved.id ? true : Boolean(item.isDefault && !saved.isDefault));
+    await api.save({ profile:{ firstName:customer.firstName, lastName:customer.lastName, phone:customer.phone }, addresses:addresses.slice(0,20) });
+  }
+
+  async function submitOrder(event) {
+    event.preventDefault(); setError('');
+    if (!cart.length) return setError('Your cart is empty.');
+    if (!$('checkout-form').reportValidity()) return;
+    const form = new FormData($('checkout-form'));
+    const button = $('pay-button'); button.disabled = true; button.querySelector('span').textContent = 'Preparing secure payment…';
+    const customer = {
+      firstName: form.get('firstName'), lastName: form.get('lastName'), email: form.get('email'), phone: form.get('phone'),
+      address: form.get('address'), city: form.get('city'), region: form.get('region'), country: 'Ghana',
+      deliveryMethod: form.get('deliveryMethod'), deliveryDestination: '', notes: form.get('notes'),
+      socialPlatform: form.get('socialPlatform'), socialHandle: form.get('socialHandle')
+    };
+    const items = cart.map(line => ({ id:line.id, quantity:line.quantity, size:line.size || 'One size', colour:line.colour || '' }));
+    try {
+      await saveCustomerDetailsBeforePayment(customer).catch(error => console.warn('[SHOP SEY] Could not save account details before checkout:', error.message));
+      const headers = {'Content-Type':'application/json'};
+      // Guest checkout and account checkout both accept the customer's chosen contact email.
+      // The backend links the order to a signed-in customer account only when the emails match.
+      if (window.SHOPSEY_FIREBASE?.customerAuth?.currentUser) {
+        headers.Authorization = `Bearer ${await window.SHOPSEY_FIREBASE.customerAuth.currentUser.getIdToken()}`;
+      }
+      const response = await fetch('/.netlify/functions/create-payment', {
+        method:'POST', headers,
+        body:JSON.stringify({ customer, items, discountCode:activeDiscountCode })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.authorizationUrl) throw new Error(result.error || 'We could not start the payment. Please try again.');
+      sessionStorage.setItem('shopsey_payment_reference', result.reference);
+      window.location.href = result.authorizationUrl;
+    } catch (error) {
+      setError(error.message || 'Please try again or contact SHOP SEY on WhatsApp.');
+      button.disabled = false; button.querySelector('span').textContent = 'Continue to secure payment';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', async () => {
+    document.querySelectorAll('#year').forEach(node => node.textContent = new Date().getFullYear());
+    try { await window.SHOPSEY_FIREBASE_READY; } catch {}
+    try { await window.SHOPSEY_CUSTOMER_READY; } catch {}
+    fillCheckoutFromAccount();
+    try { const response = await fetch('/.netlify/functions/public-delivery-info'); if (response.ok) deliverySettings = (await response.json()).delivery || null; } catch {}
+    cart = read(CART_KEY, []).filter(line => productFor(line.id));
+    render();
+    updateDeliveryOptions();
+    $('region')?.addEventListener('change', updateDeliveryOptions);
+    $('delivery-method-options')?.addEventListener('change', event => {
+      if (event.target.matches('input[name="deliveryMethod"]')) render();
+    });
+    $('checkout-form').addEventListener('submit', submitOrder);
+    $('apply-discount')?.addEventListener('click', applyDiscount);
+  });
+})();
