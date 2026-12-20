@@ -111,6 +111,7 @@
         "label": "Bundle set",
         "hint": "Choose how many bundles you need",
         "values": [
+          "1 bundle",
           "2 bundles",
           "3 bundles",
           "4 bundles"
@@ -171,7 +172,7 @@
   },
   {
     "id": "chestnut-straight-wig",
-    "name": "Chestnut Straight Wig",
+    "name": "Ombre Brown Straight Unit",
     "category": "Wigs",
     "categories": [
       "wigs",
@@ -230,11 +231,11 @@
     "images": [
       {
         "url": "images/c1.jpg",
-        "alt": "Chestnut Straight Wig"
+        "alt": "Ombre Brown Straight Unit"
       },
       {
         "url": "images/c2.mp4",
-        "alt": "Chestnut Straight Wig"
+        "alt": "Ombre Brown Straight Unit"
       }
     ],
     "specifications": {},
@@ -320,7 +321,7 @@
   },
   {
     "id": "loose-deep-wave-wig",
-    "name": "Loose Deep Wave Wig",
+    "name": "Pineapple Wave Wig",
     "category": "Wigs",
     "categories": [
       "wigs"
@@ -328,9 +329,9 @@
     "price": 150,
     "priceLabel": "Units from $150",
     "badge": "Soft waves",
-    "meta": "Loose deep wave · choose length & density",
+    "meta": "Pineapple wave · choose length & density",
     "subtitle": "Defined waves that keep their shape.",
-    "description": "A loose deep wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.",
+    "description": "A pineapple wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.",
     "options": [
       {
         "label": "Lace size",
@@ -372,37 +373,37 @@
         "selected": "250%"
       }
     ],
-    "what": "One loose deep wave wig unit in the options selected above.",
+    "what": "One pineapple wave wig unit in the options selected above.",
     "hairOnly": "The wig unit only. Styling and installation are not included.",
     "care": "Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.",
     "images": [
       {
         "url": "images/e1.jpg",
-        "alt": "Loose Deep Wave Wig"
+        "alt": "Pineapple Wave Wig"
       },
       {
         "url": "images/e2.jpg",
-        "alt": "Loose Deep Wave Wig"
+        "alt": "Pineapple Wave Wig"
       },
       {
         "url": "images/e3.jpg",
-        "alt": "Loose Deep Wave Wig"
+        "alt": "Pineapple Wave Wig"
       },
       {
         "url": "images/e4.jpg",
-        "alt": "Loose Deep Wave Wig"
+        "alt": "Pineapple Wave Wig"
       },
       {
         "url": "images/e5.jpg",
-        "alt": "Loose Deep Wave Wig"
+        "alt": "Pineapple Wave Wig"
       },
       {
         "url": "images/e6.mp4",
-        "alt": "Loose Deep Wave Wig"
+        "alt": "Pineapple Wave Wig"
       },
       {
         "url": "images/e7.mp4",
-        "alt": "Loose Deep Wave Wig"
+        "alt": "Pineapple Wave Wig"
       }
     ],
     "specifications": {},
@@ -493,7 +494,7 @@
   },
   {
     "id": "loose-wave-frontal-unit",
-    "name": "Loose Wave Frontal Unit",
+    "name": "Body Wave Frontal Unit",
     "category": "Wigs",
     "categories": [
       "wigs"
@@ -551,31 +552,31 @@
     "images": [
       {
         "url": "images/g1.jpg",
-        "alt": "Loose Wave Frontal Unit"
+        "alt": "Body Wave Frontal Unit"
       },
       {
         "url": "images/g2.jpg",
-        "alt": "Loose Wave Frontal Unit"
+        "alt": "Body Wave Frontal Unit"
       },
       {
         "url": "images/g3.jpg",
-        "alt": "Loose Wave Frontal Unit"
+        "alt": "Body Wave Frontal Unit"
       },
       {
         "url": "images/g4.mp4",
-        "alt": "Loose Wave Frontal Unit"
+        "alt": "Body Wave Frontal Unit"
       },
       {
         "url": "images/g5.mp4",
-        "alt": "Loose Wave Frontal Unit"
+        "alt": "Body Wave Frontal Unit"
       },
       {
         "url": "images/g6.mp4",
-        "alt": "Loose Wave Frontal Unit"
+        "alt": "Body Wave Frontal Unit"
       },
       {
         "url": "images/g7.mp4",
-        "alt": "Loose Wave Frontal Unit"
+        "alt": "Body Wave Frontal Unit"
       }
     ],
     "specifications": {},
@@ -615,6 +616,7 @@
         "label": "Bundle set",
         "hint": "Choose how many bundles you need",
         "values": [
+          "1 bundle",
           "2 bundles",
           "3 bundles",
           "4 bundles"
@@ -672,6 +674,7 @@
         "label": "Bundle set",
         "hint": "Choose how many bundles you need",
         "values": [
+          "1 bundle",
           "2 bundles",
           "3 bundles",
           "4 bundles"
@@ -705,7 +708,7 @@
   },
   {
     "id": "loose-deep-wave-bundles",
-    "name": "Loose Deep Wave Bundles",
+    "name": "Boho Bundles",
     "category": "Extensions",
     "categories": [
       "extensions"
@@ -713,9 +716,9 @@
     "price": 85,
     "priceLabel": "Bundles from $85",
     "badge": "Colour options",
-    "meta": "Loose deep wave · natural and warm shades",
+    "meta": "Pineapple wave · natural and warm shades",
     "subtitle": "Loose, defined waves in a range of shades.",
-    "description": "Loose deep wave bundles shown in several tones. Choose your length, bundle count and preferred shade.",
+    "description": "Pineapple wave bundles shown in several tones. Choose your length, bundle count and preferred shade.",
     "options": [
       {
         "label": "Length",
@@ -737,6 +740,7 @@
         "label": "Bundle set",
         "hint": "Choose how many bundles you need",
         "values": [
+          "1 bundle",
           "2 bundles",
           "3 bundles",
           "4 bundles"
@@ -755,25 +759,25 @@
         "selected": "Natural Black"
       }
     ],
-    "what": "Loose deep wave bundles in the length, quantity and shade selected above.",
+    "what": "Pineapple wave bundles in the length, quantity and shade selected above.",
     "hairOnly": "Bundles only. Styling and installation are not included.",
     "care": "Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern. Use colour-safe products on lighter shades.",
     "images": [
       {
         "url": "images/j1.jpg",
-        "alt": "Loose Deep Wave Bundles"
+        "alt": "Boho Bundles"
       },
       {
         "url": "images/j2.jpg",
-        "alt": "Loose Deep Wave Bundles"
+        "alt": "Boho Bundles"
       },
       {
         "url": "images/j3.jpg",
-        "alt": "Loose Deep Wave Bundles"
+        "alt": "Boho Bundles"
       },
       {
         "url": "images/j4.jpg",
-        "alt": "Loose Deep Wave Bundles"
+        "alt": "Boho Bundles"
       }
     ],
     "specifications": {},
@@ -958,6 +962,7 @@
         "label": "Bundle set",
         "hint": "Choose how many bundles you need",
         "values": [
+          "1 bundle",
           "2 bundles",
           "3 bundles",
           "4 bundles"
@@ -1045,7 +1050,7 @@
   },
   {
     "id": "deep-wave-bundles",
-    "name": "Deep Wave Bundles",
+    "name": "Italian Curly Bundles",
     "category": "Extensions",
     "categories": [
       "extensions"
@@ -1077,6 +1082,7 @@
         "label": "Bundle set",
         "hint": "Choose how many bundles you need",
         "values": [
+          "1 bundle",
           "2 bundles",
           "3 bundles",
           "4 bundles"
@@ -1090,7 +1096,7 @@
     "images": [
       {
         "url": "images/q.mp4",
-        "alt": "Deep Wave Bundles"
+        "alt": "Italian Curly Bundles"
       }
     ],
     "specifications": {},
