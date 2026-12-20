@@ -1,5 +1,5 @@
 'use strict';
-const { FieldValue, db, stripe, response, parseBody, nextHumanNumber, siteUrl } = require('./lib/shared');
+const { FieldValue, db, stripe, response, parseBody, nextHumanNumber, siteUrl, normalizeStorefrontProduct } = require('./lib/shared');
 const { isWigProduct, getWigOptionGroups, calculateWigPrice } = require('./lib/wig-pricing');
 
 exports.handler = async (event) => {
@@ -21,8 +21,9 @@ exports.handler = async (event) => {
     for (let index = 0; index < cart.length; index += 1) {
       const snapshot = products[index];
       const line = cart[index];
-      if (!snapshot.exists || snapshot.data().isActive === false) return response(400, { error: 'One of the products in your bag is no longer available. Refresh the shop and try again.' });
-      const product = snapshot.data();
+      if (!snapshot.exists) return response(400, { error: 'One of the products in your bag is no longer available. Refresh the shop and try again.' });
+      const product = normalizeStorefrontProduct({ id: snapshot.id, ...snapshot.data() });
+      if (product.isActive === false) return response(400, { error: 'One of the products in your bag is no longer available. Refresh the shop and try again.' });
       const quantity = Math.max(1, Math.min(20, Math.trunc(Number(line.quantity) || 1)));
       const options = line.options && typeof line.options === 'object' ? line.options : {};
       const wigProduct = isWigProduct(product);
@@ -34,7 +35,9 @@ exports.handler = async (event) => {
       }
       const wigPrice = wigProduct ? calculateWigPrice(product, options) : null;
       if (wigProduct && !wigPrice) return response(400, { error: `That lace size, length and density combination is not available for ${product.name}. Please update your bag.` });
-      const unitPriceCents = Math.round((wigProduct ? wigPrice.salePrice : Number(product.price || 0)) * 100);
+      const bundleGroup = (product.options || []).find((group) => group.label === 'Bundle set');
+      const bundleCount = bundleGroup ? Math.max(1, Number(String(options['Bundle set'] || '1 bundle').match(/\d+/)?.[0]) || 1) : 1;
+      const unitPriceCents = Math.round((wigProduct ? wigPrice.salePrice : (Number(product.price || 0) * bundleCount)) * 100);
       const compareAtPriceCents = wigProduct ? Math.round(wigPrice.compareAtPrice * 100) : null;
       const lineTotalCents = unitPriceCents * quantity;
       subtotalCents += lineTotalCents;
