@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F7F3ED">
+  <meta name="theme-color" content="#FBF6F1">
   <meta name="description" content="Explore the complete House of Hair photo and video gallery: client looks, hair textures, bundles and colour selections.">
   <title>Gallery | House of Hair</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
   </div></header>
   <div class="mobile-nav-scrim" data-menu-scrim></div>
   <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
-    <div class="mobile-nav-head"><span class="mobile-nav-kicker">BROWSE THE SHOP</span><button class="menu-close" type="button" data-close-menu aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="mobile-nav-head"><span class="mobile-nav-kicker">TAKE A LOOK AROUND</span><button class="menu-close" type="button" data-close-menu aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
     <div class="mobile-nav-links">
       <a href="shop.html"><span>Shop all hair</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
       <a href="shop.html?category=extensions"><span>Bundles & extensions</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -42,39 +42,38 @@
   </nav>
   <main>
     <section class="gallery-hero page-wrap">
-      <div><span class="eyebrow">CLIENT PHOTOS & HAIR DETAILS</span><h1>See the hair<br><em>up close.</em></h1></div>
-      <div class="gallery-hero-copy"><p>Browse client styles, close-up texture photos, bundle options, colour choices and short studio videos.</p><span class="gallery-total" data-gallery-total>Photos and videos from the House</span></div>
+      <div><span class="eyebrow">PHOTOS & VIDEOS FROM THE HOUSE</span><h1>Have a closer<br><em>look.</em></h1></div>
+      <div class="gallery-hero-copy"><p>Browse client looks, hair textures and short videos. Tap anything you like to see a little more about it and visit the product page.</p><span class="gallery-total" data-gallery-total>Photos and videos</span></div>
     </section>
     <section class="gallery-library page-wrap" aria-label="House of Hair media gallery">
       <div class="gallery-toolbar">
         <div class="gallery-filters" role="group" aria-label="Filter gallery">
-          <button class="gallery-filter is-active" type="button" data-gallery-filter="all" aria-pressed="true">All media <span data-filter-count="all">62</span></button>
+          <button class="gallery-filter is-active" type="button" data-gallery-filter="all" aria-pressed="true">Everything</button>
           <button class="gallery-filter" type="button" data-gallery-filter="client" aria-pressed="false">Client looks</button>
           <button class="gallery-filter" type="button" data-gallery-filter="texture" aria-pressed="false">Wigs & textures</button>
-          <button class="gallery-filter" type="button" data-gallery-filter="bundles" aria-pressed="false">Bundles & shades</button>
-          <button class="gallery-filter" type="button" data-gallery-filter="studio" aria-pressed="false">Studio moments</button>
+          <button class="gallery-filter" type="button" data-gallery-filter="bundles" aria-pressed="false">Bundles</button>
           <button class="gallery-filter" type="button" data-gallery-filter="videos" aria-pressed="false">Videos</button>
         </div>
-        <p class="gallery-results" data-gallery-results>Showing all 62 media items</p>
+        <p class="gallery-results" data-gallery-results>Browse all photos and videos</p>
       </div>
-      <div class="media-grid" data-gallery-grid aria-live="polite"></div>
-      <p class="gallery-empty" data-gallery-empty hidden>There’s nothing in this section just yet. Try another filter.</p>
+      <div class="media-grid" data-gallery-grid></div>
     </section>
-    <section class="gallery-cta page-wrap"><div><span class="eyebrow">SEE SOMETHING YOU LIKE?</span><h2>Let’s find<br><em>your match.</em></h2></div><p>Browse the shop or tell us what you have in mind. We’ll help you choose the right hair.</p><a class="button button-dark" href="custom-order.html">Request a custom order <i class="fa-solid fa-arrow-right"></i></a></section>
+
+    <div class="gallery-detail" data-gallery-modal aria-hidden="true">
+      <button class="gallery-detail-backdrop" type="button" data-gallery-close aria-label="Close item details"></button>
+      <section class="gallery-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="gallery-detail-title">
+        <button class="gallery-detail-close" type="button" data-gallery-close aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
+        <div class="gallery-detail-media" data-gallery-detail-media></div>
+        <div class="gallery-detail-copy">
+          <span class="eyebrow" data-gallery-detail-category>HOUSE OF HAIR</span>
+          <h2 id="gallery-detail-title" data-gallery-detail-title>Product name</h2>
+          <p data-gallery-detail-description></p>
+          <a class="button button-dark" data-gallery-product-link href="shop.html">View product</a>
+        </div>
+      </section>
+    </div>
+    <section class="gallery-cta page-wrap"><div><span class="eyebrow">FOUND A LOOK YOU LIKE?</span><h2>Let’s find<br><em>the right one.</em></h2></div><p>Open any photo or video to see the matching hair. Not quite what you had in mind? Send us a message and we’ll help.</p><a class="button button-dark" href="custom-order.html">Ask us a question</a></section>
   </main>
-  <div class="gallery-viewer" data-gallery-viewer aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gallery-viewer-title">
-    <button class="gallery-viewer-backdrop" type="button" data-gallery-close aria-label="Close image details"></button>
-    <section class="gallery-viewer-panel">
-      <button class="gallery-viewer-close" type="button" data-gallery-close aria-label="Close details"><i class="fa-solid fa-xmark"></i></button>
-      <div class="gallery-viewer-media" data-gallery-viewer-media></div>
-      <div class="gallery-viewer-info">
-        <span class="eyebrow" data-gallery-viewer-category>HOUSE OF HAIR</span>
-        <h2 id="gallery-viewer-title" data-gallery-viewer-title>Take a closer look</h2>
-        <p data-gallery-viewer-copy>See the details, then find this look in the shop.</p>
-        <a class="button button-dark" data-gallery-viewer-link href="shop.html">Shop this look</a>
-      </div>
-    </section>
-  </div>
   <footer class="site-footer"><div class="footer-main page-wrap">
     <div class="footer-brand"><a class="wordmark footer-wordmark" href="index.html"><span class="brand-mark"><img src="images/logo.webp" alt="House of Hair logo"></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a><p>Quality human hair for your next style.</p>
           <div class="footer-social" data-footer-social aria-label="Follow House of Hair">
