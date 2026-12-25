@@ -6,7 +6,7 @@
   if (!grid) return;
 
   const photos = (library.photos || []).map((item) => ({ ...item, mediaType: 'photo' }));
-  const videos = (library.videos || []).map((item) => ({ ...item, mediaType: 'video' }));
+  const videos = []; // The uploaded archive does not include the original video files.
   const all = [...photos, ...videos];
 
   const categoryLabel = (category) => ({

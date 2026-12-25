@@ -1,10 +1,11 @@
 /* Shared SHOP SEY catalogue, deal and product option choices. */
 (() => {
   const categoryGroups = [
-    { name: 'Clothing', categories: ['Tops', 'Bodysuits', 'Romper', 'Jumpsuit', 'Palazzo', 'Jeans', 'Shorts', 'Skirts', 'Dresses', 'Short dress', 'Two piece', 'Underwear', 'Body shapers', 'Night wear', 'Lingerie'] },
-    { name: 'Shoes & Accessories', categories: ['Footwear', 'Shoes', 'Bags', 'Girly essentials'] },
-    { name: 'Home & Lifestyle', categories: ['Decor items', 'Kitchen finds'] },
-    { name: 'Wholesale', categories: ['Wholesale category'] }
+    { name: 'Wigs', categories: ['Wigs'] },
+    { name: 'Bundles & Extensions', categories: ['Extensions'] },
+    { name: 'Colour', categories: ['Colour'] },
+    { name: 'Braiding Hair', categories: ['Braiding Hair'] },
+    { name: 'Closures & Frontals', categories: ['Closures', 'Frontals'] }
   ];
   const deals = [
     { id: '3-for-50', quantity: 3, price: 50, label: '3 for GH₵50' },
@@ -21,7 +22,7 @@
   // Kept as an empty compatibility value. Multicolour choices are now product variants, not presets.
   const colourSets = [];
   const freeSizes = ['Free (10-18)', 'Free (6-16)', 'Free (6-14)', 'Free (8-12)', 'Free (12-16)', 'Free (6-18)', 'Free (8-14)', 'Free (8-16)'];
-  const legacyCategories = ['Pants', 'Essentials'];
+  const legacyCategories = ['Braiding Hair', 'Closures', 'Frontals'];
   const categories = [...new Set([...categoryGroups.flatMap(group => group.categories), ...legacyCategories])];
   const dealMap = Object.fromEntries(deals.map(deal => [deal.id, deal]));
   const colourHex = { Black: '#171717', Pink: '#d9a5b5', Blue: '#7997b3', Purple: '#8b5cf6', Brown: '#6b4935', Wine: '#69263a', Nude: '#c6a48a', White: '#f7f7f5', Yellow: '#e3c64d', Grey: '#888888', Peach: '#e7a58f' };

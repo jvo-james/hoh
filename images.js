@@ -1,126 +1,126 @@
 /* House of Hair product media and gallery links. Keep these paths in sync with the images folder. */
 window.HOH_IMAGES = {
-  "hero": "images/hero.webp",
-  "homepageDetails": "images/loose-deep-wave-wig.jpg",
+  "hero": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2200&q=90",
+  "homepageDetails": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=88",
   "categories": {
-    "extensions": "images/i1.jpg",
-    "wigs": "images/a1.jpg",
-    "color": "images/f1.jpg",
-    "braiding": "images/braids.jpg"
+    "extensions": "https://images.unsplash.com/photo-1595476108010-b4d1f4a3b3d4?auto=format&fit=crop&w=1000&q=88",
+    "wigs": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=88",
+    "color": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1000&q=88",
+    "braiding": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=88"
   },
   "products": {
-    "bodywaveUnit": "images/a1.jpg",
-    "straightLook": "images/b1.jpg",
-    "deepCurlyWig": "images/d1.jpg",
-    "blondeWig": "images/f1.jpg",
-    "italianCurly": "images/h1.jpg",
-    "bodywaveBundles": "images/i1.jpg",
-    "kinkyCurly": "images/m1.jpg",
-    "auburnBodywaveWig": "images/n1.jpg",
+    "bodywaveUnit": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
+    "straightLook": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+    "deepCurlyWig": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
+    "blondeWig": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
+    "italianCurly": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+    "bodywaveBundles": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
+    "kinkyCurly": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+    "auburnBodywaveWig": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
     "looseWaveBundles": "images/o.mp4",
     "afroKinkyWig": "images/p.mp4",
-    "ombreBrownStraightUnit": "images/c1.jpg",
-    "pineappleWaveWig": "images/e1.jpg",
-    "bodyWaveFrontalAlt": "images/g1.jpg",
-    "bohoBundles": "images/j1.jpg"
+    "ombreBrownStraightUnit": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
+    "pineappleWaveWig": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
+    "bodyWaveFrontalAlt": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
+    "bohoBundles": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88"
   },
   "productGalleries": {
     "bodywave-frontal-unit": {
-      "main": "images/a1.jpg",
+      "main": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/a2.jpg",
-        "images/a3.jpg",
+        "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
         "images/a4.mp4"
       ]
     },
     "straight-sew-in-look": {
-      "main": "images/b1.jpg",
+      "main": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/b2.jpg",
-        "images/b3.jpg",
-        "images/b4.jpg",
-        "images/b5.jpg",
-        "images/b6.jpg",
-        "images/b7.jpg",
+        "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
         "images/b8.mp4"
       ]
     },
     "chestnut-straight-wig": {
-      "main": "images/c1.jpg",
+      "main": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
         "images/c2.mp4"
       ]
     },
     "deep-curly-wig": {
-      "main": "images/d1.jpg",
+      "main": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/d2.jpg",
+        "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
         "images/d3.mp4",
         "images/d4.mp4"
       ]
     },
     "loose-deep-wave-wig": {
-      "main": "images/e1.jpg",
+      "main": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/e2.jpg",
-        "images/e3.jpg",
-        "images/e4.jpg",
-        "images/e5.jpg",
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
         "images/e6.mp4",
         "images/e7.mp4"
       ]
     },
     "blonde-ombre-wig": {
-      "main": "images/f1.jpg",
+      "main": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/f2.jpg",
-        "images/f3.jpg",
-        "images/f4.jpg",
-        "images/f5.jpg"
+        "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88"
       ]
     },
     "loose-wave-frontal-unit": {
-      "main": "images/g1.jpg",
+      "main": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/g2.jpg",
-        "images/g3.jpg",
+        "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
         "images/g4.mp4",
         "images/g5.mp4",
         "images/g6.mp4"
       ]
     },
     "italian-curly-bundles": {
-      "main": "images/h1.jpg",
+      "main": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/h2.jpg",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "images/q.mp4"
       ]
     },
     "bodywave-bundles": {
-      "main": "images/i1.jpg",
+      "main": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/i2.jpg",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "images/i3.mp4",
         "images/i4.mp4"
       ]
     },
     "loose-deep-wave-bundles": {
-      "main": "images/j1.jpg",
+      "main": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/j2.jpg",
-        "images/j3.jpg",
-        "images/j4.jpg"
+        "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
+        "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88"
       ]
     },
     "kinky-curly-wig": {
-      "main": "images/m1.jpg",
+      "main": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
-        "images/m2.jpg",
+        "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "images/m3.mp4"
       ]
     },
     "auburn-bodywave-wig": {
-      "main": "images/n1.jpg",
+      "main": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
       "thumbnails": [
         "images/n2.mp4"
       ]
@@ -179,37 +179,37 @@ window.HOH_IMAGES = {
     ]
   },
   "looks": {
-    "bodywave": "images/a1.jpg",
+    "bodywave": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
     "bodywaveGallery": [
-      "images/a1.jpg",
-      "images/a2.jpg",
-      "images/a3.jpg",
+      "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
       "images/a4.mp4"
     ],
-    "straight": "images/b1.jpg",
+    "straight": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
     "straightGallery": [
-      "images/b1.jpg",
-      "images/b2.jpg",
-      "images/b3.jpg",
-      "images/b4.jpg",
-      "images/b5.jpg",
-      "images/b6.jpg",
-      "images/b7.jpg",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
       "images/b8.mp4"
     ],
-    "blonde": "images/f1.jpg",
+    "blonde": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
     "blondeGallery": [
-      "images/f1.jpg",
-      "images/f2.jpg",
-      "images/f3.jpg",
-      "images/f4.jpg",
-      "images/f5.jpg"
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88"
     ],
-    "looseWave": "images/g1.jpg",
+    "looseWave": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
     "looseWaveGallery": [
-      "images/g1.jpg",
-      "images/g2.jpg",
-      "images/g3.jpg",
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
       "images/g4.mp4",
       "images/g5.mp4",
       "images/g6.mp4"
@@ -219,7 +219,7 @@ window.HOH_IMAGES = {
     "photos": [
       {
         "source": "a1.jpg",
-        "file": "images/a1.jpg",
+        "file": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Long Body Wave Frontal Unit",
         "alt": "Long Body Wave Frontal Unit product photo.",
@@ -227,7 +227,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "a2.jpg",
-        "file": "images/a2.jpg",
+        "file": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Long Body Wave Frontal Unit",
         "alt": "Long Body Wave Frontal Unit product photo.",
@@ -235,7 +235,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "a3.jpg",
-        "file": "images/a3.jpg",
+        "file": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Long Body Wave Frontal Unit",
         "alt": "Long Body Wave Frontal Unit product photo.",
@@ -243,7 +243,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b1.jpg",
-        "file": "images/b1.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Straight Hair Sew-In",
         "alt": "Straight Hair Sew-In product photo.",
@@ -251,7 +251,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b2.jpg",
-        "file": "images/b2.jpg",
+        "file": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Straight Hair Sew-In",
         "alt": "Straight Hair Sew-In product photo.",
@@ -259,7 +259,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b3.jpg",
-        "file": "images/b3.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Straight Hair Sew-In",
         "alt": "Straight Hair Sew-In product photo.",
@@ -267,7 +267,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b4.jpg",
-        "file": "images/b4.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Straight Hair Sew-In",
         "alt": "Straight Hair Sew-In product photo.",
@@ -275,7 +275,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b5.jpg",
-        "file": "images/b5.jpg",
+        "file": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Straight Hair Sew-In",
         "alt": "Straight Hair Sew-In product photo.",
@@ -283,7 +283,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b6.jpg",
-        "file": "images/b6.jpg",
+        "file": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Straight Hair Sew-In",
         "alt": "Straight Hair Sew-In product photo.",
@@ -291,7 +291,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "b7.jpg",
-        "file": "images/b7.jpg",
+        "file": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Straight Hair Sew-In",
         "alt": "Straight Hair Sew-In product photo.",
@@ -299,7 +299,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "c1.jpg",
-        "file": "images/c1.jpg",
+        "file": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Ombre Brown Straight Unit",
         "alt": "Ombre Brown Straight Unit product photo.",
@@ -307,7 +307,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "d1.jpg",
-        "file": "images/d1.jpg",
+        "file": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Deep Curly Wig",
         "alt": "Deep Curly Wig product photo.",
@@ -315,7 +315,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "d2.jpg",
-        "file": "images/d2.jpg",
+        "file": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Deep Curly Wig",
         "alt": "Deep Curly Wig product photo.",
@@ -323,7 +323,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "e1.jpg",
-        "file": "images/e1.jpg",
+        "file": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Pineapple Wave Wig",
         "alt": "Pineapple Wave Wig product photo.",
@@ -331,7 +331,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "e2.jpg",
-        "file": "images/e2.jpg",
+        "file": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Pineapple Wave Wig",
         "alt": "Pineapple Wave Wig product photo.",
@@ -339,7 +339,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "e3.jpg",
-        "file": "images/e3.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Pineapple Wave Wig",
         "alt": "Pineapple Wave Wig product photo.",
@@ -347,7 +347,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "e4.jpg",
-        "file": "images/e4.jpg",
+        "file": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Pineapple Wave Wig",
         "alt": "Pineapple Wave Wig product photo.",
@@ -355,7 +355,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "e5.jpg",
-        "file": "images/e5.jpg",
+        "file": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Pineapple Wave Wig",
         "alt": "Pineapple Wave Wig product photo.",
@@ -363,7 +363,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "f1.jpg",
-        "file": "images/f1.jpg",
+        "file": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Blonde Ombre Wig",
         "alt": "Blonde Ombre Wig product photo.",
@@ -371,7 +371,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "f2.jpg",
-        "file": "images/f2.jpg",
+        "file": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Blonde Ombre Wig",
         "alt": "Blonde Ombre Wig product photo.",
@@ -379,7 +379,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "f3.jpg",
-        "file": "images/f3.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Blonde Ombre Wig",
         "alt": "Blonde Ombre Wig product photo.",
@@ -387,7 +387,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "f4.jpg",
-        "file": "images/f4.jpg",
+        "file": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Blonde Ombre Wig",
         "alt": "Blonde Ombre Wig product photo.",
@@ -395,7 +395,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "f5.jpg",
-        "file": "images/f5.jpg",
+        "file": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Blonde Ombre Wig",
         "alt": "Blonde Ombre Wig product photo.",
@@ -403,7 +403,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "g1.jpg",
-        "file": "images/g1.jpg",
+        "file": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Body Wave Frontal Unit",
         "alt": "Body Wave Frontal Unit product photo.",
@@ -411,7 +411,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "g2.jpg",
-        "file": "images/g2.jpg",
+        "file": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Body Wave Frontal Unit",
         "alt": "Body Wave Frontal Unit product photo.",
@@ -419,7 +419,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "g3.jpg",
-        "file": "images/g3.jpg",
+        "file": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
         "category": "client",
         "title": "Body Wave Frontal Unit",
         "alt": "Body Wave Frontal Unit product photo.",
@@ -427,7 +427,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "h1.jpg",
-        "file": "images/h1.jpg",
+        "file": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Italian Curly Bundles",
         "alt": "Italian Curly Bundles product photo.",
@@ -435,7 +435,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "h2.jpg",
-        "file": "images/h2.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Italian Curly Bundles",
         "alt": "Italian Curly Bundles product photo.",
@@ -443,7 +443,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "i1.jpg",
-        "file": "images/i1.jpg",
+        "file": "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Bodywave Bundles",
         "alt": "Bodywave Bundles product photo.",
@@ -451,7 +451,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "i2.jpg",
-        "file": "images/i2.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Bodywave Bundles",
         "alt": "Bodywave Bundles product photo.",
@@ -459,7 +459,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "j1.jpg",
-        "file": "images/j1.jpg",
+        "file": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Boho Bundles",
         "alt": "Boho Bundles product photo.",
@@ -467,7 +467,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "j2.jpg",
-        "file": "images/j2.jpg",
+        "file": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Boho Bundles",
         "alt": "Boho Bundles product photo.",
@@ -475,7 +475,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "j3.jpg",
-        "file": "images/j3.jpg",
+        "file": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Boho Bundles",
         "alt": "Boho Bundles product photo.",
@@ -483,7 +483,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "j4.jpg",
-        "file": "images/j4.jpg",
+        "file": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
         "category": "bundles",
         "title": "Boho Bundles",
         "alt": "Boho Bundles product photo.",
@@ -491,7 +491,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "m1.jpg",
-        "file": "images/m1.jpg",
+        "file": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Kinky Curly Wig",
         "alt": "Kinky Curly Wig product photo.",
@@ -499,7 +499,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "m2.jpg",
-        "file": "images/m2.jpg",
+        "file": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Kinky Curly Wig",
         "alt": "Kinky Curly Wig product photo.",
@@ -507,7 +507,7 @@ window.HOH_IMAGES = {
       },
       {
         "source": "n1.jpg",
-        "file": "images/n1.jpg",
+        "file": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=88",
         "category": "texture",
         "title": "Auburn Bodywave Wig",
         "alt": "Auburn Bodywave Wig product photo.",
@@ -670,4 +670,12 @@ window.HOH_IMAGES = {
       }
     ]
   }
+};
+
+window.SHOPSEY_IMAGES = {
+  fallbackFashion: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=88",
+  fallbackWig: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=88",
+  fallbackBundles: "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=1100&q=88",
+  fallbackColour: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=1100&q=88",
+  fallbackBraids: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88"
 };

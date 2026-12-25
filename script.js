@@ -62,33 +62,21 @@
   }
 
   function cardMarkup(product) {
-    const image = product.images?.[0] || window.SHOPSEY_IMAGES?.fallbackFashion || '';
-    const firstVariant = product.variants?.find(v => v.storefront) || product.variants?.[0];
-    const firstSizeRecord = firstVariant?.sizes?.[0];
-    const firstSize = firstSizeRecord?.size || product.sizes?.[0] || 'One size';
-    const firstColour = firstVariant?.name || product.colours?.[0] || '';
-    const firstSizeAvailable = firstSizeRecord
-      ? Number(firstSizeRecord.stock || 0) - Number(firstSizeRecord.reservedStock || 0)
-      : Number(product.stock || 0) - Number(product.reservedStock || 0);
-    const variantStockRows = (product.variants || []).flatMap(variant => variant.sizes || []);
-    const totalAvailable = variantStockRows.length
-      ? variantStockRows.reduce((sum, row) => sum + Math.max(0, Number(typeof row === 'string' ? 0 : row.stock || 0) - Number(typeof row === 'string' ? 0 : row.reservedStock || 0)), 0)
-      : Number(product.stock || 0) - Number(product.reservedStock || 0);
-    const fullProductSoldOut = product.availability === 'ready' && (product.outOfStock === true || totalAvailable <= 0);
-    const quickAddUnavailable = product.availability === 'ready' && (fullProductSoldOut || firstSizeAvailable <= 0);
-    const availability = fullProductSoldOut ? 'Out of stock' : product.availability === 'ready' ? 'Readily available' : product.availability === 'handmade' ? 'Custom made' : 'China order';
-    const availabilityClass = availability === 'Out of stock' ? 'availability-out' : product.availability === 'ready' ? 'availability-ready' : product.availability === 'handmade' ? 'availability-custom' : 'availability-china';
-    const saved = getWishlist().includes(product.id);
+    const firstImage = product.images?.[0] || '';
+    const rawImage = typeof firstImage === 'string' ? firstImage : (firstImage?.url || firstImage?.src || '');
+    const category = String(product.category || '').toLowerCase();
+    const categoryFallback = category.includes('extension') || category.includes('bundle') ? window.SHOPSEY_IMAGES?.fallbackBundles : category.includes('colour') || category.includes('color') ? window.SHOPSEY_IMAGES?.fallbackColour : category.includes('braid') ? window.SHOPSEY_IMAGES?.fallbackBraids : window.SHOPSEY_IMAGES?.fallbackWig;
+    const image = (!rawImage || rawImage.startsWith('images/')) ? (categoryFallback || window.SHOPSEY_IMAGES?.fallbackFashion || '') : rawImage;
     const deal = (window.SHOPSEY_DEALS || []).find(item => item.id === product.dealId);
     return `<article class="product-card" data-product-id="${safe(product.id)}">
-      <a class="product-card-image" href="product.html?id=${encodeURIComponent(product.id)}"><img loading="lazy" src="${safe(image)}" alt="${safe(product.name)}" onerror="this.onerror=null;this.src=window.SHOPSEY_IMAGES?.fallbackFashion||''"><span class="product-image-availability ${availabilityClass}">${availability}</span>${deal ? `<span class="product-card-deal"><i class="fa-solid fa-tag"></i>${safe(deal.label)}</span>` : ''}</a>
-      <div class="product-card-info"><h3 class="product-card-name"><a href="product.html?id=${encodeURIComponent(product.id)}">${safe(product.name)}</a></h3><div class="product-card-price ${product.oldPrice ? 'is-sale' : ''}">${product.oldPrice ? `<s>${money(product.oldPrice)}</s>` : ''}<span class="product-card-current-price">${money(product.price)}</span></div><p class="product-card-meta">${safe(product.category)}${product.colours?.length ? ` · ${safe(product.colours.join(', '))}` : ''}</p><div class="product-card-bottom"><div class="product-card-actions"><button class="wishlist-button" data-wishlist="${safe(product.id)}" aria-label="${saved ? 'Remove from' : 'Add to'} wishlist"><i class="${saved ? 'fa-solid' : 'fa-regular'} fa-heart"></i></button><button class="quick-add" data-quick-add="${safe(product.id)}" data-size="${safe(firstSize)}" data-colour="${safe(firstColour)}" ${quickAddUnavailable ? 'disabled aria-disabled="true"' : ''}>${quickAddUnavailable ? 'Sold out' : 'Add to cart'}</button></div></div></div>
+      <a class="product-card-image" href="product.html?id=${encodeURIComponent(product.id)}"><img loading="lazy" src="${safe(image)}" alt="${safe(product.name)}" onerror="this.onerror=null;this.src=window.SHOPSEY_IMAGES?.fallbackFashion||''">${deal ? `<span class="product-card-deal">${safe(deal.label)}</span>` : ''}</a>
+      <div class="product-card-info"><h3 class="product-card-name"><a href="product.html?id=${encodeURIComponent(product.id)}">${safe(product.name)}</a></h3><div class="product-card-price ${product.oldPrice ? 'is-sale' : ''}">${product.oldPrice ? `<s>${money(product.oldPrice)}</s>` : ''}<span class="product-card-current-price">${money(product.price)}</span></div></div>
     </article>`;
   }
 
   function updateBagCount() {
     const count = getCart().reduce((sum, line) => sum + Number(line.quantity || 0), 0);
-    document.querySelectorAll('#bag-count').forEach(node => node.textContent = count);
+    document.querySelectorAll('.cart-count').forEach(node => node.textContent = count);
     document.querySelectorAll('#drawer-bag-count').forEach(node => node.textContent = `(${count})`);
   }
 
@@ -279,7 +267,11 @@
     if (count) count.textContent = `${ranked.length} ${ranked.length === 1 ? 'piece' : 'pieces'} found for “${rawQuery}”`;
     if (viewAll) viewAll.href = `shop.html?q=${encodeURIComponent(rawQuery)}`;
     container.innerHTML = products.length ? products.map(product => {
-      const image = product.images?.[0] || window.SHOPSEY_IMAGES?.fallbackFashion || '';
+      const firstImage = product.images?.[0] || '';
+      const rawImage = typeof firstImage === 'string' ? firstImage : (firstImage?.url || firstImage?.src || '');
+      const category = String(product.category || '').toLowerCase();
+      const categoryFallback = category.includes('extension') || category.includes('bundle') ? window.SHOPSEY_IMAGES?.fallbackBundles : category.includes('colour') || category.includes('color') ? window.SHOPSEY_IMAGES?.fallbackColour : category.includes('braid') ? window.SHOPSEY_IMAGES?.fallbackBraids : window.SHOPSEY_IMAGES?.fallbackWig;
+      const image = (!rawImage || rawImage.startsWith('images/')) ? (categoryFallback || window.SHOPSEY_IMAGES?.fallbackFashion || '') : rawImage;
       const deal = (window.SHOPSEY_DEALS || []).find(item => item.id === product.dealId);
       return `<a class="search-product" href="product.html?id=${encodeURIComponent(product.id)}">
         <span class="search-product-image"><img src="${safe(image)}" alt="${safe(product.name)}" loading="lazy">${deal ? `<small>${safe(deal.label)}</small>` : ''}</span>
@@ -378,10 +370,7 @@
     }, { passive:true });
   }
   function setupEvents() {
-    document.getElementById('menu-toggle')?.addEventListener('click', () => {
-      const drawer = document.getElementById('menu-drawer');
-      if (drawer?.classList.contains('is-open')) closeSurfaces(); else openSurface('menu-drawer');
-    });
+    document.getElementById('menu-toggle')?.addEventListener('click', () => { document.getElementById('mobile-menu')?.classList.toggle('is-open'); document.querySelector('[data-menu-scrim]')?.classList.toggle('is-active'); document.body.classList.toggle('no-scroll'); });
     document.getElementById('cart-trigger')?.addEventListener('click', () => openSurface('cart-drawer'));
     document.getElementById('search-trigger')?.addEventListener('click', () => openSurface('search-drawer'));
     document.getElementById('drawer-backdrop')?.addEventListener('click', closeSurfaces);
@@ -502,7 +491,7 @@
 
   function renderHomeProducts() {
     const all = getProducts();
-    const container = document.getElementById('home-products');
+    const container = document.getElementById('home-products') || document.querySelector('[data-home-products]');
     const featured = all.filter(product => product.featured).slice(0,6);
     if (container) container.innerHTML = (featured.length ? featured : all.slice(0,4)).map(cardMarkup).join('');
     if (container) setupHomeArrivalsCarousel(container);
