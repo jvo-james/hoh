@@ -1,1268 +1,484 @@
-await (window.SHOPSEY_FIREBASE_READY || Promise.resolve());
-const $ = id => document.getElementById(id);
-const money = value => `GH₵${Number(value || 0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
-const safe = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateText = value => {
-  const date = value?.toDate ? value.toDate() : value ? new Date(value) : null;
-  return date && !Number.isNaN(date.getTime()) ? date.toLocaleString('en-GH',{dateStyle:'medium',timeStyle:'short'}) : '—';
-};
-let firebase = window.SHOPSEY_FIREBASE;
-let db, auth, fs, authSdk, currentUser = null;
-let orders = [], transactions = [], products = [], discounts = [], customers = [], messages = [], subscribers = [], reviews = [];
-let selectedOrders = new Set(), selectedMessages = new Set(), selectedSubscribers = new Set(), activeOrder = null, toastTimer;
-let productDraftVariants = [], productDraftVideos = [], removedImageKeys = [], emailComposeMode = 'custom', emailComposeIds = [];
-const productVariantUploadStates = new Map();
-const productVariantUploadQueues = new Map();
-const uploadingVariants = new Set();
-let productVideoUploadState = null, productVideoUploading = false, productVideoUploadQueue = null;
-const sizeOptions = [...new Set(['One size','XXS','XS','S','M','L','XL','XXL','XXXL','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42','43','44','45','46', ...(window.SHOPSEY_FREE_SIZES || [])])];
-const orderStatuses = ['Order received','Preparing','Ready','Ready for dispatch','Dispatched','Shipped from China','In transit to Ghana','Arrived in Ghana','Customs clearance','At local station','Out for delivery','Delivered','On hold','Cancelled'];
-const categories = window.SHOPSEY_CATEGORIES || ['Tops','Dresses','Pants','Shoes','Bags','Essentials'];
-const dealOptions = window.SHOPSEY_DEALS || [];
-const availabilityOptions = [{value:'ready',label:'Readily available'},{value:'handmade',label:'Custom made'},{value:'china',label:'China order'}];
+(() => {
+  'use strict';
 
-const siteImageGroups = [
-  { title:'Brand images', description:'The browser icon and image shown when someone shares your website link.', assets:[
-    ['brandFavicon','Browser icon','The small icon shown in browser tabs.'],
-    ['brandSocialCard','Link preview image','The image shown when someone shares your website link.']
-  ]},
-  { title:'Homepage', description:'The main photos customers see on the home page.', assets:[
-    ['homeHero','Main homepage banner','The large image behind the homepage welcome message.'],
-    ['homeEditorial','Homepage feature','The large image beside the featured collection text.'],
-    ['homeBag','Bag feature','The image used for the featured bag shortcut.'],
-    ['homeDeliveryBackground','Delivery section','The background image used in the delivery feature.']
-  ]},
-  { title:'Homepage category cards', description:'Photos used on the quick category links.', assets:[
-    ['categorySetsBackground','Two-Piece category',''],['categoryDressesBackground','Dresses category',''],['categoryTopsBackground','Body Shapers category',''],['categoryAccessoriesBackground','Bags category',''],['categoryKitchenBackground','Kitchen Finds category','']
-  ]},
-  { title:'Shop departments', description:'The large image cards above the product catalogue.', assets:[
-    ['departmentClothing','Clothing department',''],['departmentShoes','Shoes & accessories department',''],['departmentHome','Home & lifestyle department',''],['departmentWholesale','Wholesale collection','']
-  ]},
-  { title:'Header drop-down images', description:'The feature photos shown when customers open a department from the main header.', assets:[
-    ['navDeals','Deals menu',''],['navClothing','Clothing menu',''],['navAccessories','Shoes & accessories menu',''],['navLifestyle','Home & lifestyle menu','']
-  ]},
-  { title:'Shop by deal cards', description:'Each deal has its own photo. Keep these images consistent in style and brightness.', assets:[
-    ['dealCard3For50','3 for GH₵50',''],['dealCard4For100','4 for GH₵100',''],['dealCard3For100','3 for GH₵100',''],['dealCard3For120','3 for GH₵120',''],['dealCard5For100','5 for GH₵100',''],['dealCard2For150','2 for GH₵150',''],['dealCard2For180','2 for GH₵180',''],['dealCard2For250','2 for GH₵250',''],['dealCard2For100','2 for GH₵100',''],['dealCard2For120','2 for GH₵120','']
-  ]},
-  { title:'Other pages', description:'Photos used on the contact and delivery information pages, the welcome pop-up and fallback product cards.', assets:[
-    ['welcomeModalPhoto','Welcome pop-up photo','The photo shown in the first-visit welcome pop-up.'],['contactHero','Contact page banner',''],['shippingHero','Delivery information banner',''],['fallbackFashion','Fallback fashion photo','']
-  ]}
-];
-let siteImageOverrides = {}, siteImageKeys = {}, siteImageOriginalKeys = {};
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const state = { products: [], orders: [], customers: [], customOrders: [], socials: {}, activeOrder: null, editingProduct: null, imageUploads: [] };
+  const statuses = ['Awaiting payment','Processing','Preparing order','Ready to ship','Shipped','Out for delivery','Delivered','On hold','Cancelled'];
+  let toastTimer;
 
-function toast(message) {
-  const node = $('admin-toast'); node.textContent = message; node.classList.add('visible');
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>node.classList.remove('visible'),3200);
-}
-function showLoginError(message) { $('admin-login-error').textContent = message; }
-function showApp() {
-  const login = $('admin-login-screen'), app = $('admin-app');
-  login.hidden = true; login.setAttribute('aria-hidden','true'); login.style.display = 'none';
-  app.hidden = false; app.removeAttribute('hidden'); app.setAttribute('aria-hidden','false'); app.style.removeProperty('display');
-  $('admin-signout').hidden = false; $('admin-account-label').textContent = currentUser?.email || 'Administrator';
-  $('admin-sidebar-toggle').hidden = false;
-}
-function showLogin() {
-  const login = $('admin-login-screen'), app = $('admin-app');
-  app.hidden = true; app.setAttribute('aria-hidden','true'); app.style.display = 'none';
-  login.hidden = false; login.setAttribute('aria-hidden','false'); login.style.removeProperty('display');
-  $('admin-signout').hidden = true;
-  document.querySelector('.admin-sidebar')?.classList.remove('is-open'); $('admin-sidebar-backdrop')?.classList.remove('active');
-  $('admin-sidebar-toggle')?.setAttribute('aria-expanded','false'); $('admin-sidebar-toggle').hidden = true;
-}
-function getAuthToken() { return currentUser.getIdToken(); }
-async function api(path, payload = {}) {
-  const token = await getAuthToken();
-  const response = await fetch(`/.netlify/functions/${path}`, { method:'POST', headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`}, body:JSON.stringify(payload) });
-  const result = await response.json().catch(()=>({}));
-  if (!response.ok) throw new Error(result.error || 'The request could not be completed.');
-  return result;
-}
-async function seedInitialData() {
-  const productSnap = await fs.getDocs(fs.collection(db,'products'));
-  if (productSnap.empty && Array.isArray(window.SHOPSEY_PRODUCTS)) {
-    for (const product of window.SHOPSEY_PRODUCTS) {
-      await fs.setDoc(fs.doc(db,'products',product.id),{...product,active:true,updatedAt:fs.serverTimestamp(),createdAt:fs.serverTimestamp()});
-    }
-    toast('Sample catalogue added to Firebase. Replace sample details before opening the store.');
-  }
-  const sey10 = await fs.getDoc(fs.doc(db,'discounts','SEY10'));
-  if (!sey10.exists()) await fs.setDoc(fs.doc(db,'discounts','SEY10'),{code:'SEY10',type:'percent',value:10,minSpend:0,maxUses:0,uses:0,active:true,expiresAt:'',createdAt:fs.serverTimestamp()});
-}
-async function signIn(email,password) {
-  if (!firebase?.auth || !firebase?.firestore) throw new Error('Firebase is not configured. Follow SHOP_SEY_SETUP.md and add the Firebase variables to Netlify first.');
-  auth = firebase.auth; db = firebase.db; fs = firebase.firestore; authSdk = firebase.authSdk;
-  await authSdk.signInWithEmailAndPassword(auth,email,password);
-}
-async function refreshCollection(name) {
-  const snapshot = await fs.getDocs(fs.collection(db,name));
-  const records = snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
-  if (name === 'products' && window.SHOPSEY_NORMALIZE_PRODUCT) {
-    return records.map(product => window.SHOPSEY_NORMALIZE_PRODUCT(product.id, product));
-  }
-  return records;
-}
-async function refreshAll() {
-  toast('Refreshing store data…');
-  const collections = [
-    ['orders', value => { orders = value; }],
-    ['transactions', value => { transactions = value; }],
-    ['products', value => { products = value; }],
-    ['discounts', value => { discounts = value; }],
-    ['customers', value => { customers = value; }],
-    ['messages', value => { messages = value; }],
-    ['subscribers', value => { subscribers = value; }],
-    ['reviews', value => { reviews = value; }]
-  ];
-  const results = await Promise.all(collections.map(async ([name, assign]) => {
-    try { assign(await refreshCollection(name)); return null; }
-    catch (error) { console.warn(`[SHOP SEY admin] Could not load ${name}:`, error); return { name, error }; }
-  }));
-  orders.sort((a,b)=>(b.createdAt?.toMillis?.()||new Date(b.createdAt||0).getTime())-(a.createdAt?.toMillis?.()||new Date(a.createdAt||0).getTime()));
-  transactions.sort((a,b)=>(b.createdAt?.toMillis?.()||new Date(b.createdAt||0).getTime())-(a.createdAt?.toMillis?.()||new Date(a.createdAt||0).getTime()));
-  products.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
-  discounts.sort((a,b)=>String(a.code||'').localeCompare(String(b.code||'')));
-  messages.sort((a,b)=>(b.createdAt?.toMillis?.()||new Date(b.createdAt||0).getTime())-(a.createdAt?.toMillis?.()||new Date(a.createdAt||0).getTime()));
-  subscribers.sort((a,b)=>(b.createdAt?.toMillis?.()||new Date(b.createdAt||0).getTime())-(a.createdAt?.toMillis?.()||new Date(a.createdAt||0).getTime()));
-  renderAll();
-  const failed = results.filter(Boolean);
-  if (failed.length) toast(`Dashboard loaded with ${failed.length} section${failed.length === 1 ? '' : 's'} needing attention: ${failed.map(item => item.name).join(', ')}.`);
-}
-function table(headers, rows, empty = 'Nothing here yet.') {
-  return `<table class="admin-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td class="admin-empty" colspan="${headers.length}">${empty}</td></tr>`}</tbody></table>`;
-}
-function statusPill(status) {
-  const cls = status === 'paid' || status === 'Delivered' ? 'is-paid' : status === 'failed' || status === 'Cancelled' ? 'is-failed' : '';
-  return `<span class="admin-status ${cls}">${safe(status || 'Pending')}</span>`;
-}
-function orderRow(order, withCheck = false) {
-  const customer = order.customer || {};
-  return `<tr data-record-kind="order" data-record-id="${safe(order.id)}" tabindex="0" aria-label="Open order ${safe(order.orderNumber || order.id)}">
-    <td>${withCheck?`<input class="admin-checkbox order-check" type="checkbox" value="${safe(order.id)}" ${selectedOrders.has(order.id)?'checked':''} aria-label="Select ${safe(order.orderNumber)}">`:''}</td>
-    <td><button class="admin-order-link" data-open-order="${safe(order.id)}">${safe(order.orderNumber || '—')}</button><small>${dateText(order.createdAt)}</small></td>
-    <td><strong>${safe(customer.firstName||'')} ${safe(customer.lastName||'')}</strong><small>${safe(customer.email||'')}</small></td>
-    <td><span class="admin-country"><i class="fa-solid fa-location-dot"></i>${safe(customer.country || 'Ghana')}</span><small>${safe(customer.city||'')} ${safe(customer.region||'')}</small></td>
-    <td>${Number(order.items?.length||0)} item(s)<small>${(order.items||[]).reduce((a,x)=>a+Number(x.quantity||1),0)} pieces</small></td>
-    <td><strong>${money(order.amountPaid ?? order.amountDue)}</strong></td>
-    <td>${statusPill(order.orderStatus || 'Order received')}</td>
-  </tr>`;
-}
-function renderOverview() {
-  const paid = orders.filter(o=>o.paymentStatus==='paid');
-  const sales = paid.reduce((sum,o)=>sum+Number(o.amountPaid||0),0);
-  $('metric-sales').textContent = money(sales);
-  $('metric-orders').textContent = String(paid.length);
-  $('metric-products').textContent = String(products.filter(p=>p.active!==false).length);
-  $('metric-low-stock').textContent = String(products.filter(p=>p.active!==false && (p.availability||'ready')==='ready' && Number(p.stock||0)<=Number(p.lowStockThreshold??3)).length);
-  $('nav-orders-count').textContent = String(orders.length);
-  $('nav-messages-count').textContent = String(messages.filter(m=>m.status==='new').length);
-  $('overview-orders').innerHTML = table(['Order','Customer','Country','Items','Paid','Status'],orders.slice(0,6).map(o=>orderRow(o,false).replace('<td></td>','')).join(''));
-  const counts = orderStatuses.map(status=>({status,count:orders.filter(o=>o.orderStatus===status).length}));
-  const max = Math.max(1,...counts.map(x=>x.count));
-  $('status-breakdown').innerHTML = counts.filter(x=>x.count>0).map(x=>`<div class="status-row"><span>${safe(x.status)}</span><strong>${x.count}</strong><div class="status-track"><i style="width:${x.count/max*100}%"></i></div></div>`).join('') || '<p class="admin-empty">Order status summaries will appear here.</p>';
-  const recent = paid.slice(0,8).reverse();
-  const chart = $('sales-chart');
-  if (!recent.length) chart.innerHTML = '<p>Sales activity will appear here when orders come in.</p>';
-  else {
-    const maxSales = Math.max(1,...recent.map(x=>Number(x.amountPaid||0)));
-    chart.innerHTML = recent.map((o,i)=>`<div class="chart-bar-group"><div class="chart-bar" style="height:${Math.max(5,Number(o.amountPaid||0)/maxSales*100)}%" title="${money(o.amountPaid)}"></div><span class="chart-bar-label">${safe(String(o.orderNumber||'').slice(-3))}</span></div>`).join('');
-  }
-}
-function filteredOrders() {
-  const q = ($('order-search')?.value||'').trim().toLowerCase();
-  const status = $('order-status-filter')?.value || 'all';
-  return orders.filter(o=>{
-    const c=o.customer||{};
-    const text=[o.orderNumber,c.firstName,c.lastName,c.email,c.country,c.city,c.phone].join(' ').toLowerCase();
-    return (!q||text.includes(q)) && (status==='all'||o.orderStatus===status);
-  });
-}
-function renderOrders() {
-  const rows = filteredOrders().map(o=>orderRow(o,true)).join('');
-  $('orders-table').innerHTML = table(['','Order number / date','Customer','Country / location','Items','Paid','Order status'],rows,'No orders have been received yet.');
-  $('selected-orders-count').textContent = `${selectedOrders.size} selected`;
-  $('bulk-update-orders').disabled = selectedOrders.size===0 || !$('bulk-order-status').value;
-}
-function filteredTransactions() {
-  const q=($('transaction-search')?.value||'').trim().toLowerCase(), f=$('transaction-filter')?.value||'all';
-  return transactions.filter(t=>(f==='all'||t.status===f)&&(!q||[t.reference,t.orderNumber,t.customerEmail,t.customerName,t.channel].join(' ').toLowerCase().includes(q)));
-}
-function renderTransactions() {
-  const rows=filteredTransactions().map(t=>`<tr data-record-kind="transaction" data-record-id="${safe(t.reference || t.id)}" tabindex="0" aria-label="Open transaction ${safe(t.reference || t.orderNumber || '')}"><td><strong>${safe(t.orderNumber||'—')}</strong><small>${safe(t.reference)}</small></td><td>${dateText(t.paidAt||t.createdAt)}</td><td>${safe(t.customerName||'—')}<small>${safe(t.customerEmail||'')}</small></td><td>${safe(t.channel||'—')}</td><td><strong>${money(t.amount)}</strong></td><td>${statusPill(t.status)}${t.refundStatus?`<small>Refund: ${safe(t.refundStatus)}</small>`:''}</td></tr>`).join('');
-  $('transactions-table').innerHTML=table(['Order / payment reference','Date','Customer','Channel','Amount','Payment status'],rows,'No transactions have been recorded.');
-}
-function renderProducts() {
-  const q=($('product-search')?.value||'').trim().toLowerCase(), cat=$('product-category-filter')?.value||'all', filter=$('product-visibility-filter')?.value||'all';
-  const filtered=products.filter(p=>(!q||`${p.name} ${p.id} ${p.category}`.toLowerCase().includes(q))&&(cat==='all'||p.category===cat)&&(filter==='all'||(filter==='active'&&p.active!==false)||(filter==='hidden'&&p.active===false)||(filter==='out'&&p.availability==='ready'&&(p.outOfStock||Number(p.stock||0)-Number(p.reservedStock||0)<=0))));
-  const rows=filtered.map(p=>{const thumb=p.variants?.find(v=>v.storefront)?.images?.[0]||p.images?.[0]||'';return `<tr data-product-row="${safe(p.id)}" tabindex="0" role="button" aria-label="Manage ${safe(p.name)}"><td><div class="admin-product-cell"><img src="${safe(thumb)}" alt=""><div><strong>${safe(p.name)}</strong><small>${safe(p.category)} · ${safe(p.id)}</small></div></div></td><td>${money(p.price)}${p.oldPrice?`<small><s>${money(p.oldPrice)}</s></small>`:''}</td><td>${Number(p.stock||0)}${Number(p.reservedStock||0)>0?`<small>${Number(p.reservedStock||0)} reserved at checkout</small>`:''}</td><td>${safe(availabilityOptions.find(a=>a.value===p.availability)?.label||p.availability||'Readily available')}</td><td>${p.active===false?statusPill('Hidden'):p.availability==='ready'&&(p.outOfStock||Number(p.stock||0)-Number(p.reservedStock||0)<=0)?statusPill('Out of stock'):statusPill('Active')}</td><td><div class="admin-product-actions"><button class="admin-small-action" data-edit-product="${safe(p.id)}">Manage</button><button class="admin-small-action danger" data-hide-product="${safe(p.id)}">${p.active===false?'Restore':'Remove'}</button></div></td></tr>`;}).join('');
-  $('products-table').innerHTML=table(['Product','Price','Stock','Availability','Listing','Actions'],rows,'No products match this filter.');
-}
-function collectCustomers() {
-  const map=new Map();
-  customers.forEach(customer=>{
-    const key=String(customer.email||'').toLowerCase(); if(!key)return;
-    map.set(key,{uid:customer.uid||customer.id,email:key,name:`${customer.firstName||''} ${customer.lastName||''}`.trim(),phone:customer.phone||'',country:customer.country||'Ghana',role:String(customer.role||customer.accountRole||'customer').toLowerCase(),orders:Number(customer.ordersCount||0),spent:Number(customer.totalSpent||0),lastOrder:customer.lastOrderAt||null,createdAt:customer.createdAt||null});
-  });
-  const orderTotals=new Map();
-  orders.forEach(order=>{
-    const c=order.customer||{},key=String(c.email||'').toLowerCase();if(!key)return;
-    const existing=orderTotals.get(key)||{name:`${c.firstName||''} ${c.lastName||''}`.trim(),phone:c.phone||'',country:c.country||'Ghana',role:'customer',orders:0,spent:0,lastOrder:null};
-    existing.orders++;existing.spent+=Number(order.amountPaid||0);if(!existing.lastOrder||dateValue(order.createdAt)>dateValue(existing.lastOrder))existing.lastOrder=order.createdAt;
-    orderTotals.set(key,existing);
-  });
-  orderTotals.forEach((total,key)=>{
-    const profile=map.get(key);
-    if(profile){if(!profile.name)profile.name=total.name;if(!profile.phone)profile.phone=total.phone;if(!profile.country)profile.country=total.country;if(!profile.orders)profile.orders=total.orders;if(!profile.spent)profile.spent=total.spent;if(!profile.lastOrder)profile.lastOrder=total.lastOrder;}
-    else map.set(key,{email:key,...total,uid:'',createdAt:null});
-  });
-  return [...map.values()].sort((a,b)=>b.spent-a.spent);
-}
-function dateValue(value){const d=value?.toDate?value.toDate():new Date(value||0);return d.getTime()||0;}
-function renderCustomers() {
-  const q=($('customer-search')?.value||'').trim().toLowerCase();
-  const list=collectCustomers().filter(c=>!q||[c.name,c.email,c.phone,c.country].join(' ').toLowerCase().includes(q));
-  $('customers-table').innerHTML=table(['Customer','Email / phone','Country','Account access','Orders','Total spent','Last order'],list.map(c=>`<tr data-record-kind="customer" data-record-id="${safe(c.email)}" tabindex="0" aria-label="Open customer ${safe(c.email)}"><td><strong>${safe(c.name||'Customer')}</strong></td><td>${safe(c.email)}<small>${safe(c.phone)}</small></td><td>${safe(c.country)}</td><td>${c.uid ? `<button type="button" class="admin-small-action ${c.role==='wholesale'?'is-active':''}" data-toggle-wholesale="${safe(c.uid)}" data-current-role="${safe(c.role)}">${c.role==='wholesale'?'Wholesale':'Retail'}</button>` : statusPill('Guest')}</td><td>${c.orders}</td><td><strong>${money(c.spent)}</strong></td><td>${dateText(c.lastOrder)}</td></tr>`).join(''),'No customer records yet.');
-}
-function renderDiscounts() {
-  $('discounts-table').innerHTML=table(['Code','Offer','Usage','Expiry','Status','Action'],discounts.map(d=>`<tr data-record-kind="discount" data-record-id="${safe(d.id)}" tabindex="0" aria-label="Open discount ${safe(d.code||d.id)}"><td><strong>${safe(d.code||d.id)}</strong></td><td>${d.type==='fixed'?money(d.value):`${Number(d.value)}%`}<small>Min. spend ${money(d.minSpend)}</small></td><td>${Number(d.uses||0)}${d.maxUses?` / ${d.maxUses}`:' / ∞'}</td><td>${d.expiresAt?safe(d.expiresAt):'No expiry'}</td><td>${statusPill(d.active===false?'Inactive':'Active')}</td><td><button class="admin-small-action" data-toggle-discount="${safe(d.id)}">${d.active===false?'Activate':'Pause'}</button> <button class="admin-small-action danger" data-delete-discount="${safe(d.id)}">Delete</button></td></tr>`).join(''),'No discount codes created yet.');
-}
-function renderMessages() {
-  const rows = messages.map(m=>`<tr data-record-kind="message" data-record-id="${safe(m.id)}" tabindex="0" aria-label="Open message from ${safe(m.name)}"><td><input class="admin-checkbox message-check" type="checkbox" value="${safe(m.id)}" ${selectedMessages.has(m.id)?'checked':''} aria-label="Select message from ${safe(m.name)}"></td><td>${dateText(m.createdAt)}</td><td><strong>${safe(m.name)}</strong><small>${safe(m.email)}${m.phone?` · ${safe(m.phone)}`:''}</small></td><td>${safe(m.subject)}</td><td>${safe(m.message).slice(0,110)}${String(m.message||'').length>110?'…':''}</td><td>${statusPill(m.status==='new'?'New':'Read')}</td><td><button class="admin-small-action" data-email-message="${safe(m.id)}">Email</button></td></tr>`).join('');
-  $('messages-table').innerHTML=table(['','Received','Customer','Subject','Message','Status','Reply'],rows,'No customer messages yet.');
-  $('selected-messages-count').textContent = `${selectedMessages.size} selected`;
-  $('email-selected-messages').disabled = selectedMessages.size === 0;
-}
-function renderSubscribers() {
-  const rows = subscribers.map(s=>`<tr data-record-kind="subscriber" data-record-id="${safe(s.id)}" tabindex="0" aria-label="Open subscriber ${safe(s.email)}"><td><input class="admin-checkbox subscriber-check" type="checkbox" value="${safe(s.id)}" ${selectedSubscribers.has(s.id)?'checked':''} aria-label="Select subscriber ${safe(s.email)}"></td><td><strong>${safe(s.email)}</strong></td><td>${dateText(s.createdAt)}</td><td>${statusPill(s.status||'subscribed')}</td></tr>`).join('');
-  $('subscribers-table').innerHTML=table(['','Email address','Joined','Status'],rows,'No subscribers yet.');
-  $('selected-subscribers-count').textContent = `${selectedSubscribers.size} selected`;
-  $('email-selected-subscribers').disabled = selectedSubscribers.size === 0;
-}
-function renderReviews() {
-  const list = reviews;
-  const rows = list.map(r => {
-    const isVisible = !['rejected','deleted'].includes(String(r.status || 'published').toLowerCase());
-    const rating = Math.max(0, Math.min(5, Number(r.stars || 0)));
-    return `<tr data-record-kind="review" data-record-id="${safe(r.id)}" tabindex="0" aria-label="Open review for ${safe(r.productName || r.productId)}"><td><strong>${safe(r.productName || r.productId)}</strong><small>${safe(r.orderNumber || '')}</small></td><td><strong>${safe(r.name || 'Customer')}</strong><small>${safe(r.location || '')}</small></td><td><span class="review-admin-stars" aria-label="${rating} out of 5 stars">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</span></td><td class="review-admin-feedback">${safe(r.feedback)}</td><td>${dateText(r.createdAt)}</td><td>${statusPill(isVisible ? 'Live' : 'Hidden')}</td><td><div class="admin-product-actions"><button class="admin-small-action danger" data-review-delete="${safe(r.id)}"><i class="fa-regular fa-trash-can"></i> Delete</button></div></td></tr>`;
-  }).join('');
-  $('reviews-table').innerHTML = table(['Product / order','Customer','Rating','Feedback','Submitted','Visibility','Actions'],rows,'No customer reviews have been submitted yet.');
-}
-function renderAll() { renderOverview(); renderOrders(); renderTransactions(); renderProducts(); renderCustomers(); renderDiscounts(); renderMessages(); renderSubscribers(); renderReviews(); }
-function setTab(tab) {
-  document.querySelectorAll('.admin-sidebar nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  document.querySelectorAll('.admin-view').forEach(v=>v.classList.toggle('active',v.id===`view-${tab}`));
-  history.replaceState(null,'',`#${tab}`);
-  if (window.matchMedia('(max-width: 850px)').matches) toggleMobileSidebar(false);
-}
-function openOrder(reference) {
-  const order=orders.find(o=>o.id===reference)||orders.find(o=>o.reference===reference);
-  if(!order)return;
-  activeOrder=order;
-  $('order-drawer').querySelector('.admin-kicker').textContent='Order record';
-  $('drawer-order-number').textContent=order.orderNumber||'Order details';
-  const c=order.customer||{};
-  const details=(label,value,full=false)=>`<div class="drawer-detail ${full?'full':''}"><small>${label}</small><strong>${safe(value||'Not provided')}</strong></div>`;
-  const itemHtml=(order.items||[]).map(item=>`<div class="drawer-item"><img src="${safe(item.image||'')}" alt=""><div class="drawer-item-info"><strong>${safe(item.name)}</strong><small>${safe(item.category||'')}<br>Size: ${safe(item.size||'One size')} · Colour: ${safe(item.colourLabel||item.colour||'Standard')}<br>Quantity: ${Number(item.quantity||1)} · ${safe(availabilityOptions.find(a=>a.value===item.availability)?.label||item.availability||'')}</small></div><span class="drawer-item-price">${money(Number(item.price||0)*Number(item.quantity||1))}</span></div>`).join('');
-  const historyHtml=(order.statusHistory||[]).slice().reverse().map(h=>`<li><strong>${safe(h.status)}</strong><small>${safe(h.at||'')}</small>${h.note?`<p>${safe(h.note)}</p>`:''}</li>`).join('');
-  $('order-drawer-content').innerHTML=`
-    <section class="drawer-section"><div class="drawer-section-heading"><h3>Customer details</h3><span>${safe(c.country||'Ghana')}</span></div><div class="drawer-customer-grid">
-      ${details('Full name',`${c.firstName||''} ${c.lastName||''}`)}${details('Email',c.email)}${details('Phone',c.phone)}${details('Country',c.country||'Ghana')}
-      ${details('Street address',c.address,true)}${details('City / town',c.city)}${details('Region / state',c.region)}${details('Postal code',c.postalCode)}
-      ${details('Delivery method',c.deliveryMethod,true)}${details('Delivery destination',c.deliveryDestination,true)}${details('Delivery notes',c.notes,true)}${details('Social contact',c.socialPlatform ? `${c.socialPlatform}: ${c.socialHandle||'Not provided'}` : 'Not provided',true)}${details('Order received',dateText(order.createdAt),true)}
-    </div></section>
-    <section class="drawer-section"><div class="drawer-section-heading"><h3>Items ordered</h3><span>${(order.items||[]).reduce((n,x)=>n+Number(x.quantity||1),0)} pieces</span></div>${itemHtml||'<p>No item details recorded.</p>'}</section>
-    <section class="drawer-section"><div class="drawer-section-heading"><h3>Payment summary</h3><span>${safe(order.currency||'GHS')}</span></div><div class="drawer-totals"><div class="drawer-total-line"><span>Subtotal</span><strong>${money(order.subtotal)}</strong></div>${Number(order.discount||0)>0?`<div class="drawer-total-line"><span>Discount${order.discountCode?` (${safe(order.discountCode)})`:''}</span><strong>−${money(order.discount)}</strong></div>`:''}${Number(order.deliveryFee||0)>0?`<div class="drawer-total-line"><span>Bus delivery</span><strong>${money(order.deliveryFee)}</strong></div>`:''}${Number(order.processingFee||0)>0?`<div class="drawer-total-line"><span>Processing fee</span><strong>${money(order.processingFee)}</strong></div>`:''}<div class="drawer-total-line total"><span>Amount paid</span><strong>${money(order.amountPaid)}</strong></div></div><div class="drawer-customer-grid" style="margin-top:16px">${details('Payment status',order.paymentStatus)}${details('Paystack channel',order.paystack?.channel)}${details('Payment reference',order.reference||order.id,true)}</div></section>
-    <section class="drawer-section tracking-admin-section"><div class="drawer-section-heading"><h3>Delivery tracking</h3><span>Customer receives an email update</span></div><form id="drawer-status-form" class="drawer-status-form"><label>Order status / journey stage<select name="status">${orderStatuses.map(s=>`<option ${order.orderStatus===s?'selected':''}>${s}</option>`).join('')}</select></label><label>Current location<input name="currentLocation" maxlength="120" value="${safe(order.currentLocation||'') }" placeholder="e.g. Accra sorting point, VIP Circle or Guangzhou warehouse"></label><div class="tracking-admin-dates"><label>Estimated arrival from<input type="date" name="estimatedDeliveryFrom" value="${safe(order.estimatedDeliveryFrom||'')}"></label><label>Estimated arrival by<input type="date" name="estimatedDeliveryTo" value="${safe(order.estimatedDeliveryTo||'')}"></label></div><label>Update for customer<textarea name="note" maxlength="1000" placeholder="Tell the customer what has happened and what comes next…"></textarea></label><button class="admin-primary-button" type="submit">Save tracking update & email customer</button></form></section>
-    <section class="drawer-section"><div class="drawer-section-heading"><h3>Order history</h3><span>${(order.statusHistory||[]).length} updates</span></div><ol class="drawer-timeline">${historyHtml||'<li><strong>Order received</strong><small>Payment verified</small></li>'}</ol></section>`;
-  $('order-drawer').classList.add('open');$('order-drawer').setAttribute('aria-hidden','false');$('order-drawer-backdrop').classList.add('active');
-  $('drawer-status-form').addEventListener('submit',async event=>{
-    event.preventDefault(); const data=new FormData(event.currentTarget); const btn=event.currentTarget.querySelector('button'); btn.disabled=true;
-    try { await api('admin-order-status',{reference:order.id,status:data.get('status'),note:data.get('note'),currentLocation:data.get('currentLocation'),estimatedDeliveryFrom:data.get('estimatedDeliveryFrom'),estimatedDeliveryTo:data.get('estimatedDeliveryTo')}); toast('Order status updated. Customer email queued.'); await refreshAll(); openOrder(order.id); }
-    catch(error){toast(error.message);} finally{btn.disabled=false;}
-  });
-}
-function openRecordDrawer(kicker, title, content) {
-  activeOrder = null;
-  $('order-drawer').querySelector('.admin-kicker').textContent = kicker;
-  $('drawer-order-number').textContent = title || 'Record details';
-  $('order-drawer-content').innerHTML = content;
-  $('order-drawer').classList.add('open');
-  $('order-drawer').setAttribute('aria-hidden','false');
-  $('order-drawer-backdrop').classList.add('active');
-}
-function detailBlock(label, value, full = false) {
-  return `<div class="drawer-detail ${full?'full':''}"><small>${safe(label)}</small><strong>${safe(value || 'Not provided')}</strong></div>`;
-}
-function openTransaction(reference) {
-  const transaction = transactions.find(item => item.reference === reference || item.id === reference);
-  if (!transaction) return;
-  const linkedOrder = orders.find(order => order.reference === transaction.reference || order.id === transaction.orderId || order.orderNumber === transaction.orderNumber);
-  const html = `<section class="drawer-section"><div class="drawer-section-heading"><h3>Payment details</h3>${statusPill(transaction.status || 'Pending')}</div><div class="drawer-customer-grid">
-    ${detailBlock('Order number',transaction.orderNumber)}${detailBlock('Payment reference',transaction.reference,true)}
-    ${detailBlock('Customer',transaction.customerName)}${detailBlock('Customer email',transaction.customerEmail)}
-    ${detailBlock('Payment channel',transaction.channel)}${detailBlock('Payment date',dateText(transaction.paidAt || transaction.createdAt))}
-    ${detailBlock('Amount',money(transaction.amount))}${detailBlock('Currency',transaction.currency || 'GHS')}
-    ${detailBlock('Delivery fee',money(transaction.deliveryFee))}${detailBlock('Processing fee',money(transaction.processingFee))}${detailBlock('Refund status',transaction.refundStatus || 'Not refunded')}
-    ${detailBlock('Gateway status',transaction.gatewayStatus || transaction.status)}
-  </div></section>
-  ${linkedOrder ? `<section class="drawer-section"><div class="drawer-section-heading"><h3>Related order</h3><button type="button" class="admin-text-button" data-open-related-order="${safe(linkedOrder.id)}">Open ${safe(linkedOrder.orderNumber || 'order')}</button></div><p>View the full customer details, items and delivery tracking for this payment.</p></section>` : ''}`;
-  openRecordDrawer('Transaction record', transaction.reference || transaction.orderNumber || 'Transaction', html);
-}
-function openCustomer(email) {
-  const customer = collectCustomers().find(item => item.email.toLowerCase() === String(email).toLowerCase());
-  if (!customer) return;
-  const related = orders.filter(order => String(order.customer?.email || '').toLowerCase() === customer.email.toLowerCase());
-  const orderRows = related.length ? related.map(order => `<div class="drawer-related-row"><div><strong>${safe(order.orderNumber || 'Order')}</strong><small>${dateText(order.createdAt)} · ${safe(order.orderStatus || 'Order received')}</small></div><strong>${money(order.amountPaid || order.amountDue)}</strong><button type="button" class="admin-small-action" data-open-related-order="${safe(order.id)}">View</button></div>`).join('') : '<p>No completed orders are linked to this customer.</p>';
-  const html = `<section class="drawer-section"><div class="drawer-section-heading"><h3>Customer profile</h3>${customer.uid ? '<span>Registered account</span>' : '<span>Guest customer</span>'}</div><div class="drawer-customer-grid">
-    ${detailBlock('Name',customer.name)}${detailBlock('Email',customer.email)}${detailBlock('Phone',customer.phone)}${detailBlock('Country',customer.country)}${detailBlock('Account access',customer.role === 'wholesale' ? 'Wholesale customer' : 'Retail customer')}
-    ${detailBlock('Orders',customer.orders)}${detailBlock('Total spent',money(customer.spent))}${detailBlock('Last order',dateText(customer.lastOrder))}${detailBlock('Customer since',dateText(customer.createdAt))}
-  </div></section><section class="drawer-section"><div class="drawer-section-heading"><h3>Order history</h3><span>${related.length} order(s)</span></div>${orderRows}</section>`;
-  openRecordDrawer('Customer record', customer.name || customer.email, html);
-}
-function openDiscount(id) {
-  const discount = discounts.find(item => item.id === id);
-  if (!discount) return;
-  const html = `<section class="drawer-section"><div class="drawer-section-heading"><h3>Offer details</h3>${statusPill(discount.active === false ? 'Inactive' : 'Active')}</div><div class="drawer-customer-grid">
-    ${detailBlock('Code',discount.code || discount.id)}${detailBlock('Discount type',discount.type === 'fixed' ? 'Fixed amount' : 'Percentage')}
-    ${detailBlock('Value',discount.type === 'fixed' ? money(discount.value) : `${Number(discount.value || 0)}%`)}${detailBlock('Minimum spend',money(discount.minSpend))}
-    ${detailBlock('Uses',`${Number(discount.uses || 0)}${discount.maxUses ? ` / ${discount.maxUses}` : ' / Unlimited'}`)}${detailBlock('Expiry',discount.expiresAt || 'No expiry')}
-  </div></section><section class="drawer-section"><div class="drawer-section-heading"><h3>Actions</h3></div><button type="button" class="admin-small-action" data-toggle-discount="${safe(discount.id)}">${discount.active === false ? 'Activate code' : 'Pause code'}</button> <button type="button" class="admin-small-action danger" data-delete-discount="${safe(discount.id)}">Delete code</button></section>`;
-  openRecordDrawer('Discount record', discount.code || discount.id, html);
-}
-function openMessage(id) {
-  const message = messages.find(item => item.id === id);
-  if (!message) return;
-  const html = `<section class="drawer-section"><div class="drawer-section-heading"><h3>Customer enquiry</h3>${statusPill(message.status === 'new' ? 'New' : 'Read')}</div><div class="drawer-customer-grid">
-    ${detailBlock('Customer',message.name)}${detailBlock('Email',message.email)}${detailBlock('Phone',message.phone)}${detailBlock('Received',dateText(message.createdAt))}
-    ${detailBlock('Subject',message.subject,true)}${detailBlock('Message',message.message,true)}
-  </div><button type="button" class="admin-primary-button" data-reply-message="${safe(message.id)}"><i class="fa-regular fa-envelope"></i> Reply by email</button></section>`;
-  openRecordDrawer('Customer message', message.name || message.email, html);
-}
-function openSubscriber(id) {
-  const subscriber = subscribers.find(item => item.id === id);
-  if (!subscriber) return;
-  const html = `<section class="drawer-section"><div class="drawer-section-heading"><h3>Subscription details</h3>${statusPill(subscriber.status || 'subscribed')}</div><div class="drawer-customer-grid">${detailBlock('Email address',subscriber.email,true)}${detailBlock('Joined',dateText(subscriber.createdAt))}${detailBlock('Status',subscriber.status || 'subscribed')}</div><button type="button" class="admin-primary-button" data-email-subscriber="${safe(subscriber.email)}"><i class="fa-regular fa-paper-plane"></i> Email subscriber</button></section>`;
-  openRecordDrawer('Subscriber record', subscriber.email, html);
-}
-function openReview(id) {
-  const review = reviews.find(item => item.id === id);
-  if (!review) return;
-  const rating = Math.max(0, Math.min(5, Number(review.stars || 0)));
-  const isVisible = !['rejected','deleted'].includes(String(review.status || 'published').toLowerCase());
-  const ratingMarkup = `<div class="drawer-review-rating"><strong>${rating.toFixed(1)}</strong><span class="review-admin-stars drawer-stars" aria-label="${rating} out of 5 stars">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</span><small>${rating} out of 5</small></div>`;
-  const html = `<section class="drawer-section drawer-review-section"><div class="drawer-section-heading"><h3>Customer review</h3>${statusPill(isVisible ? 'Live' : 'Hidden')}</div>${ratingMarkup}<div class="drawer-customer-grid">
-    ${detailBlock('Product',review.productName || review.productId)}${detailBlock('Order number',review.orderNumber)}
-    ${detailBlock('Customer',review.name)}${detailBlock('Customer email',review.email)}${detailBlock('Location',review.location)}
-    ${detailBlock('Verified purchase','Yes')}${detailBlock('Submitted',dateText(review.createdAt))}
-  </div><div class="drawer-review-feedback"><span>Customer's words</span><p>${safe(review.feedback)}</p></div><div class="drawer-review-actions"><button type="button" class="admin-small-action danger" data-review-delete="${safe(review.id)}"><i class="fa-regular fa-trash-can"></i> Delete review</button></div></section>`;
-  openRecordDrawer('Customer feedback', review.productName || 'Customer review', html);
-}
-function bindRecordRows(containerId) {
-  const container = $(containerId);
-  if (!container) return;
-  const activate = event => {
-    const row = event.target.closest('tr[data-record-kind]');
-    if (!row || !container.contains(row)) return;
-    if (event.type === 'keydown' && !['Enter',' '].includes(event.key)) return;
-    if (event.target.closest('button,a,input,select,textarea,label,[contenteditable="true"]')) return;
-    if (event.type === 'keydown') event.preventDefault();
-    const id = row.dataset.recordId;
-    switch (row.dataset.recordKind) {
-      case 'order': openOrder(id); break;
-      case 'transaction': openTransaction(id); break;
-      case 'customer': openCustomer(id); break;
-      case 'discount': openDiscount(id); break;
-      case 'message': openMessage(id); break;
-      case 'subscriber': openSubscriber(id); break;
-      case 'review': openReview(id); break;
-    }
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[character]));
+  const money = (cents, currency = 'USD') => new Intl.NumberFormat('en-US', { style:'currency', currency:String(currency).toUpperCase(), maximumFractionDigits:2 }).format((Number(cents) || 0) / 100);
+  const dateTime = (value) => {
+    if (!value) return '—';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return new Intl.DateTimeFormat(undefined, { dateStyle:'medium', timeStyle:'short' }).format(date);
   };
-  container.addEventListener('click',activate);
-  container.addEventListener('keydown',activate);
-}
+  const dateOnly = (value) => {
+    if (!value) return '—';
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value) : new Intl.DateTimeFormat(undefined,{dateStyle:'medium'}).format(date);
+  };
+  const primaryImage = (product) => {
+    const image = product?.images?.[0];
+    return typeof image === 'string' ? image : image?.url || 'images/logo.webp';
+  };
+  const statusClass = (status) => status === 'Delivered' ? 'is-paid' : ['On hold','Cancelled','Payment setup failed','Payment expired'].includes(status) ? 'is-alert' : '';
+  const statusPill = (status) => `<span class="admin-status-pill ${statusClass(status)}">${escapeHtml(status || 'Unknown')}</span>`;
 
-function closeOrder() { $('order-drawer').classList.remove('open');$('order-drawer').setAttribute('aria-hidden','true');$('order-drawer-backdrop').classList.remove('active');activeOrder=null; }
-function csvDownload(filename, rows) {
-  const csv=rows.map(row=>row.map(value=>`"${String(value??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
-}
-function exportOrders(){csvDownload('shop-sey-orders.csv',[['Order number','Date','Customer','Email','Phone','Country','Address','Items','Amount paid','Payment status','Order status'],...orders.map(o=>{const c=o.customer||{};return[o.orderNumber,dateText(o.createdAt),`${c.firstName||''} ${c.lastName||''}`,c.email,c.phone,c.country,c.address,(o.items||[]).map(i=>`${i.name} x${i.quantity}`).join('; '),o.amountPaid,o.paymentStatus,o.orderStatus];})]);}
-function exportTransactions(){csvDownload('shop-sey-transactions.csv',[['Order','Reference','Date','Customer','Email','Channel','Amount','Status'],...transactions.map(t=>[t.orderNumber,t.reference,dateText(t.paidAt||t.createdAt),t.customerName,t.customerEmail,t.channel,t.amount,t.status])]);}
-function exportSubscribers(){csvDownload('shop-sey-subscribers.csv',[['Email','Joined','Status'],...subscribers.map(s=>[s.email,dateText(s.createdAt),s.status])]);}
-async function bulkUpdateOrders(){
-  const status=$('bulk-order-status').value;if(!status||!selectedOrders.size)return;
-  const btn=$('bulk-update-orders');btn.disabled=true;btn.textContent='Updating…';
-  try{for(const reference of selectedOrders)await api('admin-order-status',{reference,status,note:'Order updated by SHOP SEY.'});selectedOrders.clear();await refreshAll();toast('Selected orders have been updated.');}
-  catch(error){toast(error.message);}finally{btn.disabled=false;btn.textContent='Apply';renderOrders();}
-}
-const swatchDefaults = { Black:'#171717', White:'#f7f7f5', Cream:'#eee5d8', Burgundy:'#6f1d32', Red:'#9e2932', Blue:'#7997b3', Purple:'#8b5cf6', Gold:'#c5a46d', Brown:'#6b4935', Pink:'#d9a5b5', Green:'#607b62', Grey:'#888888', Silver:'#bfc3c7', Tan:'#ae7d50', Beige:'#d9c7a9', Navy:'#23334d', Wine:'#69263a', Nude:'#c6a48a', Yellow:'#e3c64d', Peach:'#e7a58f' };
-function imageValue(value) { return typeof value === 'string' ? value : (value?.url || value?.src || ''); }
-function createDraftVariants(product) {
-  if (!product) return [];
-  if (Array.isArray(product?.variants) && product.variants.length) {
-    const hasSavedStorefrontChoice = product.variants.some(variant => Boolean(variant.storefront));
-    return product.variants.map((variant, index) => {
-    const images = (variant.images || []).map(imageValue).filter(Boolean);
-    const imageKeys = variant.imageKeys || (variant.images || []).map(image => typeof image === 'object' ? image.key || '' : '');
-    const legacyMulticolour = Boolean(variant.isColorSet || variant.colorSetId || variant.breakdown || (Array.isArray(variant.setColors) && variant.setColors.length > 0));
-    const optionType = variant.optionType === 'multicolor' || legacyMulticolour ? 'multicolor' : 'single';
-    const displayName = variant.displayName || (legacyMulticolour ? `Multicolour ${index + 1}` : (variant.name || `Colour ${index + 1}`));
-    return {
-      name: variant.name || displayName,
-      displayName,
-      preserveInternalName: true,
-      optionType,
-      hex: variant.hex || swatchDefaults[displayName] || swatchDefaults[variant.name] || '#9c8b80',
-      storefront: hasSavedStorefrontChoice ? Boolean(variant.storefront) : index === 0,
-      images,
-      imageKeys: images.map((_, i) => imageKeys[i] || ''),
-      thumbnailIndex: Math.max(0, Number(variant.thumbnailIndex || 0)),
-      sizes: (variant.sizes || []).map(size => typeof size === 'string'
-        ? { size, stock: 0, reservedStock: 0 }
-        : { size: size.size, stock: Number(size.stock || 0), reservedStock: Number(size.reservedStock || 0) })
-    };
-    });
+  function toast(message) {
+    const node = $('#globalToast');
+    if (!node) return;
+    node.textContent = message;
+    node.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => node.classList.remove('is-visible'), 3200);
   }
 
-  const colours = product?.colours?.length ? product.colours : ['Default'];
-  const sizes = product?.sizes?.length ? product.sizes : ['One size'];
-  return colours.map((name, index) => ({
-    name,
-    displayName: name,
-    preserveInternalName: true,
-    optionType: 'single',
-    hex: swatchDefaults[name] || '#9c8b80',
-    storefront: index === 0,
-    images: index === 0 ? (product?.images || []).map(imageValue).filter(Boolean) : [],
-    imageKeys: index === 0 ? (product?.imageKeys || []) : [],
-    thumbnailIndex: 0,
-    sizes: sizes.map((size, sizeIndex) => ({
-      size,
-      stock: index === 0 && sizeIndex === 0 ? Number(product?.stock || 0) : 0,
-      reservedStock: index === 0 && sizeIndex === 0 ? Number(product?.reservedStock || 0) : 0
-    }))
-  }));
-}
+  async function api(path, options = {}) {
+    const response = await fetch(path, { credentials:'same-origin', ...options, headers:{ ...(options.body && !(options.body instanceof FormData) ? {'Content-Type':'application/json'} : {}), ...(options.headers || {}) } });
+    let payload = {};
+    try { payload = await response.json(); } catch (_) { /* handled below */ }
+    if (!response.ok) {
+      if (response.status === 401) showLogin();
+      throw new Error(payload.error || 'Something went wrong. Please try again.');
+    }
+    return payload;
+  }
 
-function renderVariantEditor() {
-  const host = $('product-variants-editor'); if (!host) return;
-  const colourCards = productDraftVariants.map((variant, vi) => {
-    const isMulti = variant.optionType === 'multicolor';
-    const label = variant.displayName || variant.name || (isMulti ? `Multicolour ${vi + 1}` : 'New colour');
-    const sizeRows = variant.sizes.map((row, si) => {
-      const options = [...new Set([...sizeOptions, row.size])].filter(Boolean).map(size => `<option value="${safe(size)}" ${size === row.size ? 'selected' : ''}>${safe(size)}</option>`).join('');
-      return `<div class="variant-stock-row"><select aria-label="Size for ${safe(label)}" data-variant-size="${vi}" data-size-index="${si}">${options}</select><label class="variant-stock-quantity"><span>Quantity available</span><input type="number" min="0" step="1" value="${Number(row.stock || 0)}" data-variant-stock="${vi}" data-size-index="${si}"></label><span class="variant-reserved">${Number(row.reservedStock || 0)} reserved</span><button type="button" class="variant-remove-size" data-remove-size="${vi}" data-size-index="${si}" aria-label="Remove ${safe(row.size)} size"><i class="fa-solid fa-xmark"></i></button></div>`;
-    }).join('');
-    const availablePresets = sizeOptions.filter(size => !variant.sizes.some(row => String(row.size).toLowerCase() === size.toLowerCase()));
-    const presetOptions = availablePresets.map(size => `<option value="${safe(size)}">${safe(size)}</option>`).join('');
-    const sizeTools = `<div class="variant-add-size-tools"><select data-size-preset="${vi}" aria-label="Choose a size"><option value="">Choose a size</option>${presetOptions}</select><input type="text" data-size-custom="${vi}" maxlength="24" placeholder="Or type a size"><button type="button" class="admin-soft-button variant-add-size" data-add-variant-size="${vi}"><i class="fa-solid fa-plus"></i> Add size</button></div>`;
-    const swatches = Object.entries(swatchDefaults).map(([name, hex]) => `<button type="button" class="variant-swatch ${String(variant.hex).toLowerCase() === hex.toLowerCase() ? 'is-selected' : ''}" data-variant-swatch="${vi}" data-swatch-name="${safe(name)}" data-swatch-hex="${hex}" title="${safe(name)}" aria-label="Choose ${safe(name)}"><i style="--swatch:${hex}"></i><span>${safe(name)}</span></button>`).join('');
-    const imageTiles = variant.images.map((url, ii) => `<figure class="variant-image-tile ${ii === Number(variant.thumbnailIndex || 0) ? 'is-thumbnail' : ''}"><img src="${safe(url)}" alt="${safe(label)} product photo"><div class="variant-image-actions"><button type="button" data-make-thumbnail="${vi}" data-image-index="${ii}" ${ii === Number(variant.thumbnailIndex || 0) ? 'disabled' : ''} title="Use as the option thumbnail"><i class="fa-solid fa-star"></i></button><button type="button" data-remove-image="${vi}" data-image-index="${ii}" aria-label="Remove photo"><i class="fa-solid fa-xmark"></i></button></div><figcaption>${ii === Number(variant.thumbnailIndex || 0) ? 'Main option photo' : `Photo ${ii + 1}`}</figcaption></figure>`).join('');
-    const typePanel = `<div class="variant-kind-switch" role="group" aria-label="Option type"><button type="button" data-option-kind="single" data-option-index="${vi}" class="${!isMulti ? 'active' : ''}"><i class="fa-solid fa-palette"></i> Single colour</button><button type="button" data-option-kind="multicolor" data-option-index="${vi}" class="${isMulti ? 'active' : ''}"><i class="fa-solid fa-images"></i> Multicolour</button></div>`;
-    const swatchPanel = !isMulti
-      ? `<div class="variant-colour-panel"><div class="variant-colour-panel-top"><div><h4>Colour swatch</h4><p>Choose the closest shade. Customers will see this beside the option photo.</p></div><input type="color" value="${safe(variant.hex || '#9c8b80')}" data-variant-hex="${vi}" aria-label="Custom colour shade"></div><div class="variant-swatch-grid">${swatches}</div></div>`
-      : `<div class="variant-multicolor-note"><i class="fa-solid fa-images"></i><div><strong>Let the photos show the combination</strong><p>No colour breakdown or swatch is needed. Upload clear photos of this complete multicolour option. Customers will choose it by its thumbnail.</p></div></div>`;
-    const copySizesButton = vi > 0 && productDraftVariants[0]?.sizes?.length
-      ? `<button type="button" class="variant-copy-sizes" data-copy-sizes="${vi}"><i class="fa-solid fa-copy"></i> Copy size names from the first option</button>` : '';
-    const emptyPhotos = '<div class="variant-photo-empty"><i class="fa-regular fa-image"></i><span>No photos added yet</span></div>';
-    return `<article class="product-variant-card ${isMulti ? 'is-multicolour-option' : 'is-single-colour-option'}" data-variant-card="${vi}">
-      <div class="product-variant-head"><div class="product-variant-title"><span class="admin-kicker">OPTION ${vi + 1}</span><h3>${safe(label)}</h3><span class="variant-type-badge ${isMulti ? 'is-multicolor' : ''}">${isMulti ? 'Multicolour option' : 'Single colour'}</span></div><div class="variant-card-actions"><label class="variant-storefront-choice"><input type="radio" name="storefront-variant" data-storefront-variant="${vi}" ${variant.storefront ? 'checked' : ''}> Show first</label><button type="button" class="admin-small-action danger" data-remove-variant="${vi}">Remove</button></div></div>
-      ${typePanel}
-      <div class="variant-option-name"><label><span>${isMulti ? 'Option name shown to customers' : 'Colour name shown to customers'}</span><input type="text" value="${safe(variant.displayName || '')}" data-variant-name="${vi}" maxlength="48" placeholder="${isMulti ? `e.g. Multicolour ${vi + 1} or Floral Mix` : 'e.g. Black, Pink or Purple'}" required></label><small>${isMulti ? 'Give each combination its own name so customers can tell the options apart.' : 'Use a clear colour name such as Black, Wine or Light Blue.'}</small></div>
-      ${swatchPanel}
-      <div class="variant-subsection variant-stock-section"><div class="variant-subsection-head"><div><h4>Sizes and quantities</h4><p>Only add sizes available in this option. Enter the quantity beside each size.</p></div>${copySizesButton}</div><div class="variant-stock-list">${sizeRows || '<p class="variant-empty">No sizes added yet. Choose a size below to start.</p>'}</div>${sizeTools}</div>
-      <div class="variant-subsection variant-photos-section"><div class="variant-subsection-head"><div><h4>Photos for this option</h4><p>${isMulti ? 'Upload the photos that show this complete combination.' : 'Upload a photo of this colour. You can add extra views if needed.'}</p></div><span class="variant-photo-count">${variant.images.length} ${variant.images.length === 1 ? 'photo' : 'photos'}</span></div><div class="variant-upload-zone" data-drop-variant="${vi}" tabindex="0"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Drop photos here</strong><span>or <button type="button" data-choose-variant-files="${vi}">choose photos</button></span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple data-variant-files="${vi}" hidden></div><div class="variant-image-grid">${imageTiles || emptyPhotos}</div><div class="admin-upload-progress-slot" data-upload-progress="${vi}" aria-live="polite">${uploadProgressMarkup(productVariantUploadStates.get(variant), vi)}</div></div>
-    </article>`;
-  }).join('');
-  host.innerHTML = colourCards || `<div class="variant-start-empty"><i class="fa-regular fa-images"></i><h4>Start with the product photos</h4><p>Choose one photo per colour to create several options at once, or add a multicolour option and upload its photos together.</p></div>`;
-  bindVariantEditor(host);
-}
-function bindVariantEditor(host) {
-  host._variantEvents?.abort();
-  const controller = new AbortController();
-  host._variantEvents = controller;
-  const listenerOptions = { signal: controller.signal };
-  host.addEventListener('click', async event => {
-    const removeVariant = event.target.closest('[data-remove-variant]');
-    const addSize = event.target.closest('[data-add-variant-size]');
-    const removeSize = event.target.closest('[data-remove-size]');
-    const removeImage = event.target.closest('[data-remove-image]');
-    const makeThumbnail = event.target.closest('[data-make-thumbnail]');
-    const choose = event.target.closest('[data-choose-variant-files]');
-    const swatch = event.target.closest('[data-variant-swatch]');
-    const kind = event.target.closest('[data-option-kind]');
-    const copySizes = event.target.closest('[data-copy-sizes]');
-    const retry = event.target.closest('[data-retry-variant-upload]');
-    if (retry) {
-      const vi = Number(retry.dataset.retryVariantUpload);
-      const variant = productDraftVariants[vi];
-      if (variant) await runVariantUploadQueue(variant);
-    } else if (kind) {
-      const index = Number(kind.dataset.optionIndex);
-      const variant = productDraftVariants[index];
-      variant.optionType = kind.dataset.optionKind === 'multicolor' ? 'multicolor' : 'single';
-      if (!String(variant.displayName || '').trim()) variant.displayName = variant.optionType === 'multicolor' ? `Multicolour ${index + 1}` : '';
-      if (!variant.preserveInternalName && variant.displayName) variant.name = variant.displayName;
-      renderVariantEditor();
-    } else if (copySizes) {
-      const index = Number(copySizes.dataset.copySizes);
-      productDraftVariants[index].sizes = (productDraftVariants[0]?.sizes || []).map(row => ({ size: row.size, stock: 0, reservedStock: 0 }));
-      renderVariantEditor();
-    } else if (swatch) {
-      const index = Number(swatch.dataset.variantSwatch);
-      const variant = productDraftVariants[index];
-      variant.hex = swatch.dataset.swatchHex;
-      variant.displayName = swatch.dataset.swatchName;
-      if (!variant.preserveInternalName) variant.name = variant.displayName;
-      renderVariantEditor();
-    } else if (removeVariant) {
-      if (productDraftVariants.length <= 1) return toast('Keep at least one option for this product.');
-      const index = Number(removeVariant.dataset.removeVariant);
-      const variant = productDraftVariants[index];
-      if (uploadingVariants.has(variant)) return toast('Please let this option finish uploading before removing it.');
-      const removed = productDraftVariants.splice(index, 1)[0];
-      productVariantUploadQueues.delete(removed);
-      productVariantUploadStates.delete(removed);
-      removed.imageKeys?.forEach(key => { if (key) removedImageKeys.push(key); });
-      if (!productDraftVariants.some(v => v.storefront) && productDraftVariants.length) productDraftVariants[0].storefront = true;
-      renderVariantEditor();
-    } else if (addSize) {
-      const index = Number(addSize.dataset.addVariantSize);
-      const custom = host.querySelector(`[data-size-custom="${index}"]`)?.value.trim();
-      const preset = host.querySelector(`[data-size-preset="${index}"]`)?.value.trim();
-      const value = custom || preset;
-      if (!value) return toast('Choose a size or type a size first.');
-      if (productDraftVariants[index].sizes.some(row => row.size.toLowerCase() === value.toLowerCase())) return toast('That size is already listed for this option.');
-      productDraftVariants[index].sizes.push({ size: value.slice(0, 24), stock: 0, reservedStock: 0 });
-      renderVariantEditor();
-    } else if (removeSize) {
-      const vi = Number(removeSize.dataset.removeSize), si = Number(removeSize.dataset.sizeIndex);
-      const row = productDraftVariants[vi].sizes[si];
-      if (Number(row?.reservedStock || 0) > 0) return toast('This size has quantities reserved in open checkouts and cannot be removed yet.');
-      productDraftVariants[vi].sizes.splice(si, 1);
-      renderVariantEditor();
-    } else if (makeThumbnail) {
-      const vi = Number(makeThumbnail.dataset.makeThumbnail), ii = Number(makeThumbnail.dataset.imageIndex);
-      const variant = productDraftVariants[vi];
-      const [image] = variant.images.splice(ii, 1), [key] = variant.imageKeys.splice(ii, 1);
-      variant.images.unshift(image); variant.imageKeys.unshift(key || ''); variant.thumbnailIndex = 0;
-      renderVariantEditor();
-    } else if (removeImage) {
-      const vi = Number(removeImage.dataset.removeImage), ii = Number(removeImage.dataset.imageIndex);
-      const key = productDraftVariants[vi].imageKeys[ii]; if (key) removedImageKeys.push(key);
-      productDraftVariants[vi].images.splice(ii, 1); productDraftVariants[vi].imageKeys.splice(ii, 1);
-      productDraftVariants[vi].thumbnailIndex = Math.min(Number(productDraftVariants[vi].thumbnailIndex || 0), Math.max(0, productDraftVariants[vi].images.length - 1));
-      renderVariantEditor();
-    } else if (choose) {
-      host.querySelector(`[data-variant-files="${choose.dataset.chooseVariantFiles}"]`)?.click();
-    }
-  }, listenerOptions);
-  host.addEventListener('change', async event => {
-    const name = event.target.closest('[data-variant-name]');
-    const hex = event.target.closest('[data-variant-hex]');
-    const storefront = event.target.closest('[data-storefront-variant]');
-    const size = event.target.closest('[data-variant-size]');
-    const stock = event.target.closest('[data-variant-stock]');
-    const files = event.target.closest('[data-variant-files]');
-    if (name) {
-      const variant = productDraftVariants[Number(name.dataset.variantName)];
-      variant.displayName = name.value.trim();
-      if (!variant.preserveInternalName) variant.name = variant.displayName;
-      const heading = name.closest('.product-variant-card')?.querySelector('.product-variant-title h3');
-      if (heading) heading.textContent = variant.displayName || 'New option';
-    }
-    if (hex) productDraftVariants[Number(hex.dataset.variantHex)].hex = hex.value;
-    if (storefront) { const index = Number(storefront.dataset.storefrontVariant); productDraftVariants.forEach((v, i) => v.storefront = i === index); renderVariantEditor(); }
-    if (size) productDraftVariants[Number(size.dataset.variantSize)].sizes[Number(size.dataset.sizeIndex)].size = size.value;
-    if (stock) productDraftVariants[Number(stock.dataset.variantStock)].sizes[Number(stock.dataset.sizeIndex)].stock = Math.max(0, Math.floor(Number(stock.value || 0)));
-    if (files?.files?.length) {
-      const selectedFiles = [...files.files];
-      files.value = '';
-      await uploadFilesToVariant(Number(files.dataset.variantFiles), selectedFiles);
-    }
-  }, listenerOptions);
-  host.addEventListener('dragover', event => { const zone = event.target.closest('[data-drop-variant]'); if (zone) { event.preventDefault(); zone.classList.add('is-dragging'); } }, listenerOptions);
-  host.addEventListener('dragleave', event => event.target.closest('[data-drop-variant]')?.classList.remove('is-dragging'), listenerOptions);
-  host.addEventListener('drop', async event => {
-    const zone = event.target.closest('[data-drop-variant]'); if (!zone) return;
-    event.preventDefault(); zone.classList.remove('is-dragging');
-    const files = [...(event.dataTransfer?.files || [])].filter(file => file.type.startsWith('image/'));
-    if (files.length) await uploadFilesToVariant(Number(zone.dataset.dropVariant), files);
-  }, listenerOptions);
-  host.addEventListener('paste', async event => {
-    const zone = event.target.closest('[data-drop-variant]'); if (!zone) return;
-    const files = [...(event.clipboardData?.items || [])].filter(item => item.kind === 'file').map(item => item.getAsFile()).filter(Boolean);
-    if (files.length) { event.preventDefault(); await uploadFilesToVariant(Number(zone.dataset.dropVariant), files); }
-  }, listenerOptions);
-}
-function uploadProgressMarkup(state, retryIndex = null, retryKind = 'variant') {
-  if (!state) return '';
-  const percent = Math.max(0, Math.min(100, Number(state.percent || 0)));
-  const stateClass = state.error ? 'has-error' : '';
-  const retryButton = state.error
-    ? (retryKind === 'video'
-      ? '<button type="button" class="admin-upload-retry" data-retry-product-video><i class="fa-solid fa-rotate-right"></i> Retry failed video</button>'
-      : `<button type="button" class="admin-upload-retry" data-retry-variant-upload="${retryIndex}"><i class="fa-solid fa-rotate-right"></i> Retry this photo${state.remaining ? ' and continue' : ''}</button>`)
-    : '';
-  return `<div class="admin-upload-progress ${stateClass}"><div class="admin-upload-progress-top"><span>${safe(state.label || 'Preparing upload…')}</span><strong>${Math.round(percent)}%</strong></div><div class="admin-upload-progress-track" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(percent)}"><span style="width:${percent}%"></span></div>${state.detail ? `<small>${safe(state.detail)}</small>` : ''}${retryButton}</div>`;
-}
-function setVariantUploadProgress(variant, state) {
-  if (state) productVariantUploadStates.set(variant, state);
-  else productVariantUploadStates.delete(variant);
-  const index = productDraftVariants.indexOf(variant);
-  if (index < 0) return;
-  const node = document.querySelector(`[data-upload-progress="${index}"]`);
-  if (node) node.innerHTML = uploadProgressMarkup(state, index, 'variant');
-}
-function setProductVideoUploadProgress(state) {
-  productVideoUploadState = state;
-  const node = $('product-video-upload-status');
-  if (node) node.innerHTML = uploadProgressMarkup(state, null, 'video');
-}
-function uploadToR2WithProgress(uploadUrl, file, onProgress) {
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open('PUT', uploadUrl, true);
-    xhr.setRequestHeader('Content-Type', file.type);
-    xhr.setRequestHeader('Cache-Control', 'public, max-age=31536000, immutable');
-    xhr.upload.addEventListener('progress', event => {
-      if (event.lengthComputable && typeof onProgress === 'function') onProgress(Math.min(100, Math.round((event.loaded / event.total) * 100)));
-    });
-    xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`Could not upload ${file.name}. Check the Cloudflare R2 bucket CORS settings and try again.`));
-    xhr.onerror = () => reject(new Error(`The connection stopped while uploading ${file.name}. Please try that file again.`));
-    xhr.onabort = () => reject(new Error(`The upload for ${file.name} was cancelled.`));
-    xhr.ontimeout = () => reject(new Error(`The upload for ${file.name} took too long. Please try again.`));
-    xhr.timeout = 10 * 60 * 1000;
-    xhr.send(file);
-  });
-}
-async function uploadImages(files, { onProgress, onUploaded } = {}) {
-  const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif']);
-  for (const file of files) {
-    if (!allowedTypes.has(file.type)) throw new Error(`${file.name}: use a JPG, PNG, WebP, AVIF or GIF image.`);
-    if (file.size > 12 * 1024 * 1024) throw new Error(`${file.name}: image must be 12 MB or smaller.`);
+  function showLogin() {
+    $('#loginView').hidden = false;
+    $('#appView').hidden = true;
   }
-  const uploaded = [];
-  for (let index = 0; index < files.length; index += 1) {
-    const file = files[index], completed = uploaded.length;
-    onProgress?.({ index, total: files.length, completed, file, phase: 'Preparing', filePercent: 0 });
-    const config = await api('r2-upload-url', { fileName: file.name, contentType: file.type, size: file.size });
-    await uploadToR2WithProgress(config.uploadUrl, file, filePercent => onProgress?.({ index, total: files.length, completed, file, phase: 'Uploading', filePercent }));
-    const item = { url: config.publicUrl, key: config.key, name: file.name };
-    uploaded.push(item);
-    onUploaded?.(item, { index, total: files.length, completed: uploaded.length, file });
-  }
-  return uploaded;
-}
-function validateProductPhotos(files) {
-  const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif']);
-  for (const file of files) {
-    if (!allowedTypes.has(file.type)) throw new Error(`${file.name}: use a JPG, PNG, WebP, AVIF or GIF image.`);
-    if (file.size > 12 * 1024 * 1024) throw new Error(`${file.name}: each photo must be 12 MB or smaller.`);
-  }
-}
-async function runVariantUploadQueue(variant, { silent = false } = {}) {
-  const queue = productVariantUploadQueues.get(variant);
-  if (!queue || uploadingVariants.has(variant)) return false;
-  uploadingVariants.add(variant);
-  try {
-    while (queue.nextIndex < queue.files.length) {
-      const index = queue.nextIndex, file = queue.files[index];
-      let state = { label: `Preparing photo ${index + 1} of ${queue.total} · ${file.name}`, percent: (index / queue.total) * 100, detail: 'Getting this photo ready…' };
-      setVariantUploadProgress(variant, state);
-      try {
-        const config = await api('r2-upload-url', { fileName: file.name, contentType: file.type, size: file.size });
-        await uploadToR2WithProgress(config.uploadUrl, file, filePercent => {
-          state = { label: `Uploading photo ${index + 1} of ${queue.total} · ${file.name}`, percent: ((index + filePercent / 100) / queue.total) * 100, detail: `${filePercent}% of this photo uploaded` };
-          setVariantUploadProgress(variant, state);
-        });
-        variant.images.push(config.publicUrl);
-        variant.imageKeys.push(config.key);
-        queue.nextIndex += 1;
-        renderVariantEditor();
-        setVariantUploadProgress(variant, { label: `Photo ${queue.nextIndex} of ${queue.total} added`, percent: (queue.nextIndex / queue.total) * 100, detail: `${file.name} is ready.` });
-      } catch (error) {
-        setVariantUploadProgress(variant, { ...state, label: 'Photo upload failed', detail: error.message, error: true, remaining: queue.nextIndex < queue.total - 1 });
-        if (!silent) toast(error.message);
-        return false;
-      }
-    }
-    const total = queue.total;
-    productVariantUploadQueues.delete(variant);
-    setVariantUploadProgress(variant, null);
-    if (!silent) toast(`${total} ${total === 1 ? 'photo' : 'photos'} uploaded.`);
-    return true;
-  } finally {
-    uploadingVariants.delete(variant);
-  }
-}
-async function uploadFilesToVariant(index, files, options = {}) {
-  const variant = productDraftVariants[index];
-  if (!variant || !files.length) return false;
-  if (uploadingVariants.has(variant)) return toast('Please let the current photo uploads finish first.'), false;
-  if (productVariantUploadQueues.has(variant)) return toast('Retry the failed photo before adding more photos to this option.'), false;
-  try { validateProductPhotos(files); } catch (error) { toast(error.message); return false; }
-  productVariantUploadQueues.set(variant, { files: [...files], nextIndex: 0, total: files.length });
-  return runVariantUploadQueue(variant, options);
-}
-async function addColourOptionsFromFiles(files) {
-  if (!files.length) return;
-  try { validateProductPhotos(files); } catch (error) { toast(error.message); return; }
-  let added = 0, failed = 0;
-  for (const file of files) {
-    const baseSizes = productDraftVariants[0]?.sizes?.map(row => ({ size: row.size, stock: 0, reservedStock: 0 })) || [];
-    const variant = {
-      name: '', displayName: '', preserveInternalName: false, optionType: 'single', hex: '#171717',
-      storefront: productDraftVariants.length === 0, images: [], imageKeys: [], thumbnailIndex: 0, sizes: baseSizes
-    };
-    productDraftVariants.push(variant);
-    renderVariantEditor();
-    const index = productDraftVariants.indexOf(variant);
-    const ok = await uploadFilesToVariant(index, [file], { silent: true });
-    if (ok) added += 1; else failed += 1;
-  }
-  if (added) toast(`${added} colour ${added === 1 ? 'option' : 'options'} added. Name each colour and enter its stock.`);
-  if (failed) toast(`${failed} photo upload${failed === 1 ? '' : 's'} failed. Use Retry on the affected option.`);
-}
-function renderProductVideoEditor() {
-  const host = $('product-video-preview-grid');
-  if (!host) return;
-  host.innerHTML = productDraftVideos.map((video, index) => `<article class="product-video-preview"><video src="${safe(video.url)}" autoplay muted loop playsinline preload="metadata"></video><div><strong>${safe(video.name || `Product video ${index + 1}`)}</strong><button type="button" data-remove-product-video="${index}">Remove video</button></div></article>`).join('') || '<p class="product-video-empty">No product videos added. Photos alone are perfectly fine.</p>';
-}
-async function runProductVideoUploadQueue() {
-  const queue = productVideoUploadQueue;
-  if (!queue || productVideoUploading) return false;
-  productVideoUploading = true;
-  try {
-    while (queue.nextIndex < queue.files.length) {
-      const index = queue.nextIndex, file = queue.files[index];
-      let state = { label: `Preparing video ${index + 1} of ${queue.total} · ${file.name}`, percent: (index / queue.total) * 100, detail: 'Getting this video ready…' };
-      setProductVideoUploadProgress(state);
-      try {
-        const config = await api('r2-upload-url', { fileName: file.name, contentType: file.type, size: file.size, mediaKind: 'video' });
-        await uploadToR2WithProgress(config.uploadUrl, file, filePercent => {
-          state = { label: `Uploading video ${index + 1} of ${queue.total} · ${file.name}`, percent: ((index + filePercent / 100) / queue.total) * 100, detail: `${filePercent}% of this video uploaded` };
-          setProductVideoUploadProgress(state);
-        });
-        productDraftVideos.push({ url: config.publicUrl, key: config.key, name: file.name });
-        queue.nextIndex += 1;
-        renderProductVideoEditor();
-        setProductVideoUploadProgress({ label: `Video ${queue.nextIndex} of ${queue.total} added`, percent: (queue.nextIndex / queue.total) * 100, detail: `${file.name} is ready.` });
-      } catch (error) {
-        setProductVideoUploadProgress({ ...state, label: 'Video upload failed', detail: error.message, error: true, remaining: queue.nextIndex < queue.total - 1 });
-        toast(error.message);
-        return false;
-      }
-    }
-    const total = queue.total;
-    productVideoUploadQueue = null;
-    setProductVideoUploadProgress(null);
-    toast(`${total} ${total === 1 ? 'video' : 'videos'} uploaded.`);
-    return true;
-  } finally {
-    productVideoUploading = false;
-  }
-}
-async function uploadProductVideos(files) {
-  const allowed = new Set(['video/mp4','video/webm','video/quicktime','video/x-m4v']);
-  if (productVideoUploading) return toast('Please let the current video upload finish first.');
-  if (productVideoUploadQueue) return toast('Retry the failed video before adding more videos.');
-  for (const file of files) {
-    if (!allowed.has(file.type)) return toast(`${file.name}: use MP4, WebM or MOV.`);
-    if (file.size <= 0 || file.size > 100 * 1024 * 1024) return toast(`${file.name}: videos must be 100 MB or smaller.`);
-  }
-  if (!files.length) return;
-  productVideoUploadQueue = { files: [...files], nextIndex: 0, total: files.length };
-  return runProductVideoUploadQueue();
-}
-function bindProductVideoUpload() {
-  const zone = $('product-video-upload-zone'), input = $('product-video-files');
-  $('choose-product-videos')?.addEventListener('click', () => input?.click());
-  input?.addEventListener('change', async () => {
-    const files = [...(input.files || [])];
-    if (files.length) await uploadProductVideos(files);
-    input.value = '';
-  });
-  $('product-video-upload-status')?.addEventListener('click', event => {
-    if (event.target.closest('[data-retry-product-video]')) runProductVideoUploadQueue();
-  });
-  $('product-video-preview-grid')?.addEventListener('click', event => {
-    const button = event.target.closest('[data-remove-product-video]'); if (!button) return;
-    if (productVideoUploading) return toast('Please let the video upload finish before changing this list.');
-    const index = Number(button.dataset.removeProductVideo), [removed] = productDraftVideos.splice(index, 1);
-    if (removed?.key) removedImageKeys.push(removed.key);
-    renderProductVideoEditor();
-    const status = $('product-video-upload-status'); if (status) status.innerHTML = 'Video removed. Save the product to apply the change.';
-  });
-  zone?.addEventListener('dragover', event => { event.preventDefault(); zone.classList.add('is-dragging'); });
-  zone?.addEventListener('dragleave', () => zone.classList.remove('is-dragging'));
-  zone?.addEventListener('drop', async event => { event.preventDefault(); zone.classList.remove('is-dragging'); const files = [...(event.dataTransfer?.files || [])].filter(file => file.type.startsWith('video/')); if (files.length) await uploadProductVideos(files); });
-  zone?.addEventListener('paste', async event => { const files = [...(event.clipboardData?.items || [])].filter(item => item.kind === 'file').map(item => item.getAsFile()).filter(file => file?.type.startsWith('video/')); if (files.length) { event.preventDefault(); await uploadProductVideos(files); } });
-}
 
-function productModal(product = null) {
-  const isEdit = Boolean(product);
-  productDraftVariants = createDraftVariants(product);
-  productDraftVideos = Array.isArray(product?.videos) ? product.videos.map(video => typeof video === 'string' ? { url: video, key: '', name: 'Product video' } : ({ url: video.url || '', key: video.key || '', name: video.name || 'Product video' })).filter(video => video.url) : [];
-  productVariantUploadStates.clear(); productVariantUploadQueues.clear(); productVideoUploadState = null; productVideoUploadQueue = null; productVideoUploading = false;
-  if (!productDraftVideos.length && (product?.videoUrl || product?.video)) productDraftVideos.push({ url: product.videoUrl || product.video, key: '', name: 'Existing product video' });
-  removedImageKeys = [];
-  $('product-modal-content').innerHTML = `<p class="admin-kicker">${isEdit ? 'Product details' : 'Add to the collection'}</p><h2>${isEdit ? 'Manage product' : 'New product'}</h2><p class="product-editor-intro">Set the details, colour options, photographs and size-by-size stock. Product prices exclude delivery.</p>
-  <form class="admin-product-form product-editor-form" id="admin-product-form">
-    <section class="product-editor-section"><div class="product-editor-section-head"><div><span class="admin-kicker">The listing</span><h3>Product information</h3></div></div><div class="product-editor-grid">
-      <label class="full">Product name<input name="name" required maxlength="120" value="${safe(product?.name || '')}" placeholder="e.g. The Everyday Shirt"></label>
-      <label>Category<select name="category">${categories.map(c => `<option value="${safe(c)}" ${product?.category === c ? 'selected' : ''}>${safe(c)}</option>`).join('')}</select></label>
-      <label>Availability<select name="availability">${availabilityOptions.map(a => `<option value="${a.value}" ${product?.availability === a.value ? 'selected' : ''}>${a.label}</option>`).join('')}</select></label>
-      <label>Price (GH₵)<input name="price" type="number" min="0.01" step="0.01" required value="${safe(product?.price ?? '')}"></label>
-      <label>Previous price (GH₵)<input name="oldPrice" type="number" min="0" step="0.01" value="${safe(product?.oldPrice ?? '')}" placeholder="Optional sale price"></label>
-      <label>Bundle deal<select name="dealId"><option value="">No bundle deal</option>${dealOptions.map(deal => `<option value="${safe(deal.id)}" ${product?.dealId === deal.id ? 'selected' : ''}>${safe(deal.label)}</option>`).join('')}</select><small class="admin-muted-inline">Every product with the same deal can count towards one shared bundle.</small></label>
-      <label class="full">Description<textarea name="description" rows="4" required maxlength="3000" placeholder="Describe the fit, fabric and details…">${safe(product?.description || '')}</textarea></label>
-      <label>Existing video link <span class="admin-muted-inline">Optional legacy link</span><input name="videoUrl" type="url" value="" placeholder="Optional externally hosted video URL"></label>
-      <label>Low-stock alert at<input name="lowStockThreshold" type="number" min="0" step="1" value="${safe(product?.lowStockThreshold ?? 3)}"></label>
-    </div><div class="product-editor-flags"><label><input name="active" type="checkbox" ${product?.active === false ? '' : 'checked'}> Visible in the shop</label><label><input name="featured" type="checkbox" ${product?.featured ? 'checked' : ''}> Feature on homepage</label><label><input name="bestseller" type="checkbox" ${product?.bestseller ? 'checked' : ''}> Mark as bestseller</label><label><input name="wholesaleOnly" type="checkbox" ${product?.wholesaleOnly || String(product?.category || '').toLowerCase().startsWith('wholesale') ? 'checked' : ''}> Wholesale customers only</label><label class="out-of-stock-toggle"><input name="outOfStock" type="checkbox" ${product?.outOfStock || (product?.availability === 'ready' && Number(product?.stock || 0) - Number(product?.reservedStock || 0) <= 0) ? 'checked' : ''}> Mark as out of stock</label></div></section>
-    <section class="product-editor-section product-video-editor"><div class="product-editor-section-head"><div><span class="admin-kicker">Moving pictures</span><h3>Product videos</h3><p>Upload short product clips. They will appear with the product photographs on its page.</p></div></div><div class="product-video-upload-zone" id="product-video-upload-zone" tabindex="0"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Drop videos here</strong><span>or <button type="button" id="choose-product-videos">choose video files</button> · MP4, WebM or MOV · Up to 100 MB each</span><input id="product-video-files" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" multiple hidden></div><div class="product-video-preview-grid" id="product-video-preview-grid"></div><div class="product-video-upload-status" id="product-video-upload-status" aria-live="polite"></div></section>
-    <section class="product-editor-section product-options-builder"><div class="product-editor-section-head"><div><span class="admin-kicker">Product options</span><h3>Colours and stock</h3><p>Add the photo for each colour. Every option has its own sizes and quantities. For mixed colour packs, use Multicolour.</p></div></div>
-      <div class="variant-bulk-actions"><label class="variant-bulk-upload-button" for="bulk-colour-option-files"><i class="fa-solid fa-cloud-arrow-up"></i><span><strong>Upload several colour photos</strong><small>Choose one photo per colour. Each photo becomes its own option.</small></span></label><input type="file" id="bulk-colour-option-files" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple hidden><button type="button" class="admin-soft-button" id="add-product-multicolor"><i class="fa-solid fa-images"></i> Add multicolour option</button><button type="button" class="admin-soft-button" id="add-product-colour"><i class="fa-solid fa-plus"></i> Add one option</button></div>
-      <div class="variant-builder-help"><i class="fa-solid fa-circle-info"></i><p><strong>How it works:</strong> A single-colour option is one colour, such as Black or Pink. A multicolour option is one complete combination. Upload the photos customers should see, then set the available sizes and quantity for that option.</p></div>
-      <div id="product-variants-editor"></div></section>
-    <section class="product-editor-section product-editor-summary"><div><span class="admin-kicker">Before saving</span><h3>Storefront and stock</h3><p>Customers will see the first photo of the selected colour. Remaining photographs appear in that colour's product gallery. Quantities are tracked separately by size and colour.</p></div></section>
-    <button class="admin-primary-button product-editor-save" type="submit">${isEdit ? 'Save product' : 'Add product to shop'}</button>
-  </form>`;
-  renderVariantEditor();
-  renderProductVideoEditor();
-  bindProductVideoUpload();
-  $('add-product-colour').addEventListener('click', () => {
-    const baseSizes = productDraftVariants[0]?.sizes?.map(row => ({ size: row.size, stock: 0, reservedStock: 0 })) || [];
-    productDraftVariants.push({ name: '', displayName: '', preserveInternalName: false, optionType: 'single', hex: '#171717', storefront: productDraftVariants.length === 0, images: [], imageKeys: [], thumbnailIndex: 0, sizes: baseSizes });
-    renderVariantEditor();
-  });
-  $('add-product-multicolor').addEventListener('click', () => {
-    const baseSizes = productDraftVariants[0]?.sizes?.map(row => ({ size: row.size, stock: 0, reservedStock: 0 })) || [];
-    const multiCount = productDraftVariants.filter(v => v.optionType === 'multicolor').length + 1;
-    productDraftVariants.push({ name: `Multicolour ${multiCount}`, displayName: `Multicolour ${multiCount}`, preserveInternalName: false, optionType: 'multicolor', hex: '#b9a2ad', storefront: productDraftVariants.length === 0, images: [], imageKeys: [], thumbnailIndex: 0, sizes: baseSizes });
-    renderVariantEditor();
-  });
-  $('bulk-colour-option-files').addEventListener('change', async event => {
-    const files = [...(event.target.files || [])];
-    event.target.value = '';
-    if (files.length) await addColourOptionsFromFiles(files);
-  });
-  $('product-modal-backdrop').classList.add('active');
-  $('admin-product-form').addEventListener('submit', event => saveProduct(event, product));
-}
-function closeProductModal() { if (uploadingVariants.size || productVideoUploading) return toast('Please let uploads finish before closing this product.'); $('product-modal-backdrop').classList.remove('active'); productDraftVariants = []; productDraftVideos = []; removedImageKeys = []; productVariantUploadStates.clear(); productVariantUploadQueues.clear(); productVideoUploadState = null; productVideoUploadQueue = null; }
-async function deleteRemovedR2Images(savedProduct) {
-  const usedKeys = new Set();
-  products.filter(p => p.id !== savedProduct.id).forEach(p => { (p.variants || []).forEach(v => (v.imageKeys || []).forEach(key => { if (key) usedKeys.add(key); })); (p.videoKeys || []).forEach(key => { if (key) usedKeys.add(key); }); });
-  (savedProduct.variants || []).forEach(v => (v.imageKeys || []).forEach(key => { if (key) usedKeys.add(key); }));
-  (savedProduct.videoKeys || []).forEach(key => { if (key) usedKeys.add(key); });
-  const toDelete = [...new Set(removedImageKeys)].filter(key => key && !usedKeys.has(key));
-  for (const key of toDelete) await api('r2-delete-object', { key }).catch(error => console.warn('Could not remove old R2 image:', error.message));
-}
-async function saveProduct(event, existing) {
-  event.preventDefault();
-  if (uploadingVariants.size || productVideoUploading) return toast('Please wait for the current photo and video uploads to finish before saving.');
-  if (productVariantUploadQueues.size || productVideoUploadQueue) return toast('Retry or remove any failed photo or video uploads before saving.');
-  const form = event.currentTarget; const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Saving product…';
-  try {
+  function showApp(user) {
+    $('#loginView').hidden = true;
+    $('#appView').hidden = false;
+    const initials = String(user?.name || user?.email || 'H').split(/[\s@.]+/).filter(Boolean).slice(0,2).map((part) => part[0].toUpperCase()).join('') || 'H';
+    $('#adminInitials').textContent = initials;
+  }
+
+  async function checkSession() {
+    try {
+      const session = await api('/api/admin-auth');
+      if (!session.authenticated) { showLogin(); return false; }
+      showApp(session.user);
+      await refreshDashboard();
+      return true;
+    } catch (error) { showLogin(); return false; }
+  }
+
+  async function refreshDashboard() {
+    const data = await api('/api/admin-data');
+    state.products = data.products || [];
+    state.orders = data.orders || [];
+    state.customers = data.customers || [];
+    state.customOrders = data.customOrders || [];
+    state.socials = data.socials || {};
+    renderAll();
+  }
+
+  function setActiveTab(tab) {
+    $$('.admin-nav [data-tab]').forEach((button) => button.classList.toggle('is-active', button.dataset.tab === tab));
+    $$('.admin-view').forEach((view) => view.classList.toggle('is-active', view.dataset.view === tab));
+    const button = $(`.admin-nav [data-tab="${tab}"]`);
+    $('#pageHeading').textContent = button?.querySelector('span')?.textContent || 'Overview';
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+
+  function renderAll() {
+    $('#navOrdersCount').textContent = state.orders.filter((order) => !['Delivered','Cancelled'].includes(order.status)).length;
+    renderOverview();
+    renderOrders();
+    renderCustomOrders();
+    renderProducts();
+    renderCustomers();
+    renderSocials();
+  }
+
+  function renderOverview() {
+    const paid = state.orders.filter((order) => order.paymentStatus === 'paid');
+    const revenue = paid.reduce((sum, order) => sum + (Number(order.totalAmountCents) || 0), 0);
+    $('#statSales').textContent = money(revenue);
+    $('#statOrders').textContent = paid.length;
+    $('#statFulfilment').textContent = state.orders.filter((order) => ['Processing','Preparing order','Ready to ship','Shipped','Out for delivery'].includes(order.status)).length;
+    $('#statCustomers').textContent = state.customers.length;
+    $('#statOrdersNote').textContent = `${state.orders.length} orders recorded`;
+    $('#statSalesNote').textContent = 'Confirmed Stripe payments';
+
+    const now = new Date();
+    const months = [];
+    for (let i=5;i>=0;i-=1) {
+      const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+      const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+      const amount = paid.filter((order) => {
+        const orderDate = new Date(order.paidAt || order.createdAt || 0);
+        return !Number.isNaN(orderDate.getTime()) && orderDate.getFullYear() === d.getFullYear() && orderDate.getMonth() === d.getMonth();
+      }).reduce((sum, order) => sum + (Number(order.totalAmountCents) || 0), 0);
+      months.push({ label:d.toLocaleDateString(undefined,{month:'short'}), amount, key });
+    }
+    const max = Math.max(1,...months.map((month) => month.amount));
+    $('#salesChart').innerHTML = months.map((month) => `<div class="sales-month"><span class="sales-month-value">${month.amount ? escapeHtml(money(month.amount).replace('.00','')) : '—'}</span><div class="sales-month-track"><div class="sales-month-bar" style="height:${Math.max(month.amount ? 5 : 0, month.amount / max * 100)}%"></div></div><span class="sales-month-label">${month.label}</span></div>`).join('');
+
+    const pulse = [
+      ['Awaiting payment',state.orders.filter((o)=>o.status === 'Awaiting payment').length],
+      ['Being prepared',state.orders.filter((o)=>['Processing','Preparing order','Ready to ship'].includes(o.status)).length],
+      ['On the way',state.orders.filter((o)=>['Shipped','Out for delivery'].includes(o.status)).length],
+      ['Delivered',state.orders.filter((o)=>o.status === 'Delivered').length]
+    ];
+    $('#orderPulse').innerHTML = pulse.map(([label,count]) => `<div class="order-pulse-row"><span>${label}</span><strong>${count}</strong></div>`).join('');
+    const recent = [...state.orders].sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).slice(0,6);
+    $('#recentOrdersBody').innerHTML = recent.length ? recent.map(orderRow).join('') : '<tr><td colspan="7" class="admin-empty">No orders yet.</td></tr>';
+  }
+
+  function orderRow(order) {
+    return `<tr data-open-order="${escapeHtml(order.id)}"><td><span class="table-primary">${escapeHtml(order.orderNumber || '—')}</span><span class="table-secondary">${escapeHtml(order.paymentStatus || 'unpaid')}</span></td><td><span class="table-primary">${escapeHtml(order.customer?.name || 'Customer')}</span><span class="table-secondary">${escapeHtml(order.customer?.email || '')}</span></td><td>${escapeHtml(dateTime(order.createdAt))}</td><td>${(order.items || []).reduce((n,item)=>n+(Number(item.quantity)||1),0)} item(s)</td><td><span class="table-primary">${escapeHtml(money(order.totalAmountCents,order.currency||'USD'))}</span></td><td>${statusPill(order.status)}</td><td><button class="admin-open-row" type="button" data-open-order="${escapeHtml(order.id)}" aria-label="Open order"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></td></tr>`;
+  }
+
+  function renderOrders() {
+    const search = ($('#orderSearch')?.value || '').toLowerCase().trim();
+    const filter = $('#orderFilter')?.value || 'all';
+    const rows = [...state.orders].filter((order) => {
+      const target = `${order.orderNumber} ${order.customer?.name} ${order.customer?.email} ${order.customer?.phone}`.toLowerCase();
+      return (!search || target.includes(search)) && (filter === 'all' || order.status === filter);
+    }).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+    $('#ordersBody').innerHTML = rows.map(orderRow).join('');
+    $('#ordersEmpty').hidden = rows.length > 0;
+  }
+
+  function orderItemsMarkup(items = []) {
+    return items.map((item) => {
+      const image = item.image || 'images/logo.webp';
+      const options = Object.entries(item.options || {}).map(([key,value])=>`${key}: ${value}`).join(' · ');
+      return `<div class="admin-order-item"><img src="${escapeHtml(image)}" alt="${escapeHtml(item.name || 'Product')}" loading="lazy"><div><strong>${escapeHtml(item.name || 'Product')}</strong><p>${escapeHtml(options || 'Standard selection')}</p><p>Product ID: ${escapeHtml(item.productId || '—')}</p><p>Unit price: ${escapeHtml(money(item.unitPriceCents))} · Quantity: ${Number(item.quantity)||1}</p></div><b>${escapeHtml(money(item.lineTotalCents))}</b></div>`;
+    }).join('') || '<p class="admin-empty">No product lines were saved on this order.</p>';
+  }
+
+  function detailField(label, value, full = false) {
+    return `<div class="admin-detail-field ${full?'full':''}"><small>${escapeHtml(label)}</small><strong>${escapeHtml(value || '—')}</strong></div>`;
+  }
+
+  function openOrder(orderId) {
+    const order = state.orders.find((item) => item.id === orderId);
+    if (!order) return;
+    state.activeOrder = order;
+    $('#drawerOrderNumber').textContent = order.orderNumber || 'Order details';
+    const address = order.address || {};
+    const history = (order.statusHistory || []).slice().reverse().map((entry)=>`<div class="admin-history-entry"><div><strong>${escapeHtml(entry.status || 'Update')}</strong><br>${escapeHtml(dateTime(entry.at))}${entry.note ? `<br>${escapeHtml(entry.note)}` : ''}</div></div>`).join('');
+    $('#orderDrawerBody').innerHTML = `
+      <div class="admin-drawer-summary"><div><span>Order total</span><strong>${escapeHtml(money(order.totalAmountCents,order.currency||'USD'))}</strong></div><div><span>Payment</span><strong>${escapeHtml(order.paymentStatus || 'unpaid')}</strong></div><div><span>Current stage</span><strong>${escapeHtml(order.status || '—')}</strong></div></div>
+      <section class="admin-detail-section"><h3>Order timeline</h3><div class="admin-detail-grid">${detailField('Order number',order.orderNumber)}${detailField('Date and time placed',dateTime(order.createdAt))}${detailField('Payment received',dateTime(order.paidAt))}${detailField('Last status update',dateTime(order.statusUpdatedAt))}${detailField('Payment method',order.paymentMethod || 'Stripe Checkout')}${detailField('Card',order.cardDetails ? `${order.cardDetails.brand || 'Card'} ending ${order.cardDetails.last4 || '—'}` : 'Not available')}${detailField('Currency',(order.currency||'usd').toUpperCase())}</div></section>
+      <section class="admin-detail-section"><h3>Customer details</h3><div class="admin-detail-grid">${detailField('Full name',order.customer?.name)}${detailField('Email address',order.customer?.email)}${detailField('Phone number',order.customer?.phone)}${detailField('Customer record',order.customer?.email ? 'Saved in customer list' : 'Not linked')}</div></section>
+      <section class="admin-detail-section"><h3>Delivery address & preferences</h3><div class="admin-detail-grid">${detailField('Street address',[address.address1,address.address2].filter(Boolean).join(', '),true)}${detailField('City',address.city)}${detailField('State / region',address.state)}${detailField('Postal code',address.postalCode)}${detailField('Country',address.country)}${detailField('Shipping preference',address.shippingPreference)}${detailField('Delivery notes',address.deliveryNotes,true)}${detailField('Customer order notes',order.orderNotes,true)}</div></section>
+      <section class="admin-detail-section"><h3>Every item in this order</h3>${orderItemsMarkup(order.items)}</section>
+      <section class="admin-detail-section"><h3>Payment breakdown</h3><div class="admin-detail-grid">${detailField('Product subtotal',money(order.subtotalCents,order.currency||'USD'))}${detailField('Shipping',money(order.shippingAmountCents,order.currency||'USD'))}${detailField('Total',money(order.totalAmountCents,order.currency||'USD'))}${detailField('Stripe payment intent',order.stripePaymentIntentId)}${detailField('Stripe customer ID',order.stripeCustomerId)}${detailField('Stripe checkout session',order.stripeSessionId,true)}${detailField('Stripe billing name',order.stripeBillingDetails?.name)}${detailField('Stripe billing email',order.stripeBillingDetails?.email)}${detailField('Stripe billing phone',order.stripeBillingDetails?.phone)}${detailField('Stripe billing address',order.stripeBillingDetails?.address ? [order.stripeBillingDetails.address.line1,order.stripeBillingDetails.address.line2,order.stripeBillingDetails.address.city,order.stripeBillingDetails.address.state,order.stripeBillingDetails.address.postal_code,order.stripeBillingDetails.address.country].filter(Boolean).join(', ') : 'Not available',true)}</div></section>
+      <section class="admin-detail-section"><h3>Update order status</h3><form class="admin-status-editor" id="orderStatusForm"><label class="admin-field"><span>New status</span><select name="status">${statuses.map((status)=>`<option ${status===order.status?'selected':''}>${status}</option>`).join('')}</select></label><label class="admin-field"><span>Tracking number (optional)</span><input name="trackingNumber" value="${escapeHtml(order.trackingNumber || '')}" placeholder="Courier tracking reference"></label><button class="admin-primary-button" type="submit">Save status & email customer <i class="fa-solid fa-paper-plane"></i></button><p class="admin-detail-field full" style="margin:0;color:var(--admin-muted);font-size:9px">The customer receives an email when the status changes.</p></form></section>
+      <section class="admin-detail-section"><h3>Status history</h3><div class="admin-history-list">${history || '<span class="admin-detail-field">No status history recorded.</span>'}</div></section>`;
+    $('#orderStatusForm').addEventListener('submit', updateOrderStatus);
+    openDrawer();
+  }
+
+  async function updateOrderStatus(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const variants = productDraftVariants.map(variant => {
-      const displayName = String(variant.displayName || variant.name || '').trim();
-      const internalName = variant.preserveInternalName ? String(variant.name || '').trim() : displayName;
-      const photoRows = variant.images.map((url, index) => ({ url, key: variant.imageKeys[index] || '' }));
-      const mainPhoto = Math.max(0, Math.min(photoRows.length - 1, Number(variant.thumbnailIndex || 0)));
-      if (photoRows.length && mainPhoto > 0) photoRows.unshift(photoRows.splice(mainPhoto, 1)[0]);
-      return {
-        name: internalName,
-        displayName,
-        optionType: variant.optionType === 'multicolor' ? 'multicolor' : 'single',
-        hex: variant.hex || '#9c8b80',
-        storefront: Boolean(variant.storefront),
-        images: photoRows.map(row => row.url), imageKeys: photoRows.map(row => row.key), thumbnailIndex: 0,
-        sizes: variant.sizes.map(row => ({ size: String(row.size || '').trim(), stock: Math.max(0, Math.floor(Number(row.stock || 0))), reservedStock: Math.max(0, Number(row.reservedStock || 0)) }))
-      };
-    });
-    if (!name) throw new Error('Enter a product name.');
-    if (!variants.length) throw new Error('Add at least one colour or multicolour option.');
-    if (variants.some(v => !v.displayName)) throw new Error('Give every option a name customers will understand.');
-    if (new Set(variants.map(v => v.displayName.toLowerCase())).size !== variants.length) throw new Error('Each option needs a different name.');
-    if (variants.some(v => !v.images.length)) throw new Error('Upload at least one photo for every option.');
-    if (variants.some(v => !v.sizes.length)) throw new Error('Add at least one size and quantity to every option.');
-    if (variants.some(v => v.sizes.some(row => !row.size))) throw new Error('Choose a size for every stock row.');
-    if (variants.some(v => new Set(v.sizes.map(row => row.size.toLowerCase())).size !== v.sizes.length)) throw new Error('Each size can only appear once in an option.');
-    const storefrontVariant = variants.find(v => v.storefront) || variants[0];
-    variants.forEach((v, i) => v.storefront = v === storefrontVariant);
-    const orderedVariants = [storefrontVariant, ...variants.filter(v => v !== storefrontVariant)];
-    const stock = orderedVariants.reduce((total, v) => total + v.sizes.reduce((n, row) => n + row.stock, 0), 0);
-    const reservedStock = orderedVariants.reduce((total, v) => total + v.sizes.reduce((n, row) => n + row.reservedStock, 0), 0);
-    const allImages = orderedVariants.flatMap(v => v.images);
-    const imageKeys = orderedVariants.flatMap(v => v.imageKeys);
-    const availability = String(data.get('availability'));
-    const outOfStock = data.has('outOfStock') || (availability === 'ready' && stock <= 0);
-    const id = existing?.id || name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-5);
-    const product = {
-      id, name, category: String(data.get('category')), price: Number(data.get('price')), dealId: String(data.get('dealId') || ''), wholesaleOnly: data.has('wholesaleOnly') || String(data.get('category') || '').toLowerCase().startsWith('wholesale'),
-      oldPrice: data.get('oldPrice') ? Number(data.get('oldPrice')) : null, availability,
-      stock, reservedStock, outOfStock, variants,
-      sizes: [...new Set(variants.flatMap(v => v.sizes.map(row => row.size)))], colours: variants.map(v => v.displayName),
-      images: allImages, imageKeys, description: String(data.get('description') || '').trim(),
-      videoUrl: String(data.get('videoUrl') || '').trim() || productDraftVideos[0]?.url || '', videos: productDraftVideos.map(video => ({ ...video })), videoKeys: productDraftVideos.map(video => video.key || '').filter(Boolean), delivery: existing?.delivery || '',
-      lowStockThreshold: Number(data.get('lowStockThreshold') || 3), active: data.has('active'),
-      featured: data.has('featured'), bestseller: data.has('bestseller'), updatedAt: fs.serverTimestamp()
-    };
-    if (!Number.isFinite(product.price) || product.price <= 0) throw new Error('Enter a valid product price.');
-    if (!product.images.length) throw new Error('Upload at least one product photo.');
-    if (!existing) product.createdAt = fs.serverTimestamp();
-    // Read the latest inventory inside a Firestore transaction. A checkout may reserve stock
-    // while this editor is open, so never overwrite fresh reservations with stale form values.
-    let savedProduct = product;
-    await fs.runTransaction(db, async transaction => {
-      const ref = fs.doc(db, 'products', id);
-      const latestSnap = await transaction.get(ref);
-      const latest = latestSnap.exists() ? latestSnap.data() : null;
-      const nextVariants = variants.map(variant => ({
-        ...variant,
-        sizes: variant.sizes.map(row => ({ ...row }))
-      }));
-      const latestVariants = Array.isArray(latest?.variants) && latest.variants.length
-        ? latest.variants
-        : (latest && Number(latest.reservedStock || 0) > 0 ? [{
-            name: nextVariants[0]?.name,
-            sizes: [{ size: nextVariants[0]?.sizes?.[0]?.size || latest.sizes?.[0] || 'One size', reservedStock: Number(latest.reservedStock || 0) }]
-          }] : []);
-
-      for (const oldVariant of latestVariants) {
-        const nextVariant = nextVariants.find(row => row.name.toLowerCase() === String(oldVariant.name || '').trim().toLowerCase());
-        for (const oldSize of oldVariant.sizes || []) {
-          const reserved = Math.max(0, Number(typeof oldSize === 'string' ? 0 : oldSize.reservedStock || 0));
-          if (!reserved) continue;
-          if (!nextVariant) throw new Error(`Cannot remove or rename ${oldVariant.name} while ${reserved} unit(s) are reserved in checkout.`);
-          const sizeName = typeof oldSize === 'string' ? oldSize : oldSize.size;
-          const nextSize = nextVariant.sizes.find(row => row.size.toLowerCase() === String(sizeName).toLowerCase());
-          if (!nextSize) throw new Error(`Cannot remove or rename size ${sizeName} in ${oldVariant.name} while ${reserved} unit(s) are reserved in checkout.`);
-          if (Number(nextSize.stock || 0) < reserved) throw new Error(`${oldVariant.name} / ${sizeName} has ${reserved} unit(s) reserved in checkout. Keep at least that quantity in stock.`);
-          nextSize.reservedStock = reserved;
-        }
-      }
-
-      const nextStock = nextVariants.reduce((total, variant) => total + variant.sizes.reduce((sum, row) => sum + Math.max(0, Number(row.stock || 0)), 0), 0);
-      const nextReserved = nextVariants.reduce((total, variant) => total + variant.sizes.reduce((sum, row) => sum + Math.max(0, Number(row.reservedStock || 0)), 0), 0);
-      if (nextStock < nextReserved) throw new Error(`There are ${nextReserved} units reserved in open checkouts. Stock cannot be reduced below this quantity.`);
-      const finalOutOfStock = availability === 'ready' && (data.has('outOfStock') || nextVariants.every(variant => variant.sizes.every(row => Number(row.stock || 0) - Number(row.reservedStock || 0) <= 0)));
-      const finalProduct = { ...product, variants: nextVariants, stock: nextStock, reservedStock: nextReserved, outOfStock: finalOutOfStock, stockStatus: finalOutOfStock ? 'out-of-stock' : 'available' };
-      transaction.set(ref, finalProduct, { merge: true });
-      savedProduct = { id, ...finalProduct };
-    });
-    await deleteRemovedR2Images(savedProduct);
-    try { localStorage.removeItem('shopsey_catalog_cache_v5'); } catch {}
-    closeProductModal(); await refreshAll(); toast('Product saved. Colour, size and stock options are up to date.');
-  } catch (error) { toast(error.message || 'The product could not be saved.'); }
-  finally { btn.disabled = false; btn.textContent = existing ? 'Save product' : 'Add product to shop'; }
-}
-async function hideProduct(id) {
-  const p=products.find(x=>x.id===id);if(!p)return;
-  const restore=p.active===false;
-  if(!confirm(restore?`Restore ${p.name} to the shop?`:`Remove ${p.name} from the shop?`))return;
-  await fs.setDoc(fs.doc(db,'products',id),{active:restore,updatedAt:fs.serverTimestamp()},{merge:true});try{localStorage.removeItem('shopsey_catalog_cache_v5');}catch{}await refreshAll();toast(restore?'Product restored.':'Product hidden from the shop.');
-}
-async function saveDiscount(event){
-  event.preventDefault();const data=new FormData(event.currentTarget);const code=String(data.get('code')).trim().toUpperCase().replace(/\s+/g,'');const value=Number(data.get('value'));
-  if(!/^[A-Z0-9_-]{3,24}$/.test(code))return toast('Use 3–24 letters, numbers, hyphens or underscores.');
-  if(value<=0)return toast('Enter a discount value greater than zero.');
-  const offer={code,type:String(data.get('type')),value,minSpend:Number(data.get('minSpend')||0),maxUses:Number(data.get('maxUses')||0),uses:0,expiresAt:String(data.get('expiresAt')||''),active:data.has('active'),updatedAt:fs.serverTimestamp()};
-  await fs.setDoc(fs.doc(db,'discounts',code),offer,{merge:true});event.currentTarget.reset();await refreshAll();toast('Discount code saved.');
-}
-async function toggleDiscount(id){const offer=discounts.find(d=>d.id===id);if(!offer)return;await fs.setDoc(fs.doc(db,'discounts',id),{active:offer.active===false,updatedAt:fs.serverTimestamp()},{merge:true});await refreshAll();toast('Discount code updated.');}
-async function deleteDiscount(id){if(!confirm(`Delete discount code ${id}?`))return;await fs.deleteDoc(fs.doc(db,'discounts',id));await refreshAll();toast('Discount code deleted.');}
-function safeSiteImageSource(value) {
-  const source = String(value || '').trim();
-  if (!source || source.length > 2000 || /[\r\n<>"`]/.test(source)) return '';
-  if (/^https:\/\//i.test(source)) return source;
-  if (/^\/(?!\/)[A-Za-z0-9_./-]+(?:\?[A-Za-z0-9_=&%-]*)?$/.test(source) && !source.includes('..')) return source;
-  if (/^images\/[A-Za-z0-9_./-]+$/.test(source) && !source.includes('..')) return source;
-  return '';
-}
-function siteImageDefault(key) { return window.SHOPSEY_IMAGE_DEFAULTS?.[key] || window.SHOPSEY_IMAGES?.[key] || ''; }
-function renderSiteImageManager() {
-  const host = $('site-image-library');
-  if (!host) return;
-  host.innerHTML = siteImageGroups.map((group, index) => `<details class="site-image-group"${index === 1 ? ' open' : ''}><summary class="site-image-group-heading"><div><span>IMAGE GROUP ${String(index + 1).padStart(2,'0')}</span><h2>${safe(group.title)}</h2><p>${safe(group.description)}</p></div><small>${group.assets.length} ${group.assets.length === 1 ? 'image' : 'images'} <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></small></summary><div class="site-image-grid">${group.assets.map(([key,label,help]) => {
-    const current = safeSiteImageSource(siteImageOverrides[key]) || siteImageDefault(key);
-    const preview = safe(current || '');
-    return `<article class="site-image-card" data-site-image-card="${safe(key)}"><div class="site-image-preview">${preview ? `<img src="${preview}" alt="${safe(label)} preview" loading="lazy">` : `<span class="site-image-empty"><i class="fa-regular fa-image"></i> No image set</span>`}<span class="site-image-preview-label">${safe(label)}</span></div><div class="site-image-card-content"><div class="site-image-title"><h3>${safe(label)}</h3><button type="button" class="site-image-reset" data-site-image-reset="${safe(key)}">Use original</button></div>${help ? `<p>${safe(help)}</p>` : ''}<label class="site-image-url-label">Image address<input type="text" inputmode="url" data-site-image-url="${safe(key)}" value="${safe(current)}" placeholder="Paste an https:// image address"></label><div class="site-image-actions"><button type="button" class="admin-soft-button" data-site-image-choose="${safe(key)}"><i class="fa-solid fa-arrow-up-from-bracket"></i> Upload photo</button><input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" data-site-image-file="${safe(key)}" hidden><span class="site-image-upload-note">JPG, PNG, WebP or AVIF · up to 12 MB</span></div></div></article>`;
-  }).join('')}</div></details>`).join('');
-}
-function updateSiteImagePreview(key, source) {
-  const card = document.querySelector(`[data-site-image-card="${CSS.escape(key)}"]`);
-  if (!card) return;
-  const preview = card.querySelector('.site-image-preview');
-  const safeSource = safeSiteImageSource(source);
-  const label = card.querySelector('h3')?.textContent || 'Image';
-  preview.querySelector('img')?.remove();
-  preview.querySelector('.site-image-empty')?.remove();
-  if (safeSource) {
-    const img = document.createElement('img'); img.src = safeSource; img.alt = `${label} preview`; img.loading = 'lazy';
-    preview.prepend(img);
-  } else {
-    const empty = document.createElement('span'); empty.className = 'site-image-empty'; empty.innerHTML = '<i class="fa-regular fa-image"></i> No image set'; preview.prepend(empty);
-  }
-}
-async function uploadSiteImage(file, key) {
-  if (!file) return;
-  if (!/^image\/(jpeg|png|webp|avif|gif)$/.test(file.type)) throw new Error('Choose a JPG, PNG, WebP, AVIF or GIF image.');
-  if (file.size <= 0 || file.size > 12 * 1024 * 1024) throw new Error('Images must be no larger than 12 MB.');
-  const config = await api('r2-upload-url', { fileName:file.name, contentType:file.type, size:file.size, mediaKind:'site-image' });
-  const uploaded = await fetch(config.uploadUrl, { method:'PUT', headers:config.uploadHeaders || {'Content-Type':file.type}, body:file });
-  if (!uploaded.ok) throw new Error('The image could not be uploaded. Check your Cloudflare R2 settings and try again.');
-  const input = document.querySelector(`[data-site-image-url="${CSS.escape(key)}"]`);
-  if (input) input.value = config.publicUrl;
-  siteImageKeys[key] = config.key;
-  updateSiteImagePreview(key, config.publicUrl);
-  toast('Photo uploaded. Save image changes to publish it.');
-}
-async function saveSiteImages(event) {
-  event.preventDefault();
-  const button = $('save-site-images');
-  const inputs = [...document.querySelectorAll('[data-site-image-url]')];
-  const assets = {};
-  for (const input of inputs) {
-    const key = input.dataset.siteImageUrl;
-    const value = String(input.value || '').trim();
-    if (!value) continue;
-    const safeValue = safeSiteImageSource(value);
-    if (!safeValue) { input.focus(); throw new Error(`Enter a valid https image address for ${input.closest('.site-image-card')?.querySelector('h3')?.textContent || key}.`); }
-    const defaultValue = siteImageDefault(key);
-    if (safeValue !== defaultValue) assets[key] = safeValue;
-  }
-  const oldKeys = { ...siteImageOriginalKeys };
-  button.disabled = true; button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving photos…';
-  try {
-    await fs.setDoc(fs.doc(db,'settings','siteImages'), { assets, assetKeys:siteImageKeys, updatedAt:fs.serverTimestamp() }, { merge:true });
-    siteImageOverrides = assets;
-    siteImageOriginalKeys = { ...siteImageKeys };
-    window.SHOPSEY_IMAGES = { ...(window.SHOPSEY_IMAGE_DEFAULTS || {}), ...assets };
-    window.SHOPSEY_APPLY_IMAGES?.(document);
-    for (const [key, oldKey] of Object.entries(oldKeys)) {
-      const nextKey = siteImageKeys[key];
-      if (oldKey && oldKey !== nextKey && String(oldKey).startsWith('site/images/')) {
-        try { await api('r2-delete-object',{key:oldKey}); } catch (error) { console.warn('[SHOP SEY] Old site image could not be removed:',error); }
-      }
-    }
-    toast('Your website photos have been updated.');
-  } finally {
-    button.disabled = false; button.innerHTML = '<i class="fa-regular fa-floppy-disk"></i> Save image changes';
-  }
-}
-function bindSiteImageManager() {
-  const host = $('site-image-library');
-  if (!host || host.dataset.bound === 'true') return;
-  host.dataset.bound = 'true';
-  host.addEventListener('click', event => {
-    const choose = event.target.closest('[data-site-image-choose]');
-    const reset = event.target.closest('[data-site-image-reset]');
-    if (choose) host.querySelector(`[data-site-image-file="${CSS.escape(choose.dataset.siteImageChoose)}"]`)?.click();
-    if (reset) {
-      const key = reset.dataset.siteImageReset;
-      const input = host.querySelector(`[data-site-image-url="${CSS.escape(key)}"]`);
-      if (input) input.value = siteImageDefault(key);
-      delete siteImageKeys[key];
-      updateSiteImagePreview(key, siteImageDefault(key));
-      toast('Original photo selected. Save image changes to apply it.');
-    }
-  });
-  host.addEventListener('input', event => {
-    const input = event.target.closest('[data-site-image-url]');
-    if (!input) return;
-    const key = input.dataset.siteImageUrl;
-    delete siteImageKeys[key];
-    updateSiteImagePreview(key, input.value);
-  });
-  host.addEventListener('change', async event => {
-    const input = event.target.closest('[data-site-image-file]');
-    if (!input || !input.files?.[0]) return;
-    const card = input.closest('.site-image-card');
-    const choose = card?.querySelector('[data-site-image-choose]');
-    if (choose) { choose.disabled = true; choose.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading…'; }
-    try { await uploadSiteImage(input.files[0], input.dataset.siteImageFile); }
-    catch (error) { toast(error.message || 'The image could not be uploaded.'); }
-    finally { if (choose) { choose.disabled = false; choose.innerHTML = '<i class="fa-solid fa-arrow-up-from-bracket"></i> Upload photo'; } input.value = ''; }
-  });
-  $('site-images-form')?.addEventListener('submit', event => saveSiteImages(event).catch(error => toast(error.message || 'Your image changes could not be saved.')));
-}
-
-async function loadSettings() {
-  const [delivery,store,siteImages]=await Promise.all([fs.getDoc(fs.doc(db,'settings','delivery')),fs.getDoc(fs.doc(db,'settings','store')),fs.getDoc(fs.doc(db,'settings','siteImages'))]);
-  if(delivery.exists())Object.entries(delivery.data()).forEach(([key,value])=>{const input=$('delivery-settings-form').elements.namedItem(key);if(input)input.value=value??'';});
-  if(store.exists())Object.entries(store.data()).forEach(([key,value])=>{const input=$('store-settings-form').elements.namedItem(key);if(input)input.value=value??'';});
-  if(siteImages.exists()){const settings=siteImages.data();siteImageOverrides=settings.assets&&typeof settings.assets==='object'?settings.assets:{};siteImageKeys=settings.assetKeys&&typeof settings.assetKeys==='object'?settings.assetKeys:{};siteImageOriginalKeys={...siteImageKeys};}else{siteImageOverrides={};siteImageKeys={};siteImageOriginalKeys={};}
-  renderSiteImageManager();
-  $('admin-account-form').elements.namedItem('email').value = currentUser?.email || '';
-  const notificationSnap = await fs.getDoc(fs.doc(db,'settings','notifications'));
-  if(notificationSnap.exists())Object.entries(notificationSnap.data()).forEach(([key,value])=>{const input=$('admin-notification-settings-form').elements.namedItem(key);if(input){if(input.type==='checkbox')input.checked=Boolean(value);else input.value=value??'';}});
-}
-async function saveSettings(form,docId){
-  const data=Object.fromEntries(new FormData(form).entries());
-  Object.keys(data).forEach(key=>{if(['dispatchFee','outsideAccraFee','busFee'].includes(key))data[key]=data[key]===''?null:Number(data[key]);});
-  await fs.setDoc(fs.doc(db,'settings',docId),{...data,updatedAt:fs.serverTimestamp()},{merge:true});toast('Store settings saved.');
-}
-
-function openEmailComposer(mode='custom', ids=[]) {
-  emailComposeMode=mode; emailComposeIds=[...ids];
-  const input=$('admin-email-form').elements.namedItem('customEmails');
-  input.value=''; input.required=mode==='custom'; input.placeholder=mode==='custom'?'name@example.com, another@example.com':'Optional extra email addresses';
-  const labels={messages:`${ids.length} selected customer message${ids.length===1?'':'s'}`,subscribers:`${ids.length} selected subscriber${ids.length===1?'':'s'}`,allSubscribers:'All subscribed customers',custom:'Enter one or more email addresses'};
-  $('admin-email-recipient-summary').textContent=labels[mode]||'Email recipients';
-  $('admin-email-feedback').textContent=''; $('admin-email-form').elements.namedItem('subject').value=''; $('admin-email-form').elements.namedItem('message').value='';
-  $('admin-email-modal').classList.add('active'); document.body.classList.add('admin-modal-open');
-}
-function closeEmailComposer(){ $('admin-email-modal').classList.remove('active'); document.body.classList.remove('admin-modal-open'); }
-async function sendAdminEmail(event){
-  event.preventDefault(); const form=event.currentTarget; const button=form.querySelector('button[type="submit"]'); const data=new FormData(form); button.disabled=true; button.textContent='Sending…'; $('admin-email-feedback').textContent='';
-  try {
-    const result=await api('admin-send-email',{mode:emailComposeMode,ids:emailComposeIds,emails:String(data.get('customEmails')||''),subject:data.get('subject'),message:data.get('message')});
-    $('admin-email-feedback').textContent=`Sent to ${result.sent} recipient${result.sent===1?'':'s'}${result.failed?`; ${result.failed} failed`:''}.`;
-    toast(`Email sent to ${result.sent} recipient${result.sent===1?'':'s'}.`);
-    if(!result.failed) setTimeout(closeEmailComposer,900);
-  } catch(error){ $('admin-email-feedback').textContent=error.message; toast(error.message); }
-  finally{button.disabled=false;button.textContent='Send email';}
-}
-async function saveAdminProfile(event){
-  event.preventDefault(); const form=event.currentTarget; const data=new FormData(form); const email=String(data.get('email')||'').trim(); const password=String(data.get('password')||''); const confirm=String(data.get('confirmPassword')||'');
-  if(password&&password!==confirm)return toast('The new passwords do not match.');
-  const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Updating…';
-  try{const result=await api('admin-profile-update',{email,password});if(result.requiresReauth){await authSdk.signOut(auth);currentUser=null;showLogin();showLoginError('Your password has been updated. Sign in again with your new password.');return;}await firebase.authSdk.reload(currentUser);currentUser=firebase.auth.currentUser||currentUser;$('admin-account-label').textContent=currentUser.email||result.email;$('admin-account-form').elements.namedItem('email').value=currentUser.email||result.email;$('admin-account-form').elements.namedItem('password').value='';$('admin-account-form').elements.namedItem('confirmPassword').value='';toast('Administrator email address updated.');}
-  catch(error){toast(error.message);}finally{button.disabled=false;button.textContent='Update sign-in details';}
-}
-async function saveNotificationSettings(event){
-  event.preventDefault(); const form=event.currentTarget; const data=Object.fromEntries(new FormData(form).entries());
-  data.lowStockAlerts=form.elements.namedItem('lowStockAlerts').checked; data.newOrderAlerts=form.elements.namedItem('newOrderAlerts').checked;
-  try{await fs.setDoc(fs.doc(db,'settings','notifications'),{...data,updatedAt:fs.serverTimestamp()},{merge:true});toast('Email notification settings saved.');}catch(error){toast(error.message);}
-}
-async function deleteReview(id){if(!confirm('Delete this review permanently?'))return;try{await fs.deleteDoc(fs.doc(db,'reviews',id));closeOrder();await refreshAll();toast('Review deleted.');}catch(error){toast(error.message);}}
-function toggleMobileSidebar(force){const sidebar=document.querySelector('.admin-sidebar');const backdrop=$('admin-sidebar-backdrop');const toggle=$('admin-sidebar-toggle');const open=typeof force==='boolean'?force:!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);backdrop.classList.toggle('active',open);toggle?.classList.toggle('is-open',open);toggle?.setAttribute('aria-expanded',String(open));toggle?.setAttribute('aria-label',open?'Close dashboard navigation':'Open dashboard navigation');toggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<span></span><span></span><span></span>'; }
-
-function bind() {
-  bindSiteImageManager();
-  const categoryFilter = $('product-category-filter');
-  if (categoryFilter) categoryFilter.innerHTML = `<option value="all">All categories</option>${categories.map(category => `<option value="${safe(category)}">${safe(category)}</option>`).join('')}`;
-  $('admin-login-form').addEventListener('submit',async e=>{e.preventDefault();showLoginError('');$('admin-login-submit').disabled=true;$('admin-login-submit').textContent='Signing in…';try{await signIn($('admin-email').value.trim(),$('admin-password').value);}catch(error){showLoginError(error.message);}finally{$('admin-login-submit').disabled=false;$('admin-login-submit').textContent='Sign in';}});
-  $('admin-signout').addEventListener('click',async()=>{if(auth)await authSdk.signOut(auth);currentUser=null;$('admin-account-label').textContent='Not signed in';showLogin();});
-  $('admin-nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab);});
-  document.querySelectorAll('[data-go-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.goTab)));
-  $('refresh-data').addEventListener('click',refreshAll);
-  ['order-search','order-status-filter'].forEach(id=>$(id).addEventListener('input',renderOrders));
-  ['transaction-search','transaction-filter'].forEach(id=>$(id).addEventListener('input',renderTransactions));
-  ['product-search','product-category-filter','product-visibility-filter'].forEach(id=>$(id).addEventListener('input',renderProducts));
-  $('customer-search').addEventListener('input',renderCustomers);
-  $('customers-table').addEventListener('click', async event => {
-    const button = event.target.closest('[data-toggle-wholesale]');
-    if (!button) return;
-    event.stopImmediatePropagation();
-    const uid = button.dataset.toggleWholesale;
-    const nextRole = button.dataset.currentRole === 'wholesale' ? 'customer' : 'wholesale';
+    const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
-    try { await fs.setDoc(fs.doc(db, 'customers', uid), { role: nextRole, updatedAt: fs.serverTimestamp() }, { merge: true }); await refreshAll(); toast(nextRole === 'wholesale' ? 'Wholesale access enabled.' : 'Wholesale access removed.'); }
-    catch (error) { toast(error.message); button.disabled = false; }
-  });
-  $('orders-table').addEventListener('change',e=>{const c=e.target.closest('.order-check');if(!c)return;c.checked?selectedOrders.add(c.value):selectedOrders.delete(c.value);renderOrders();});
-  $('orders-table').addEventListener('click',e=>{const b=e.target.closest('[data-open-order]');if(b)openOrder(b.dataset.openOrder);});
-  $('overview-orders').addEventListener('click',e=>{const b=e.target.closest('[data-open-order]');if(b){setTab('orders');openOrder(b.dataset.openOrder);}});
-  ['orders-table','overview-orders','transactions-table','customers-table','discounts-table','messages-table','subscribers-table','reviews-table'].forEach(bindRecordRows);
-  $('order-drawer-content').addEventListener('click',e=>{
-    const related=e.target.closest('[data-open-related-order]');
-    const reply=e.target.closest('[data-reply-message]');
-    const emailSubscriber=e.target.closest('[data-email-subscriber]');
-    if(related)openOrder(related.dataset.openRelatedOrder);
-    if(reply)openEmailComposer('messages',[reply.dataset.replyMessage]);
-    if(emailSubscriber){openEmailComposer('custom',[]);$('admin-email-form').elements.namedItem('customEmails').value=emailSubscriber.dataset.emailSubscriber;}
-  });
-  $('bulk-order-status').addEventListener('change',renderOrders);$('bulk-update-orders').addEventListener('click',bulkUpdateOrders);
-  $('export-orders').addEventListener('click',exportOrders);$('export-transactions').addEventListener('click',exportTransactions);$('export-subscribers').addEventListener('click',exportSubscribers);
-  $('add-product').addEventListener('click',()=>productModal());$('products-table').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-product]');const hide=e.target.closest('[data-hide-product]');if(hide){e.stopPropagation();hideProduct(hide.dataset.hideProduct);return;}const row=e.target.closest('[data-product-row]');if(row)productModal(products.find(p=>p.id===(edit?.dataset.editProduct||row.dataset.productRow)));});$('products-table').addEventListener('keydown',e=>{const row=e.target.closest('[data-product-row]');if(row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();productModal(products.find(p=>p.id===row.dataset.productRow));}});
-  $('close-product-modal').addEventListener('click',closeProductModal);$('product-modal-backdrop').addEventListener('click',e=>{if(e.target.id==='product-modal-backdrop')closeProductModal();});
-  $('close-order-drawer').addEventListener('click',closeOrder);$('order-drawer-backdrop').addEventListener('click',closeOrder);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrder();closeProductModal();}});
-  $('discount-form').addEventListener('submit',saveDiscount);$('discounts-table').addEventListener('click',e=>{const t=e.target.closest('[data-toggle-discount]'),d=e.target.closest('[data-delete-discount]');if(t)toggleDiscount(t.dataset.toggleDiscount);if(d)deleteDiscount(d.dataset.deleteDiscount);});
-  $('order-drawer-content').addEventListener('click',e=>{const t=e.target.closest('[data-toggle-discount]'),d=e.target.closest('[data-delete-discount]');if(t)toggleDiscount(t.dataset.toggleDiscount);if(d)deleteDiscount(d.dataset.deleteDiscount);});
-  $('delivery-settings-form').addEventListener('submit',e=>{e.preventDefault();saveSettings(e.currentTarget,'delivery').catch(err=>toast(err.message));});
-  $('store-settings-form').addEventListener('submit',e=>{e.preventDefault();saveSettings(e.currentTarget,'store').catch(err=>toast(err.message));});
-  $('admin-sidebar-toggle').addEventListener('click',()=>toggleMobileSidebar()); $('admin-sidebar-backdrop').addEventListener('click',()=>toggleMobileSidebar(false));
-  $('admin-nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTimeout(()=>toggleMobileSidebar(false),0);});
-  $('messages-table').addEventListener('change',e=>{const c=e.target.closest('.message-check');if(!c)return;c.checked?selectedMessages.add(c.value):selectedMessages.delete(c.value);renderMessages();});
-  $('messages-table').addEventListener('click',e=>{const b=e.target.closest('[data-email-message]');if(b)openEmailComposer('messages',[b.dataset.emailMessage]);});
-  $('clear-message-selection').addEventListener('click',()=>{selectedMessages.clear();renderMessages();});
-  $('email-selected-messages').addEventListener('click',()=>openEmailComposer('messages',[...selectedMessages]));
-  $('subscribers-table').addEventListener('change',e=>{const c=e.target.closest('.subscriber-check');if(!c)return;c.checked?selectedSubscribers.add(c.value):selectedSubscribers.delete(c.value);renderSubscribers();});
-  $('clear-subscriber-selection').addEventListener('click',()=>{selectedSubscribers.clear();renderSubscribers();});
-  $('email-selected-subscribers').addEventListener('click',()=>openEmailComposer('subscribers',[...selectedSubscribers]));
-  $('email-all-subscribers').addEventListener('click',()=>openEmailComposer('allSubscribers',[]));
-  $('compose-customer-email').addEventListener('click',()=>openEmailComposer('custom',[]));
-  $('admin-email-form').addEventListener('submit',sendAdminEmail); $('close-admin-email').addEventListener('click',closeEmailComposer);
-  $('admin-email-modal').addEventListener('click',e=>{if(e.target.id==='admin-email-modal')closeEmailComposer();});
-  $('admin-account-form').addEventListener('submit',saveAdminProfile); $('admin-notification-settings-form').addEventListener('submit',saveNotificationSettings);
-  $('reviews-table').addEventListener('click',e=>{const del=e.target.closest('[data-review-delete]');if(del){e.stopPropagation();deleteReview(del.dataset.reviewDelete);}});
-  $('order-drawer-content').addEventListener('click',e=>{const del=e.target.closest('[data-review-delete]');if(del)deleteReview(del.dataset.reviewDelete);});
-  $('email-selected-messages').disabled=true;
-}
-
-bind();
-if (!firebase?.db) {
-  showLoginError('Firebase public configuration could not be loaded. Add your Firebase web app values and Firebase Admin service account to Netlify, then redeploy.');
-  $('admin-login-submit').disabled=true;
-} else {
-  let activatingUid = '';
-  let authRun = 0;
-  firebase.authSdk.onAuthStateChanged(firebase.auth, async user => {
-    const run = ++authRun;
-    if (!user) { currentUser = null; activatingUid = ''; showLogin(); return; }
-    if (activatingUid === user.uid && !$('admin-app').hidden) return;
-    activatingUid = user.uid;
-    auth = firebase.auth; db = firebase.db; fs = firebase.firestore; authSdk = firebase.authSdk;
-
-    let adminSnap;
     try {
-      adminSnap = await fs.getDoc(fs.doc(db, 'admins', user.uid));
-    } catch (authError) {
-      if (run !== authRun) return;
-      // Do not falsely sign the user out when the authorization check is temporarily unavailable.
-      showLogin();
-      showLoginError(`We could not verify administrator access. Check your connection and try again. ${authError.message || ''}`.trim());
-      return;
-    }
-    if (run !== authRun) return;
-    if (!adminSnap.exists() || adminSnap.data().active === false || adminSnap.data().role !== 'admin') {
-      currentUser = null;
-      await authSdk.signOut(auth).catch(() => {});
-      showLogin();
-      showLoginError('This account is not authorised to manage SHOP SEY.');
-      return;
-    }
+      const result = await api('/api/admin-orders', { method:'PATCH', body:JSON.stringify({ orderId:state.activeOrder.id, status:data.get('status'), trackingNumber:data.get('trackingNumber') }) });
+      const index = state.orders.findIndex((order)=>order.id===state.activeOrder.id);
+      if (index >= 0) state.orders[index] = { ...state.orders[index], ...result.order };
+      state.activeOrder = state.orders[index];
+      renderAll();
+      openOrder(state.activeOrder.id);
+      toast(result.emailSent === false ? 'Status saved, but the customer email could not be sent. Check Resend settings and function logs.' : result.emailSent === true ? 'Status saved and customer email sent.' : 'Order details saved.');
+    } catch (error) { toast(error.message); }
+    finally { button.disabled = false; }
+  }
 
-    // Authorization is complete. Switch to the real dashboard immediately.
-    currentUser = user;
-    showApp();
-    const requestedTab = location.hash.replace('#', '');
-    try {
-      setTab(requestedTab && document.getElementById(`view-${requestedTab}`) ? requestedTab : 'overview');
-    } catch (tabError) {
-      console.warn('[SHOP SEY admin] Could not restore the requested tab:', tabError);
-      setTab('overview');
-    }
+  function openDrawer() {
+    $('#drawerScrim').classList.add('is-open');
+    $('#orderDrawer').classList.add('is-open');
+    $('#orderDrawer').setAttribute('aria-hidden','false');
+  }
+  function closeDrawer() {
+    $('#drawerScrim').classList.remove('is-open');
+    $('#orderDrawer').classList.remove('is-open');
+    $('#orderDrawer').setAttribute('aria-hidden','true');
+  }
 
-    const [seedResult, settingsResult] = await Promise.allSettled([seedInitialData(), loadSettings()]);
-    if (run !== authRun) return;
-    if (seedResult.status === 'rejected') console.warn('[SHOP SEY admin] Initial catalogue setup skipped:', seedResult.reason);
-    if (settingsResult.status === 'rejected') console.warn('[SHOP SEY admin] Store settings could not be loaded:', settingsResult.reason);
+  function renderCustomOrders() {
+    const search = ($('#customSearch')?.value || '').toLowerCase().trim();
+    const requests = state.customOrders.filter((request)=>`${request.requestNumber} ${request.customer?.name} ${request.customer?.email}`.toLowerCase().includes(search));
+    $('#customOrdersGrid').innerHTML = requests.map((request)=>{
+      const firstImage = request.images?.[0] || 'images/logo.webp';
+      const summary = [request.productType,request.texture,request.length,request.colour].filter(Boolean).join(' · ') || 'Details to discuss';
+      return `<article class="admin-custom-card" data-open-custom="${escapeHtml(request.id)}"><img src="${escapeHtml(firstImage)}" alt="Custom request reference"><div class="admin-custom-card-copy"><small>${escapeHtml(request.requestNumber || 'CUSTOM REQUEST')} · ${escapeHtml(dateOnly(request.createdAt))}</small><strong>${escapeHtml(request.customer?.name || 'Customer')}</strong><span>${escapeHtml(summary)}</span><span>${escapeHtml(request.customer?.email || '')}</span></div></article>`;
+    }).join('');
+    $('#customEmpty').hidden = requests.length > 0;
+  }
+
+  function openCustomOrder(id) {
+    const request = state.customOrders.find((item)=>item.id===id);
+    if (!request) return;
+    $('#drawerOrderNumber').textContent = request.requestNumber || 'Custom request';
+    const fields = [
+      ['What they are looking for',request.productType],['Texture',request.texture],['Length',request.length],['Colour',request.colour],['Lace size',request.lace],['Density',request.density],['Hair type',request.hairType],['Quantity',request.quantity],['Budget',request.budget],['Needed by',request.neededBy],['Preferred contact',request.contactPreference],['Extra details',request.details]
+    ];
+    const photos = (request.images || []).map((url)=>`<a href="${escapeHtml(url)}" target="_blank" rel="noopener"><img src="${escapeHtml(url)}" alt="Customer reference photo" style="width:100%;max-height:240px;object-fit:cover"></a>`).join('');
+    const cartItems = (request.cartItems || []).map((item)=>`<div class="admin-order-item"><img src="${escapeHtml(item.image || 'images/logo.webp')}" alt="${escapeHtml(item.title || 'Product')}"><div><strong>${escapeHtml(item.title || item.id || 'Product')}</strong><p>${escapeHtml(Object.entries(item.options || {}).map(([key,value])=>`${key}: ${value}`).join(' · ') || 'Standard selection')}</p><p>Quantity: ${Number(item.quantity)||1}</p></div></div>`).join('');
+    $('#orderDrawerBody').innerHTML = `
+      <div class="admin-drawer-summary"><div><span>Request received</span><strong>${escapeHtml(dateOnly(request.createdAt))}</strong></div><div><span>Status</span><strong>${escapeHtml(request.status || 'New request')}</strong></div><div><span>Quantity</span><strong>${Number(request.quantity)||1}</strong></div></div>
+      <section class="admin-detail-section"><h3>Customer details</h3><div class="admin-detail-grid">${detailField('Name',request.customer?.name)}${detailField('Email',request.customer?.email)}${detailField('Phone / WhatsApp',request.customer?.phone)}${detailField('Preferred contact',request.contactPreference)}</div></section>
+      <section class="admin-detail-section"><h3>What the customer asked for</h3><div class="admin-detail-grid">${fields.map(([label,value])=>detailField(label,value,true)).join('')}</div></section>
+      <section class="admin-detail-section"><h3>Items already in their bag</h3>${cartItems || '<p class="admin-empty">No shop items were attached to this request.</p>'}</section>
+      <section class="admin-detail-section"><h3>Reference photos (${(request.images||[]).length})</h3><div class="admin-detail-grid">${photos || '<span class="admin-detail-field">No reference photos were added.</span>'}</div></section>
+      <section class="admin-detail-section"><h3>Request received</h3>${detailField('Date and time',dateTime(request.createdAt))}${detailField('Request number',request.requestNumber)}</section>`;
+    openDrawer();
+  }
+
+  function renderProducts() {
+    const search = ($('#productSearch')?.value || '').toLowerCase().trim();
+    const products = state.products.filter((product)=>`${product.name} ${product.category} ${product.id}`.toLowerCase().includes(search));
+    $('#productCountLabel').textContent = `${state.products.length} product${state.products.length===1?'':'s'}`;
+    $('#productsGrid').innerHTML = products.map((product)=>`<article class="admin-product-card" data-edit-product="${escapeHtml(product.id)}">${product.isActive===false?'<span class="admin-product-inactive">Hidden</span>':''}<span class="admin-product-card-price">${escapeHtml(money(Math.round((Number(product.price)||0)*100)))}</span><img src="${escapeHtml(primaryImage(product))}" alt="${escapeHtml(product.name)}" loading="lazy"><div class="admin-product-card-copy"><small>${escapeHtml(product.category || 'Product')}</small><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.meta || product.subtitle || 'Edit product details')}</p></div></article>`).join('');
+  }
+
+  function renderCustomers() {
+    const search = ($('#customerSearch')?.value || '').toLowerCase().trim();
+    const customers = state.customers.filter((customer)=>`${customer.name} ${customer.email} ${customer.phone}`.toLowerCase().includes(search));
+    $('#customerCountLabel').textContent = `${state.customers.length} customer${state.customers.length===1?'':'s'}`;
+    $('#customersBody').innerHTML = customers.map((customer)=>{
+      const orderCount = state.orders.filter((order)=>String(order.customer?.email||'').toLowerCase()===String(customer.email||'').toLowerCase()).length;
+      return `<tr><td><span class="table-primary">${escapeHtml(customer.name || 'Customer')}</span><span class="table-secondary">${escapeHtml(customer.email)}</span></td><td>${escapeHtml(customer.phone || '—')}</td><td>${orderCount}</td><td>${customer.marketingOptIn === true ? '<span class="admin-consent-pill">Opted in</span>' : '<span class="table-secondary">Not opted in</span>'}</td><td>${escapeHtml(dateOnly(customer.lastSeenAt || customer.lastOrderAt))}</td></tr>`;
+    }).join('') || '<tr><td colspan="5" class="admin-empty">No customers match that search.</td></tr>';
+    $('#emailCustomer').innerHTML = state.customers.filter((customer)=>customer.marketingOptIn === true).map((customer)=>`<option value="${escapeHtml(customer.email)}">${escapeHtml(customer.name || customer.email)} — ${escapeHtml(customer.email)}</option>`).join('') || '<option value="">No opted-in customers yet</option>'; 
+    updateEmailAudienceNote();
+  }
+
+  function renderSocials() {
+    $('#socialInstagram').value = state.socials.instagram || '';
+    $('#socialSnapchat').value = state.socials.snapchat || '';
+    $('#socialTiktok').value = state.socials.tiktok || '';
+    $('#socialWhatsapp').value = state.socials.whatsapp || '';
+  }
+
+  function updateEmailAudienceNote() {
+    const audience = $('#emailAudience').value;
+    const optedInCount = state.customers.filter((customer)=>customer.marketingOptIn === true).length;
+    const note = audience === 'delivered' ? 'Only opted-in customers with a delivered order will receive this message.'
+      : audience === 'status' ? 'Only opted-in customers with an order in the selected stage will receive this message.'
+      : audience === 'single' ? 'Choose one customer who has opted in to updates.'
+      : `Your message will go to ${optedInCount} opted-in customer${optedInCount===1?'':'s'}. Order-related emails are unaffected.`;
+    $('#emailAudienceNote').textContent = note;
+    $('#stageAudienceField').hidden = audience !== 'status';
+    $('#singleAudienceField').hidden = audience !== 'single';
+  }
+
+  function openProductModal() {
+    $('#productModalBackdrop').classList.add('is-open');
+    $('#productModal').classList.add('is-open');
+    $('#productModal').setAttribute('aria-hidden','false');
+    document.body.classList.add('admin-modal-open');
+  }
+  function closeProductModal() {
+    $('#productModalBackdrop').classList.remove('is-open');
+    $('#productModal').classList.remove('is-open');
+    $('#productModal').setAttribute('aria-hidden','true');
+    document.body.classList.remove('admin-modal-open');
+  }
+
+  function emptyProduct() {
+    return { id:'', name:'', category:'Wigs', categories:['wigs'], price:0, priceLabel:'', badge:'', meta:'', subtitle:'', description:'', what:'', hairOnly:'', care:'', images:[], options:[], specifications:{}, isActive:true };
+  }
+
+  function openProductEditor(product) {
+    state.editingProduct = JSON.parse(JSON.stringify(product || emptyProduct()));
+    const p = state.editingProduct;
+    $('#productModalTitle').textContent = product ? `Edit ${product.name}` : 'Add a product';
+    $('#productOriginalId').value = product?.id || '';
+    $('#productName').value = p.name || '';
+    $('#productId').value = p.id || '';
+    $('#productCategory').value = p.category || '';
+    $('#productCategories').value = (p.categories || []).join(', ');
+    $('#productPrice').value = Number(p.price || 0);
+    $('#productPriceLabel').value = p.priceLabel || '';
+    $('#productBadge').value = p.badge || '';
+    $('#productMeta').value = p.meta || '';
+    $('#productSubtitle').value = p.subtitle || '';
+    $('#productDescription').value = p.description || '';
+    $('#productWhat').value = p.what || '';
+    $('#productHairOnly').value = p.hairOnly || '';
+    $('#productCare').value = p.care || '';
+    $('#productActive').checked = p.isActive !== false;
+    $('#deleteProductButton').hidden = !product;
+    renderSpecRows(p.specifications || {});
+    renderOptionRows(p.options || []);
+    renderProductImages();
+    openProductModal();
+  }
+
+  function renderSpecRows(specifications) {
+    const container = $('#specRows');
+    container.innerHTML = Object.entries(specifications || {}).map(([key,value])=>specRowMarkup(key,value)).join('');
+  }
+  function specRowMarkup(key = '', value = '') {
+    return `<div class="admin-dynamic-row"><input aria-label="Specification name" placeholder="e.g. Length" value="${escapeHtml(key)}" data-spec-key><input aria-label="Specification value" placeholder="e.g. 26 inch" value="${escapeHtml(value)}" data-spec-value><button type="button" class="admin-remove-row" data-remove-row aria-label="Remove detail"><i class="fa-solid fa-xmark"></i></button></div>`;
+  }
+  function renderOptionRows(options) {
+    $('#optionRows').innerHTML = (options || []).map((option,index)=>optionRowMarkup(option,index)).join('');
+  }
+  function optionRowMarkup(option = {}, index = 0) {
+    return `<div class="admin-option-row" data-option-row><div class="admin-option-row-head"><strong>Option group ${index+1}</strong><button type="button" class="admin-remove-row" data-remove-row aria-label="Remove option group"><i class="fa-solid fa-xmark"></i></button></div><div class="admin-option-fields"><label class="admin-field"><span>Option name</span><input data-option-label value="${escapeHtml(option.label || '')}" placeholder="Length"></label><label class="admin-field"><span>Helper text</span><input data-option-hint value="${escapeHtml(option.hint || '')}" placeholder="Choose your length"></label><label class="admin-field"><span>Selected by default</span><input data-option-selected value="${escapeHtml(option.selected || '')}" placeholder="24 inch"></label><label class="admin-field option-values-field"><span>Choices (separate with commas)</span><input data-option-values value="${escapeHtml((option.values || []).join(', '))}" placeholder="16 inch, 18 inch, 20 inch"></label></div></div>`;
+  }
+
+  function renderProductImages() {
+    const images = state.editingProduct?.images || [];
+    $('#productImageGrid').innerHTML = images.map((image,index)=>{
+      const url = typeof image === 'string' ? image : image.url;
+      const alt = typeof image === 'string' ? state.editingProduct.name : image.alt || state.editingProduct.name;
+      const isVideo = /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url || '');
+      const media = isVideo ? `<video src="${escapeHtml(url)}" muted autoplay loop playsinline></video>` : `<img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}">`;
+      return `<div class="admin-image-tile">${media}<span class="admin-image-index">${index===0?'COVER':`PHOTO ${index+1}`}</span><button type="button" data-remove-image="${index}" aria-label="Remove media"><i class="fa-solid fa-xmark"></i></button>${index>0?`<button type="button" class="admin-image-cover" data-make-cover="${index}">Make cover</button>`:''}</div>`;
+    }).join('') || '<div class="admin-empty">No media yet. Upload images or paste a URL.</div>';
+  }
+
+  function readEditorProduct() {
+    const originalId = $('#productOriginalId').value;
+    const name = $('#productName').value.trim();
+    const id = $('#productId').value.trim().toLowerCase().replace(/\s+/g,'-');
+    const specifications = {};
+    $$('#specRows [data-spec-key]').forEach((keyInput)=>{
+      const key = keyInput.value.trim();
+      const value = keyInput.parentElement.querySelector('[data-spec-value]').value.trim();
+      if (key && value) specifications[key] = value;
+    });
+    const options = $$('#optionRows [data-option-row]').map((row)=>({
+      label:row.querySelector('[data-option-label]').value.trim(),
+      hint:row.querySelector('[data-option-hint]').value.trim(),
+      selected:row.querySelector('[data-option-selected]').value.trim(),
+      values:row.querySelector('[data-option-values]').value.split(',').map((value)=>value.trim()).filter(Boolean)
+    })).filter((option)=>option.label && option.values.length);
+    return {
+      ...state.editingProduct,
+      id,name,
+      category:$('#productCategory').value.trim() || 'Wigs',
+      categories:$('#productCategories').value.split(',').map((value)=>value.trim().toLowerCase()).filter(Boolean),
+      price:Number($('#productPrice').value),
+      priceLabel:$('#productPriceLabel').value.trim() || `From $${$('#productPrice').value}`,
+      badge:$('#productBadge').value.trim(),meta:$('#productMeta').value.trim(),subtitle:$('#productSubtitle').value.trim(),
+      description:$('#productDescription').value.trim(),what:$('#productWhat').value.trim(),hairOnly:$('#productHairOnly').value.trim(),care:$('#productCare').value.trim(),
+      specifications,options,images:state.editingProduct.images || [],isActive:$('#productActive').checked,
+      ...(originalId ? { originalId } : {})
+    };
+  }
+
+  async function uploadProductMedia(files) {
+    const fileList = [...files].slice(0,12);
+    for (const file of fileList) {
+      if (file.size > 40 * 1024 * 1024) { toast(`${file.name} is larger than 40 MB.`); continue; }
+      const signature = await api('/api/cloudinary-signature',{ method:'POST', body:JSON.stringify({purpose:'product'}) });
+      const form = new FormData();
+      form.append('file',file);form.append('api_key',signature.apiKey);form.append('timestamp',signature.timestamp);form.append('folder',signature.folder);form.append('signature',signature.signature);
+      const upload = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(signature.cloudName)}/auto/upload`,{method:'POST',body:form});
+      const uploaded = await upload.json();
+      if (!upload.ok || !uploaded.secure_url) throw new Error(uploaded.error?.message || `Could not upload ${file.name}.`);
+      state.editingProduct.images.push({ url:uploaded.secure_url, alt:state.editingProduct.name || file.name, publicId:uploaded.public_id, resourceType:uploaded.resource_type });
+      renderProductImages();
+    }
+  }
+
+  async function saveProduct(event) {
+    event.preventDefault();
+    const product = readEditorProduct();
+    if (!product.name || !product.id || !Number.isFinite(product.price) || product.price < 0) { toast('Add a name, valid product ID and price first.'); return; }
+    const button = $('#saveProductButton');button.disabled = true;
     try {
-      await refreshAll();
-    } catch (dashboardError) {
-      // Keep the authorized dashboard on screen. A Refresh action can be used after rules or
-      // connectivity are corrected; the sign-in screen is never shown for a data-load failure.
-      console.error('[SHOP SEY admin] Dashboard data could not be rendered:', dashboardError);
-      toast(`You're signed in. The dashboard needs a refresh: ${dashboardError.message || 'Some data could not load.'}`);
-    }
-    if (seedResult.status === 'rejected' || settingsResult.status === 'rejected') {
-      toast('Dashboard opened. Some store settings or initial catalogue data could not be loaded.');
-    }
-  });
-}
+      const originalId = product.originalId;
+      if (originalId && originalId !== product.id && state.products.some((item)=>item.id === product.id)) {
+        throw new Error('That product ID is already in use. Choose a different ID.');
+      }
+      delete product.originalId;
+      await api('/api/admin-products',{method:'POST',body:JSON.stringify({product})});
+      if (originalId && originalId !== product.id) await api(`/api/admin-products?id=${encodeURIComponent(originalId)}`,{method:'DELETE'});
+      closeProductModal();await refreshDashboard();toast('Product saved to the live catalogue.');
+    } catch (error) { toast(error.message); }
+    finally { button.disabled = false; }
+  }
+
+  async function deleteProduct() {
+    const id = $('#productOriginalId').value;
+    if (!id || !window.confirm('Remove this product from the shop? Existing orders will remain saved.')) return;
+    try { await api(`/api/admin-products?id=${encodeURIComponent(id)}`,{method:'DELETE'});closeProductModal();await refreshDashboard();toast('Product removed from the shop.'); }
+    catch (error) { toast(error.message); }
+  }
+
+  async function sendBroadcast(event) {
+    event.preventDefault();
+    const audience = $('#emailAudience').value;
+    const button = $('#sendEmailButton');
+    const payload = { audience, subject:$('#emailSubject').value.trim(), body:$('#emailBody').value.trim() };
+    if (audience === 'status') payload.status = $('#emailStage').value;
+    if (audience === 'single') payload.email = $('#emailCustomer').value;
+    button.disabled = true;button.textContent = 'Sending…';
+    try {
+      const result = await api('/api/admin-email',{method:'POST',body:JSON.stringify(payload)});
+      toast(`Email sent to ${result.sent} customer${result.sent===1?'':'s'}${result.failed?`; ${result.failed} failed`:''}.`);
+      if (!result.failed) { $('#emailSubject').value='';$('#emailBody').value=''; }
+    } catch (error) { toast(error.message); }
+    finally { button.disabled=false;button.innerHTML='Send email <i class="fa-solid fa-paper-plane"></i>'; }
+  }
+
+  async function saveSocials(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const socials = Object.fromEntries(['instagram','snapchat','tiktok','whatsapp'].map((key)=>[key,String(form.get(key)||'').trim()]));
+    const button = event.currentTarget.querySelector('button[type="submit"]');button.disabled=true;
+    try { await api('/api/admin-settings',{method:'PUT',body:JSON.stringify(socials)});state.socials=socials;toast('Social links saved. The website footer is updated.'); }
+    catch (error) { toast(error.message); }
+    finally { button.disabled=false; }
+  }
+
+  function bindEvents() {
+    $('#loginForm').addEventListener('submit',async(event)=>{
+      event.preventDefault();const data=new FormData(event.currentTarget);const button=event.currentTarget.querySelector('button');button.disabled=true;$('#loginError').hidden=true;
+      try { const result=await api('/api/admin-auth',{method:'POST',body:JSON.stringify({email:data.get('email'),password:data.get('password')})});showApp(result.user);await refreshDashboard(); }
+      catch(error){$('#loginError').textContent=error.message;$('#loginError').hidden=false;}
+      finally{button.disabled=false;}
+    });
+    $('#logoutButton').addEventListener('click',async()=>{try{await api('/api/admin-auth',{method:'DELETE'});}catch(_){}showLogin();});
+    $$('.admin-nav [data-tab]').forEach((button)=>button.addEventListener('click',()=>setActiveTab(button.dataset.tab)));
+    $$('[data-jump]').forEach((button)=>button.addEventListener('click',()=>setActiveTab(button.dataset.jump)));
+    $('#refreshDashboard').addEventListener('click',()=>refreshDashboard().then(()=>toast('Dashboard refreshed.')).catch((error)=>toast(error.message)));
+    $('#orderSearch').addEventListener('input',renderOrders);$('#orderFilter').addEventListener('change',renderOrders);
+    $('#customSearch').addEventListener('input',renderCustomOrders);$('#productSearch').addEventListener('input',renderProducts);$('#customerSearch').addEventListener('input',renderCustomers);
+    $('#ordersBody').addEventListener('click',(event)=>{const row=event.target.closest('[data-open-order]');if(row)openOrder(row.dataset.openOrder);});
+    $('#recentOrdersBody').addEventListener('click',(event)=>{const row=event.target.closest('[data-open-order]');if(row)openOrder(row.dataset.openOrder);});
+    $('#customOrdersGrid').addEventListener('click',(event)=>{const card=event.target.closest('[data-open-custom]');if(card)openCustomOrder(card.dataset.openCustom);});
+    $('#productsGrid').addEventListener('click',(event)=>{const card=event.target.closest('[data-edit-product]');if(card){const product=state.products.find((item)=>item.id===card.dataset.editProduct);if(product)openProductEditor(product);}});
+    $('#drawerScrim').addEventListener('click',closeDrawer);$$('[data-close-drawer]').forEach((button)=>button.addEventListener('click',closeDrawer));
+    $('#addProductButton').addEventListener('click',()=>openProductEditor(null));$('#closeProductModal').addEventListener('click',closeProductModal);$('#cancelProductEdit').addEventListener('click',closeProductModal);$('#productModalBackdrop').addEventListener('click',closeProductModal);
+    $('#productForm').addEventListener('submit',saveProduct);$('#deleteProductButton').addEventListener('click',deleteProduct);
+    $('#addSpecButton').addEventListener('click',()=>$('#specRows').insertAdjacentHTML('beforeend',specRowMarkup()));
+    $('#addOptionButton').addEventListener('click',()=>$('#optionRows').insertAdjacentHTML('beforeend',optionRowMarkup({},$$('#optionRows [data-option-row]').length)));
+    $('#specRows').addEventListener('click',removeDynamicRow);$('#optionRows').addEventListener('click',removeDynamicRow);
+    $('#productName').addEventListener('input',()=>{if(!$('#productOriginalId').value){$('#productId').value=$('#productName').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}});
+    $('#productImageGrid').addEventListener('click',(event)=>{
+      const remove=event.target.closest('[data-remove-image]');const cover=event.target.closest('[data-make-cover]');
+      if(remove){state.editingProduct.images.splice(Number(remove.dataset.removeImage),1);renderProductImages();}
+      if(cover){const index=Number(cover.dataset.makeCover);const [image]=state.editingProduct.images.splice(index,1);state.editingProduct.images.unshift(image);renderProductImages();}
+    });
+    $('#productImageUpload').addEventListener('change',async(event)=>{const files=event.target.files;if(!files.length)return;const input=event.target;input.disabled=true;try{await uploadProductMedia(files);}catch(error){toast(error.message);}finally{input.disabled=false;input.value='';}});
+    $('#addImageUrl').addEventListener('click',()=>{const url=$('#productImageUrl').value.trim();if(!/^https?:\/\//i.test(url)){toast('Enter a full https image or video URL.');return;}state.editingProduct.images.push({url,alt:state.editingProduct.name});$('#productImageUrl').value='';renderProductImages();});
+    $('#emailAudience').addEventListener('change',updateEmailAudienceNote);$('#broadcastForm').addEventListener('submit',sendBroadcast);$('#socialForm').addEventListener('submit',saveSocials);
+    document.addEventListener('keydown',(event)=>{if(event.key==='Escape'){closeDrawer();closeProductModal();}});
+  }
+
+  function removeDynamicRow(event) {
+    const button=event.target.closest('[data-remove-row]');if(button)button.closest('.admin-dynamic-row,.admin-option-row')?.remove();
+  }
+
+  bindEvents();
+  checkSession().catch((error)=>{console.error(error);showLogin();});
+})();

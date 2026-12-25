@@ -1,4 +1,4 @@
-/* House of Hair product media and gallery links. Keep these paths in sync with the images folder. */
+/* House of Hair product media. Upload all matching files directly into /images/ using these exact names. */
 window.HOH_IMAGES = {
   "hero": "images/hero.webp",
   "homepageDetails": "images/loose-deep-wave-wig.jpg",
@@ -11,18 +11,19 @@ window.HOH_IMAGES = {
   "products": {
     "bodywaveUnit": "images/a1.jpg",
     "straightLook": "images/b1.jpg",
+    "chestnutStraightWig": "images/c1.jpg",
     "deepCurlyWig": "images/d1.jpg",
+    "looseDeepWig": "images/e1.jpg",
     "blondeWig": "images/f1.jpg",
+    "looseWaveUnit": "images/g1.jpg",
     "italianCurly": "images/h1.jpg",
     "bodywaveBundles": "images/i1.jpg",
+    "looseDeepBundles": "images/j1.jpg",
     "kinkyCurly": "images/m1.jpg",
     "auburnBodywaveWig": "images/n1.jpg",
     "looseWaveBundles": "images/o.mp4",
     "afroKinkyWig": "images/p.mp4",
-    "ombreBrownStraightUnit": "images/c1.jpg",
-    "pineappleWaveWig": "images/e1.jpg",
-    "bodyWaveFrontalAlt": "images/g1.jpg",
-    "bohoBundles": "images/j1.jpg"
+    "deepWaveBundles": "images/q.mp4"
   },
   "productGalleries": {
     "bodywave-frontal-unit": {
@@ -76,8 +77,8 @@ window.HOH_IMAGES = {
         "images/f2.jpg",
         "images/f3.jpg",
         "images/f4.jpg",
-        "images/f5.jpg"
-      ]
+        "images/f5.jpg",
+        ]
     },
     "loose-wave-frontal-unit": {
       "main": "images/g1.jpg",
@@ -86,14 +87,14 @@ window.HOH_IMAGES = {
         "images/g3.jpg",
         "images/g4.mp4",
         "images/g5.mp4",
-        "images/g6.mp4"
+        "images/g6.mp4",
+        "images/g7.mp4"
       ]
     },
     "italian-curly-bundles": {
       "main": "images/h1.jpg",
       "thumbnails": [
-        "images/h2.jpg",
-        "images/q.mp4"
+        "images/h2.jpg"
       ]
     },
     "bodywave-bundles": {
@@ -132,6 +133,10 @@ window.HOH_IMAGES = {
     "afro-kinky-wig": {
       "main": "images/p.mp4",
       "thumbnails": []
+    },
+    "deep-wave-bundles": {
+      "main": "images/q.mp4",
+      "thumbnails": []
     }
   },
   "videos": {
@@ -141,11 +146,25 @@ window.HOH_IMAGES = {
     "straightSewInLook": [
       "images/b8.mp4"
     ],
+    "chestnutStraightWig": [
+      "images/c2.mp4"
+    ],
     "deepCurlyWig": [
       "images/d3.mp4",
       "images/d4.mp4"
     ],
-    "blondeOmbreWig": [],
+    "looseDeepWaveWig": [
+      "images/e6.mp4",
+      "images/e7.mp4"
+    ],
+    "blondeOmbreWig": [
+    ],
+    "looseWaveFrontalUnit": [
+      "images/g4.mp4",
+      "images/g5.mp4",
+      "images/g6.mp4",
+      "images/g7.mp4"
+    ],
     "bodywaveBundles": [
       "images/i3.mp4",
       "images/i4.mp4"
@@ -162,19 +181,7 @@ window.HOH_IMAGES = {
     "afroKinkyWig": [
       "images/p.mp4"
     ],
-    "ombreBrownStraightUnit": [
-      "images/c2.mp4"
-    ],
-    "pineappleWaveWig": [
-      "images/e6.mp4",
-      "images/e7.mp4"
-    ],
-    "bodyWaveFrontalUnitAlt": [
-      "images/g4.mp4",
-      "images/g5.mp4",
-      "images/g6.mp4"
-    ],
-    "italianCurlyBundles": [
+    "deepWaveBundles": [
       "images/q.mp4"
     ]
   },
@@ -203,7 +210,7 @@ window.HOH_IMAGES = {
       "images/f2.jpg",
       "images/f3.jpg",
       "images/f4.jpg",
-      "images/f5.jpg"
+      "images/f5.jpg",
     ],
     "looseWave": "images/g1.jpg",
     "looseWaveGallery": [
@@ -212,7 +219,8 @@ window.HOH_IMAGES = {
       "images/g3.jpg",
       "images/g4.mp4",
       "images/g5.mp4",
-      "images/g6.mp4"
+      "images/g6.mp4",
+      "images/g7.mp4"
     ]
   },
   "gallery": {
@@ -221,297 +229,260 @@ window.HOH_IMAGES = {
         "source": "a1.jpg",
         "file": "images/a1.jpg",
         "category": "client",
-        "title": "Long Body Wave Frontal Unit",
-        "alt": "Long Body Wave Frontal Unit product photo.",
-        "productId": "bodywave-frontal-unit"
+        "title": "Bodywave frontal unit",
+        "alt": "Bodywave frontal unit product photo."
       },
       {
         "source": "a2.jpg",
         "file": "images/a2.jpg",
         "category": "client",
-        "title": "Long Body Wave Frontal Unit",
-        "alt": "Long Body Wave Frontal Unit product photo.",
-        "productId": "bodywave-frontal-unit"
+        "title": "Bodywave frontal unit",
+        "alt": "Bodywave frontal unit product photo."
       },
       {
         "source": "a3.jpg",
         "file": "images/a3.jpg",
         "category": "client",
-        "title": "Long Body Wave Frontal Unit",
-        "alt": "Long Body Wave Frontal Unit product photo.",
-        "productId": "bodywave-frontal-unit"
+        "title": "Bodywave frontal unit",
+        "alt": "Bodywave frontal unit product photo."
       },
       {
         "source": "b1.jpg",
         "file": "images/b1.jpg",
         "category": "client",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In product photo.",
-        "productId": "straight-sew-in-look"
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
       },
       {
         "source": "b2.jpg",
         "file": "images/b2.jpg",
         "category": "client",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In product photo.",
-        "productId": "straight-sew-in-look"
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
       },
       {
         "source": "b3.jpg",
         "file": "images/b3.jpg",
         "category": "client",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In product photo.",
-        "productId": "straight-sew-in-look"
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
       },
       {
         "source": "b4.jpg",
         "file": "images/b4.jpg",
         "category": "client",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In product photo.",
-        "productId": "straight-sew-in-look"
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
       },
       {
         "source": "b5.jpg",
         "file": "images/b5.jpg",
         "category": "client",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In product photo.",
-        "productId": "straight-sew-in-look"
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
       },
       {
         "source": "b6.jpg",
         "file": "images/b6.jpg",
         "category": "client",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In product photo.",
-        "productId": "straight-sew-in-look"
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
       },
       {
         "source": "b7.jpg",
         "file": "images/b7.jpg",
         "category": "client",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In product photo.",
-        "productId": "straight-sew-in-look"
+        "title": "Straight sew-in look",
+        "alt": "Straight sew-in look product photo."
       },
       {
         "source": "c1.jpg",
         "file": "images/c1.jpg",
         "category": "texture",
-        "title": "Ombre Brown Straight Unit",
-        "alt": "Ombre Brown Straight Unit product photo.",
-        "productId": "chestnut-straight-wig"
+        "title": "Chestnut straight unit",
+        "alt": "Chestnut straight unit product photo."
       },
       {
         "source": "d1.jpg",
         "file": "images/d1.jpg",
         "category": "texture",
-        "title": "Deep Curly Wig",
-        "alt": "Deep Curly Wig product photo.",
-        "productId": "deep-curly-wig"
+        "title": "Deep curly wig",
+        "alt": "Deep curly wig product photo."
       },
       {
         "source": "d2.jpg",
         "file": "images/d2.jpg",
         "category": "texture",
-        "title": "Deep Curly Wig",
-        "alt": "Deep Curly Wig product photo.",
-        "productId": "deep-curly-wig"
+        "title": "Deep curly wig",
+        "alt": "Deep curly wig product photo."
       },
       {
         "source": "e1.jpg",
         "file": "images/e1.jpg",
         "category": "texture",
-        "title": "Pineapple Wave Wig",
-        "alt": "Pineapple Wave Wig product photo.",
-        "productId": "loose-deep-wave-wig"
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
         "source": "e2.jpg",
         "file": "images/e2.jpg",
         "category": "texture",
-        "title": "Pineapple Wave Wig",
-        "alt": "Pineapple Wave Wig product photo.",
-        "productId": "loose-deep-wave-wig"
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
         "source": "e3.jpg",
         "file": "images/e3.jpg",
         "category": "texture",
-        "title": "Pineapple Wave Wig",
-        "alt": "Pineapple Wave Wig product photo.",
-        "productId": "loose-deep-wave-wig"
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
         "source": "e4.jpg",
         "file": "images/e4.jpg",
         "category": "texture",
-        "title": "Pineapple Wave Wig",
-        "alt": "Pineapple Wave Wig product photo.",
-        "productId": "loose-deep-wave-wig"
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
         "source": "e5.jpg",
         "file": "images/e5.jpg",
         "category": "texture",
-        "title": "Pineapple Wave Wig",
-        "alt": "Pineapple Wave Wig product photo.",
-        "productId": "loose-deep-wave-wig"
+        "title": "Loose deep wave wig",
+        "alt": "Loose deep wave wig product photo."
       },
       {
         "source": "f1.jpg",
         "file": "images/f1.jpg",
         "category": "client",
-        "title": "Blonde Ombre Wig",
-        "alt": "Blonde Ombre Wig product photo.",
-        "productId": "blonde-ombre-wig"
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
         "source": "f2.jpg",
         "file": "images/f2.jpg",
         "category": "client",
-        "title": "Blonde Ombre Wig",
-        "alt": "Blonde Ombre Wig product photo.",
-        "productId": "blonde-ombre-wig"
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
         "source": "f3.jpg",
         "file": "images/f3.jpg",
         "category": "client",
-        "title": "Blonde Ombre Wig",
-        "alt": "Blonde Ombre Wig product photo.",
-        "productId": "blonde-ombre-wig"
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
         "source": "f4.jpg",
         "file": "images/f4.jpg",
         "category": "client",
-        "title": "Blonde Ombre Wig",
-        "alt": "Blonde Ombre Wig product photo.",
-        "productId": "blonde-ombre-wig"
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
         "source": "f5.jpg",
         "file": "images/f5.jpg",
         "category": "client",
-        "title": "Blonde Ombre Wig",
-        "alt": "Blonde Ombre Wig product photo.",
-        "productId": "blonde-ombre-wig"
+        "title": "Blonde ombre look",
+        "alt": "Blonde ombre look product photo."
       },
       {
         "source": "g1.jpg",
         "file": "images/g1.jpg",
         "category": "client",
-        "title": "Body Wave Frontal Unit",
-        "alt": "Body Wave Frontal Unit product photo.",
-        "productId": "loose-wave-frontal-unit"
+        "title": "Loose wave install",
+        "alt": "Loose wave install product photo."
       },
       {
         "source": "g2.jpg",
         "file": "images/g2.jpg",
         "category": "client",
-        "title": "Body Wave Frontal Unit",
-        "alt": "Body Wave Frontal Unit product photo.",
-        "productId": "loose-wave-frontal-unit"
+        "title": "Loose wave install",
+        "alt": "Loose wave install product photo."
       },
       {
         "source": "g3.jpg",
         "file": "images/g3.jpg",
         "category": "client",
-        "title": "Body Wave Frontal Unit",
-        "alt": "Body Wave Frontal Unit product photo.",
-        "productId": "loose-wave-frontal-unit"
+        "title": "Loose wave install",
+        "alt": "Loose wave install product photo."
       },
       {
         "source": "h1.jpg",
         "file": "images/h1.jpg",
         "category": "bundles",
-        "title": "Italian Curly Bundles",
-        "alt": "Italian Curly Bundles product photo.",
-        "productId": "italian-curly-bundles"
+        "title": "Curly bundles",
+        "alt": "Curly bundles product photo."
       },
       {
         "source": "h2.jpg",
         "file": "images/h2.jpg",
         "category": "bundles",
-        "title": "Italian Curly Bundles",
-        "alt": "Italian Curly Bundles product photo.",
-        "productId": "italian-curly-bundles"
+        "title": "Curly bundles",
+        "alt": "Curly bundles product photo."
       },
       {
         "source": "i1.jpg",
         "file": "images/i1.jpg",
         "category": "bundles",
-        "title": "Bodywave Bundles",
-        "alt": "Bodywave Bundles product photo.",
-        "productId": "bodywave-bundles"
+        "title": "Bodywave bundles",
+        "alt": "Bodywave bundles product photo."
       },
       {
         "source": "i2.jpg",
         "file": "images/i2.jpg",
         "category": "bundles",
-        "title": "Bodywave Bundles",
-        "alt": "Bodywave Bundles product photo.",
-        "productId": "bodywave-bundles"
+        "title": "Bodywave bundles",
+        "alt": "Bodywave bundles product photo."
       },
       {
         "source": "j1.jpg",
         "file": "images/j1.jpg",
         "category": "bundles",
-        "title": "Boho Bundles",
-        "alt": "Boho Bundles product photo.",
-        "productId": "loose-deep-wave-bundles"
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
       },
       {
         "source": "j2.jpg",
         "file": "images/j2.jpg",
         "category": "bundles",
-        "title": "Boho Bundles",
-        "alt": "Boho Bundles product photo.",
-        "productId": "loose-deep-wave-bundles"
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
       },
       {
         "source": "j3.jpg",
         "file": "images/j3.jpg",
         "category": "bundles",
-        "title": "Boho Bundles",
-        "alt": "Boho Bundles product photo.",
-        "productId": "loose-deep-wave-bundles"
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
       },
       {
         "source": "j4.jpg",
         "file": "images/j4.jpg",
         "category": "bundles",
-        "title": "Boho Bundles",
-        "alt": "Boho Bundles product photo.",
-        "productId": "loose-deep-wave-bundles"
+        "title": "Loose deep wave bundles",
+        "alt": "Loose deep wave bundles product photo."
       },
       {
         "source": "m1.jpg",
         "file": "images/m1.jpg",
         "category": "texture",
-        "title": "Kinky Curly Wig",
-        "alt": "Kinky Curly Wig product photo.",
-        "productId": "kinky-curly-wig"
+        "title": "Kinky curly wig",
+        "alt": "Kinky curly wig product photo."
       },
       {
         "source": "m2.jpg",
         "file": "images/m2.jpg",
         "category": "texture",
-        "title": "Kinky Curly Wig",
-        "alt": "Kinky Curly Wig product photo.",
-        "productId": "kinky-curly-wig"
+        "title": "Kinky curly wig",
+        "alt": "Kinky curly wig product photo."
       },
       {
         "source": "n1.jpg",
         "file": "images/n1.jpg",
         "category": "texture",
-        "title": "Auburn Bodywave Wig",
-        "alt": "Auburn Bodywave Wig product photo.",
-        "productId": "auburn-bodywave-wig"
+        "title": "Auburn bodywave wig",
+        "alt": "Auburn bodywave wig product photo."
       }
     ],
     "videos": [
@@ -519,154 +490,145 @@ window.HOH_IMAGES = {
         "source": "a4.MOV",
         "file": "images/a4.mp4",
         "category": "client-video",
-        "title": "Long Body Wave Frontal Unit",
-        "alt": "Long Body Wave Frontal Unit shown in a short video.",
-        "duration_seconds": 6.47,
-        "productId": "bodywave-frontal-unit"
+        "title": "Bodywave frontal unit · client video",
+        "alt": "A client wearing the bodywave frontal unit.",
+        "duration_seconds": 6.47
       },
       {
         "source": "b8.MP4",
         "file": "images/b8.mp4",
         "category": "texture-video",
-        "title": "Straight Hair Sew-In",
-        "alt": "Straight Hair Sew-In shown in a short video.",
-        "duration_seconds": 7.59,
-        "productId": "straight-sew-in-look"
+        "title": "Straight hair · movement video",
+        "alt": "Long straight hair shown moving in a video.",
+        "duration_seconds": 7.59
       },
       {
         "source": "c2.MP4",
         "file": "images/c2.mp4",
         "category": "texture-video",
-        "title": "Ombre Brown Straight Unit",
-        "alt": "Ombre Brown Straight Unit shown in a short video.",
-        "duration_seconds": 8.47,
-        "productId": "chestnut-straight-wig"
+        "title": "Chestnut straight hair · movement video",
+        "alt": "Chestnut straight hair shown from the back in a video.",
+        "duration_seconds": 8.47
       },
       {
         "source": "d3.MP4",
         "file": "images/d3.mp4",
         "category": "bundle-video",
-        "title": "Deep Curly Wig",
-        "alt": "Deep Curly Wig shown in a short video.",
-        "duration_seconds": 8.63,
-        "productId": "deep-curly-wig"
+        "title": "Deep curly texture · bundle video",
+        "alt": "A deep curly hair set shown in a video.",
+        "duration_seconds": 8.63
       },
       {
         "source": "d4.MP4",
         "file": "images/d4.mp4",
         "category": "texture-video",
-        "title": "Deep Curly Wig",
-        "alt": "Deep Curly Wig shown in a short video.",
-        "duration_seconds": 9.23,
-        "productId": "deep-curly-wig"
+        "title": "Deep curly texture · detail video",
+        "alt": "Deep curly hair texture shown close up in a video.",
+        "duration_seconds": 9.23
       },
       {
         "source": "e6.MP4",
         "file": "images/e6.mp4",
         "category": "texture-video",
-        "title": "Pineapple Wave Wig",
-        "alt": "Pineapple Wave Wig shown in a short video.",
-        "duration_seconds": 11.3,
-        "productId": "loose-deep-wave-wig"
+        "title": "Loose deep wave · movement video",
+        "alt": "A loose deep wave unit shown in motion.",
+        "duration_seconds": 11.3
       },
       {
         "source": "e7.MP4",
         "file": "images/e7.mp4",
         "category": "texture-video",
-        "title": "Pineapple Wave Wig",
-        "alt": "Pineapple Wave Wig shown in a short video.",
-        "duration_seconds": 9,
-        "productId": "loose-deep-wave-wig"
+        "title": "Loose deep wave · detail video",
+        "alt": "Loose deep wave hair shown close up.",
+        "duration_seconds": 9.0
       },
       {
         "source": "g4.MOV",
         "file": "images/g4.mp4",
         "category": "client-video",
-        "title": "Body Wave Frontal Unit",
-        "alt": "Body Wave Frontal Unit shown in a short video.",
-        "duration_seconds": 7.83,
-        "productId": "loose-wave-frontal-unit"
+        "title": "Loose wave install · client video",
+        "alt": "A client showing a long loose wave hairstyle.",
+        "duration_seconds": 7.83
       },
       {
         "source": "g5.MOV",
         "file": "images/g5.mp4",
         "category": "client-video",
-        "title": "Body Wave Frontal Unit",
-        "alt": "Body Wave Frontal Unit shown in a short video.",
-        "duration_seconds": 4.27,
-        "productId": "loose-wave-frontal-unit"
+        "title": "Loose wave install · client video",
+        "alt": "A second view of the loose wave client hairstyle.",
+        "duration_seconds": 4.27
       },
       {
         "source": "g6.MP4",
         "file": "images/g6.mp4",
         "category": "client-video",
-        "title": "Body Wave Frontal Unit",
-        "alt": "Body Wave Frontal Unit shown in a short video.",
-        "duration_seconds": 10.1,
-        "productId": "loose-wave-frontal-unit"
+        "title": "Loose wave install · styling video",
+        "alt": "A stylist working on a loose wave hairstyle.",
+        "duration_seconds": 10.1
+      },
+      {
+        "source": "g7.MOV",
+        "file": "images/g7.mp4",
+        "category": "client-video",
+        "title": "Loose wave install · client video",
+        "alt": "A client showing a finished loose wave look.",
+        "duration_seconds": 3.44
       },
       {
         "source": "i3.MP4",
         "file": "images/i3.mp4",
         "category": "bundle-video",
-        "title": "Bodywave Bundles",
-        "alt": "Bodywave Bundles shown in a short video.",
-        "duration_seconds": 6.47,
-        "productId": "bodywave-bundles"
+        "title": "Bodywave bundles · movement video",
+        "alt": "Bodywave bundles shown in a video.",
+        "duration_seconds": 6.47
       },
       {
         "source": "i4.MP4",
         "file": "images/i4.mp4",
         "category": "bundle-video",
-        "title": "Bodywave Bundles",
-        "alt": "Bodywave Bundles shown in a short video.",
-        "duration_seconds": 6.87,
-        "productId": "bodywave-bundles"
+        "title": "Bodywave bundles · detail video",
+        "alt": "A close view of wave bundles being handled.",
+        "duration_seconds": 6.87
       },
       {
         "source": "m3.MP4",
         "file": "images/m3.mp4",
         "category": "texture-video",
-        "title": "Kinky Curly Wig",
-        "alt": "Kinky Curly Wig shown in a short video.",
-        "duration_seconds": 8.07,
-        "productId": "kinky-curly-wig"
+        "title": "Kinky curly wig · texture video",
+        "alt": "A kinky curly unit shown in motion.",
+        "duration_seconds": 8.07
       },
       {
         "source": "n2.MP4",
         "file": "images/n2.mp4",
         "category": "texture-video",
-        "title": "Auburn Bodywave Wig",
-        "alt": "Auburn Bodywave Wig shown in a short video.",
-        "duration_seconds": 11.17,
-        "productId": "auburn-bodywave-wig"
+        "title": "Auburn bodywave · movement video",
+        "alt": "Auburn bodywave hair shown in motion.",
+        "duration_seconds": 11.17
       },
       {
         "source": "o.MP4",
         "file": "images/o.mp4",
         "category": "bundle-video",
-        "title": "Loose Wave Bundles",
-        "alt": "Loose Wave Bundles shown in a short video.",
-        "duration_seconds": 13.45,
-        "productId": "loose-wave-bundles"
+        "title": "Loose wave bundles · texture video",
+        "alt": "A loose wave hair bundle shown close up.",
+        "duration_seconds": 13.45
       },
       {
         "source": "p.MP4",
         "file": "images/p.mp4",
         "category": "texture-video",
-        "title": "Afro Kinky Wig",
-        "alt": "Afro Kinky Wig shown in a short video.",
-        "duration_seconds": 9.13,
-        "productId": "afro-kinky-wig"
+        "title": "Afro kinky wig · texture video",
+        "alt": "A natural afro kinky unit shown from the back.",
+        "duration_seconds": 9.13
       },
       {
         "source": "q.MP4",
         "file": "images/q.mp4",
         "category": "bundle-video",
-        "title": "Italian Curly Bundles",
-        "alt": "Italian Curly Bundles shown in a short video.",
-        "duration_seconds": 10,
-        "productId": "italian-curly-bundles"
+        "title": "Deep wave bundles · texture video",
+        "alt": "A deep wave hair texture shown close up.",
+        "duration_seconds": 10.0
       }
     ]
   }
