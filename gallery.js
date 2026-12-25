@@ -44,12 +44,12 @@
   const card = (item, index) => {
     const label = categoryLabel(item.category);
     const media = item.mediaType === 'video'
-      ? `<video autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="${safe(item.alt)}" data-gallery-video><source src="${safe(item.file)}" type="video/mp4">Your browser does not support this video.</video>`
+      ? `<video autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture aria-label="${safe(item.alt)}" data-gallery-video><source src="${safe(item.file)}" type="video/mp4"></video>`
       : `<img src="${safe(item.file)}" alt="${safe(item.alt)}" loading="lazy" decoding="async">`;
     return `<figure class="media-card ${item.mediaType === 'video' ? 'is-video' : 'is-photo'}" data-media-kind="${item.mediaType}" data-media-category="${safe(item.category)}" data-product-id="${safe(item.productId)}">
       <button class="media-card-trigger" type="button" data-gallery-open="${index}" aria-label="See details for ${safe(item.title)}">
         ${media}
-        <span class="media-view-label">View details</span>
+        <span class="media-view-label">View look</span>
       </button>
       <figcaption><span>${label}</span><h2>${safe(item.title)}</h2></figcaption>
     </figure>`;
@@ -88,11 +88,16 @@
     if (item.mediaType === 'video') {
       const video = document.createElement('video');
       video.src = item.file;
-      video.controls = true;
+      video.controls = false;
+      video.removeAttribute('controls');
+      video.muted = true;
+      video.autoplay = true;
+      video.loop = true;
       video.playsInline = true;
       video.preload = 'metadata';
       video.setAttribute('aria-label', item.alt || item.title);
       modalMedia.appendChild(video);
+      video.play().catch(() => {});
     } else {
       const image = document.createElement('img');
       image.src = item.file;
@@ -134,6 +139,8 @@
   galleryVideos.forEach((video) => {
     video.addEventListener('error', () => { video.dataset.videoState = 'error'; });
     video.addEventListener('loadeddata', () => { video.dataset.videoState = 'ready'; });
+    video.controls = false;
+    video.removeAttribute('controls');
   });
 
   if ('IntersectionObserver' in window) {

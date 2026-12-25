@@ -440,8 +440,8 @@
     return `<article class="product-card">
       <a class="product-card-media" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
         ${mediaPreviewMarkup(mainMedia, product.name)}
+        ${product.badge ? `<span class="product-card-badge">${escapeHtml(product.badge)}</span>` : ''}
       </a>
-      <button class="product-quick-add" type="button" data-product-options="${escapeHtml(product.id)}">Choose options <i class="fa-solid fa-arrow-right"></i></button>
       <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${productPriceMarkup(product)}</span></div>
     </article>`;
   }
@@ -452,18 +452,27 @@
       const featuredIds = ['loose-deep-wave-wig', 'deep-curly-wig', 'italian-curly-bundles', 'bodywave-bundles'];
       homeGrid.innerHTML = featuredIds.map((id) => products.find((product) => product.id === id)).filter(Boolean).map(cardMarkup).join('');
     }
-    const lookTrack = document.querySelector('[data-looks-track]');
-    if (lookTrack) {
-      lookTrack.innerHTML = clientLooks.map((look) => {
-        const gallery = getImage(look.gallery) || [];
-        return `
-        <a class="look-card" href="product.html?id=${encodeURIComponent(look.product)}">
-          <span class="look-card-image" data-look-strip aria-label="Swipe through ${escapeHtml(look.title)} photos">
-            <span class="look-image-slides">${gallery.map((src, imageIndex) => galleryMediaMarkup(src, look.title, imageIndex)).join('')}</span>
-          </span>
-          <span class="look-card-copy"><span><span>CLIENT LOOK</span><h3>${escapeHtml(look.title)}</h3><span>${escapeHtml(look.label)}</span></span><span class="look-card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
-        </a>`;
-      }).join('');
+
+    const clientGrid = document.querySelector('[data-client-grid]');
+    if (clientGrid) {
+      const clientMedia = (IMAGE_MAP.gallery?.photos || []).filter((item) => item.category === 'client').slice(0, 5);
+      clientGrid.innerHTML = clientMedia.map((item, index) => `
+        <a class="client-photo-card client-photo-card-${index + 1}" href="gallery.html" aria-label="View ${escapeHtml(item.title)} in the gallery">
+          <span class="client-photo-image">${mediaPreviewMarkup(item.file, item.alt || item.title)}</span>
+          <span class="client-photo-caption"><span>${escapeHtml(item.title)}</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>`).join('');
+    }
+
+    const socialGrid = document.querySelector('[data-home-social]');
+    if (socialGrid) {
+      const photos = (IMAGE_MAP.gallery?.photos || []).slice(0, 12).map((item) => ({ ...item, type: 'photo' }));
+      const videos = (IMAGE_MAP.gallery?.videos || []).slice(0, 3).map((item) => ({ ...item, type: 'video' }));
+      const selection = [photos[0], videos[0], photos[2], photos[5], videos[1], photos[9] || photos[3]].filter(Boolean);
+      socialGrid.innerHTML = selection.map((item, index) => `
+        <a class="social-tile social-tile-${index + 1}" href="gallery.html" aria-label="View the House of Hair gallery">
+          ${mediaPreviewMarkup(item.file, item.alt || item.title)}
+          <span class="social-tile-mark"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+        </a>`).join('');
     }
   }
 
@@ -486,6 +495,7 @@
       let visible = products.filter((product) => activeFilter === 'all' || product.categories.includes(activeFilter));
       if (sort?.value === 'name') visible = [...visible].sort((a, b) => a.name.localeCompare(b.name));
       if (sort?.value === 'price-low') visible = [...visible].sort((a, b) => startingPrice(a) - startingPrice(b));
+      if (sort?.value === 'price-high') visible = [...visible].sort((a, b) => startingPrice(b) - startingPrice(a));
       grid.innerHTML = visible.map(cardMarkup).join('');
       if (resultsLabel) resultsLabel.textContent = `${visible.length} ${visible.length === 1 ? 'piece' : 'pieces'}`;
       if (emptyState) emptyState.hidden = visible.length !== 0;
@@ -651,6 +661,31 @@
     const preview = form.querySelector('[data-upload-preview]');
     const submit = form.querySelector('[type="submit"]');
     const selectedFiles = () => [...(fileInput?.files || [])].slice(0, 8);
+    const wizardSteps = [...form.querySelectorAll('[data-wizard-step]')];
+    const wizardIndicators = [...form.querySelectorAll('[data-step-indicator]')];
+    let activeWizardStep = 0;
+    const showWizardStep = (nextStep) => {
+      activeWizardStep = Math.max(0, Math.min(wizardSteps.length - 1, nextStep));
+      wizardSteps.forEach((step, index) => { step.hidden = index !== activeWizardStep; });
+      wizardIndicators.forEach((indicator, index) => {
+        indicator.classList.toggle('is-active', index === activeWizardStep);
+        indicator.classList.toggle('is-complete', index < activeWizardStep);
+        if (index === activeWizardStep) indicator.setAttribute('aria-current', 'step');
+        else indicator.removeAttribute('aria-current');
+      });
+      const heading = wizardSteps[activeWizardStep]?.querySelector('h2');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    };
+    form.querySelectorAll('[data-wizard-next]').forEach((button) => button.addEventListener('click', () => {
+      const currentStep = wizardSteps[activeWizardStep];
+      const requiredFields = [...(currentStep?.querySelectorAll('[required]') || [])];
+      const invalidField = requiredFields.find((field) => !field.checkValidity());
+      if (invalidField) { invalidField.reportValidity(); return; }
+      showWizardStep(activeWizardStep + 1);
+    }));
+    form.querySelectorAll('[data-wizard-back]').forEach((button) => button.addEventListener('click', () => showWizardStep(activeWizardStep - 1)));
+    if (wizardSteps.length) showWizardStep(0);
     fileInput?.addEventListener('change', () => {
       const files = selectedFiles();
       if (fileInput.files.length > 8) showToast('Please choose up to eight reference photos.');
@@ -677,7 +712,10 @@
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      const activeStep = wizardSteps[activeWizardStep];
+      const requiredFields = [...(activeStep?.querySelectorAll('[required]') || [])];
+      const invalidField = requiredFields.find((field) => !field.checkValidity());
+      if (invalidField) { invalidField.reportValidity(); return; }
       const files = selectedFiles();
       if (files.some((file) => !file.type.startsWith('image/'))) { showToast('Please upload image files only.'); return; }
       if (files.some((file) => file.size > 10 * 1024 * 1024)) { showToast('Each reference photo must be 10 MB or smaller.'); return; }
@@ -711,6 +749,32 @@
       if (!output) return;
       try { await navigator.clipboard.writeText(output.value); showToast('Request details copied'); }
       catch (_) { output.focus(); output.select(); showToast('Select and copy your request details'); }
+    });
+  }
+
+  function setupNewsletter() {
+    document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+      const button = form.querySelector('[type="submit"]');
+      const message = form.querySelector('[data-newsletter-message]');
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const payload = { email: String(data.get('email') || '').trim(), consent: data.get('consent') === 'yes', website: String(data.get('website') || '') };
+        if (button) { button.disabled = true; button.dataset.originalText = button.textContent; button.textContent = 'Sending…'; }
+        if (message) message.textContent = '';
+        try {
+          const response = await fetch('/api/newsletter-signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Your sign-up could not be saved. Please try again.');
+          if (message) message.textContent = 'Thank you. You are on the list.';
+          form.reset();
+        } catch (error) {
+          if (message) message.textContent = error.message || 'Something went wrong. Please try again.';
+        } finally {
+          if (button) { button.disabled = false; button.textContent = button.dataset.originalText || 'Sign up'; }
+        }
+      });
     });
   }
 
@@ -829,7 +893,7 @@
         header.classList.remove('is-scrolled', 'is-hidden');
       } else {
         header.classList.add('is-scrolled');
-        if (currentY > previousScrollY + 2 && currentY > 40) header.classList.add('is-hidden');
+        if (currentY > previousScrollY + 2 && currentY > 16) header.classList.add('is-hidden');
         if (currentY < previousScrollY - 2) header.classList.remove('is-hidden');
       }
       previousScrollY = currentY;
@@ -974,6 +1038,7 @@
     renderCheckout();
     activateInlineVideos();
     setupCustomForm();
+    setupNewsletter();
     setupCheckout();
   }
 
