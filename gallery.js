@@ -88,15 +88,11 @@
     if (item.mediaType === 'video') {
       const video = document.createElement('video');
       video.src = item.file;
-      video.controls = false;
+      video.controls = true;
       video.playsInline = true;
-      video.muted = true;
-      video.autoplay = true;
-      video.loop = true;
       video.preload = 'metadata';
       video.setAttribute('aria-label', item.alt || item.title);
       modalMedia.appendChild(video);
-      video.play().catch(() => {});
     } else {
       const image = document.createElement('img');
       image.src = item.file;

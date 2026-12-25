@@ -2,17 +2,12 @@
 
 House of Hair is a static HTML/CSS/JavaScript storefront with Netlify Functions for its live catalogue, admin dashboard, custom requests, hosted Stripe checkout, order emails and PDF invoices. There is no front-end build step. Server credentials stay in Netlify environment variables and are never included in the browser bundle.
 
-## Storefront redesign
-
-The customer-facing homepage, shop, product detail, custom-order and gallery pages have been rebuilt with a responsive editorial layout. The homepage uses a full-viewport campaign hero, an adaptive transparent/hide-on-scroll header, category cards, client looks, featured products and a social-style photo grid. Product cards intentionally have no wishlist or quick-add controls. The footer newsletter form saves opted-in addresses to the existing customer records for admin campaigns. Original media paths are retained.
-
 ## What is included
 
 - **Firebase / Firestore:** the live product catalogue, customer records, order records, custom requests, social links and sequential number counters. The first public catalogue request seeds Firestore with the products already in the site.
 - **Admin dashboard:** sign-in with Firebase Authentication; sales and fulfilment overview; searchable orders with a full detail drawer; custom-order requests and uploaded reference photos; product create/edit/archive/delete tools; image galleries; customer lists and email campaigns; and editable footer social links.
 - **Stripe:** server-created hosted Checkout Sessions, price validation against Firestore, persistent order records, webhook signature verification, payment-state updates and sequential `HOH-00001` order numbers.
 - **Resend:** customer purchase confirmation, new-purchase admin alert, custom-request confirmation, new-custom-request admin alert, order-status updates, expired-checkout notice and admin-written customer campaigns. Campaigns are limited to customers who explicitly opt in, and every campaign email includes a signed unsubscribe link.
-- **Newsletter:** footer signups are saved to the customer list with marketing consent so they can be reached through the existing admin email campaign tools.
 - **Cloudinary:** signed browser uploads for product images and customer custom-order references. The Cloudinary API secret remains server-side.
 - **PDF invoices:** a PDF is generated on request after Stripe confirms payment and is linked from the success page.
 
@@ -105,7 +100,6 @@ The **Products** tab supports editing names, IDs, categories, prices, price labe
 - `/api/invoice` — creates a PDF invoice for a paid Stripe session
 - `/api/unsubscribe` — verifies a signed unsubscribe link and updates the customer preference
 - `/api/custom-order` — saves a custom request and sends the two notification emails
-- `/api/newsletter` — saves a footer newsletter signup as a marketing-opted-in customer
 - `/api/admin-auth`, `/api/admin-data`, `/api/admin-products`, `/api/admin-orders`, `/api/admin-email`, `/api/admin-settings` — protected admin endpoints
 - `/api/cloudinary-signature` — returns scoped upload signatures
 
@@ -120,4 +114,4 @@ The **Products** tab supports editing names, IDs, categories, prices, price labe
 
 ## Supplied media
 
-`images.js` and `media-manifest.json` refer to the site's original images and videos under `images/`. The ZIP supplied for this update did not contain the `images/` directory itself. Copy the original media folder into the deployed site so existing catalogue and gallery media paths resolve; new admin product uploads are stored in Cloudinary.
+`images.js` and `MEDIA-MANIFEST.json` refer to the site's original images and videos under `images/`. The ZIP supplied for this update did not contain the `images/` directory itself. Copy the original media folder into the deployed site so existing catalogue and gallery media paths resolve; new admin product uploads are stored in Cloudinary.
