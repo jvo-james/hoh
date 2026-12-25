@@ -130,83 +130,6 @@ async function ensureSeedCatalog() {
   await batch.commit();
 }
 
-
-const storefrontProductOverrides = {
-  'bodywave-frontal-unit': {
-    name: 'Long Body Wave Frontal Unit',
-    subtitle: 'Long, flowing body waves with a full finish.',
-    description: 'A long body wave frontal unit with a smooth, brushed-out finish. Choose your lace size, length and density to make the look your own.',
-    what: 'One long body wave frontal unit in the lace size, length and density you select.'
-  },
-  'chestnut-straight-wig': {
-    name: 'Ombre Brown Straight Unit',
-    badge: 'Brown ombre',
-    meta: 'Ombre brown shade · smooth straight finish',
-    subtitle: 'A smooth straight unit in a warm ombre brown shade.',
-    description: 'A straight unit with a deeper brown root and softer brown lengths. Choose the lace size, length and density that suit your look.',
-    what: 'One ombre brown straight wig unit in the lace size, length and density selected above.'
-  },
-  'loose-deep-wave-wig': {
-    name: 'Pineapple Wave Wig',
-    badge: 'Defined waves',
-    meta: 'Pineapple wave texture · choose length & density',
-    subtitle: 'Full, springy waves with plenty of movement.',
-    description: 'A full pineapple wave unit with a lively, defined pattern. Choose your lace size, length and density before adding it to your bag.',
-    what: 'One pineapple wave wig unit in the lace size, length and density selected above.'
-  },
-  'loose-wave-frontal-unit': {
-    name: 'Body Wave Frontal Unit',
-    badge: 'Client look',
-    meta: 'Body wave texture · choose lace, length & density',
-    subtitle: 'Soft body waves with a smooth, full finish.',
-    description: 'A body wave frontal unit with a soft, flowing pattern. Choose your lace size, length and density for the finish you prefer.',
-    what: 'One body wave frontal unit in the lace size, length and density selected above.'
-  },
-  'loose-deep-wave-bundles': {
-    name: 'Boho Bundles',
-    badge: '95–98 g per bundle',
-    meta: '95–98 g per bundle · choose length & quantity',
-    subtitle: 'Soft, full bundles with a relaxed wave pattern.',
-    description: 'Each Boho bundle weighs approximately 95–98 g. Choose your length and how many bundles you need.',
-    what: 'Boho hair bundles in the length and quantity selected above.'
-  }
-};
-
-function normalizeStorefrontProduct(product) {
-  if (!product || typeof product !== 'object') return product;
-  const id = String(product.id || '');
-  if (id === 'deep-wave-bundles') return { ...product, isActive: false };
-  const overrides = storefrontProductOverrides[id];
-  let normalized = overrides ? { ...product, ...overrides } : { ...product };
-  if (overrides && Array.isArray(product.images)) {
-    normalized.images = product.images.map((item) => typeof item === 'string'
-      ? item
-      : { ...item, alt: overrides.name });
-  }
-  if (id === 'loose-deep-wave-bundles') {
-    normalized.options = (Array.isArray(product.options) ? product.options : []).map((group) => {
-      if (group.label !== 'Bundle set') return group;
-      const values = Array.isArray(group.values) ? group.values : [];
-      return { ...group, values: ['1 bundle', ...values.filter((value) => value !== '1 bundle')], selected: '1 bundle' };
-    });
-  }
-  if (id === 'loose-wave-frontal-unit' || id === 'italian-curly-bundles') {
-    normalized.images = Array.isArray(normalized.images || product.images) ? [...(normalized.images || product.images)] : [];
-    if (id === 'loose-wave-frontal-unit') {
-      normalized.images = normalized.images.filter((item) => {
-        const url = typeof item === 'string' ? item : item?.url;
-        return !String(url || '').endsWith('g7.mp4');
-      });
-    }
-    if (id === 'italian-curly-bundles') {
-      normalized.images = normalized.images.map((item) => typeof item === 'string' ? item : { ...item, alt: 'Italian Curly Bundles' });
-      const urls = normalized.images.map((item) => typeof item === 'string' ? item : item?.url);
-      if (!urls.includes('images/q.mp4')) normalized.images.push({ url: 'images/q.mp4', alt: 'Italian Curly Bundles' });
-    }
-  }
-  return normalized;
-}
-
 function serialize(value) {
   if (value && typeof value.toDate === 'function') return value.toDate().toISOString();
   if (Array.isArray(value)) return value.map(serialize);
@@ -285,6 +208,6 @@ function safeImageUrl(value) {
 module.exports = {
   db, stripe, resend, response, FieldValue, methodNotAllowed, parseBody, getHeader,
   siteUrl, allowedAdminEmails, parseCookies, requireAdmin, ensureSeedCatalog,
-  serialize, normalizeStorefrontProduct, nextHumanNumber, money, htmlEscape, sendTemplatedEmail,
+  serialize, nextHumanNumber, money, htmlEscape, sendTemplatedEmail,
   upsertCustomer, safeImageUrl, requiredEnv, emailUnsubscribeToken, customerDocumentId
 };
