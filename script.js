@@ -24,11 +24,11 @@
 
   let products = [
     {
-      id: 'bodywave-frontal-unit', name: 'Bodywave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client favourite', meta: '30 inch · 300 density · 13×6',
-      subtitle: 'Soft, flowing body waves with a full finish.',
-      description: 'A long bodywave unit with the smooth, brushed-out movement shown in the photos. Choose your lace size, length and density to make the look your own.',
+      id: 'bodywave-frontal-unit', name: 'Long Body Wave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client favourite', meta: '30 inch · 300 density · 13×6',
+      subtitle: 'Long, flowing body waves with a full finish.',
+      description: 'A long body wave frontal unit with a smooth, brushed-out finish. Choose your lace size, length and density to make the look your own.',
       options: wigOptions('30 inch', '300%', '13×6'),
-      what: 'One bodywave wig unit in the lace size, length and density you select.',
+      what: 'One long body wave frontal unit in the lace size, length and density you select.',
       hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
       care: 'Detangle gently from the ends upward. Use heat protection when styling and store the unit carefully between wears.'
     },
@@ -46,11 +46,11 @@
       care: 'Wrap or tie the hair before bed, brush gently and use heat protection when styling.'
     },
     {
-      id: 'chestnut-straight-wig', name: 'Chestnut Straight Wig', category: 'Wigs', categories: ['wigs', 'color'], price: 150, priceLabel: 'Units from $150', badge: 'New look', meta: 'Warm chestnut brown · straight finish',
-      subtitle: 'A rich brown shade with a smooth, straight finish.',
-      description: 'A sleek, chestnut-toned unit with long, smooth lengths. Choose the lace size, length and density that suit your look.',
+      id: 'chestnut-straight-wig', name: 'Ombre Brown Straight Unit', category: 'Wigs', categories: ['wigs', 'color'], price: 150, priceLabel: 'Units from $150', badge: 'Brown ombre', meta: 'Ombre brown shade · smooth straight finish',
+      subtitle: 'A smooth straight unit in a warm ombre brown shade.',
+      description: 'A straight unit with a deeper brown root and softer brown lengths. Choose the lace size, length and density that suit your look.',
       options: wigOptions('24 inch', '250%', '13×6'),
-      what: 'One chestnut straight wig unit in the options selected above.',
+      what: 'One ombre brown straight wig unit in the options selected above.',
       hairOnly: 'The wig unit only. Styling and installation are not included.',
       care: 'Keep the lengths smooth with gentle brushing and heat protection. Store the unit away from direct sunlight.'
     },
@@ -61,14 +61,14 @@
       options: wigOptions('24 inch', '250%', '13×6'),
       what: 'One deep curly wig unit in the lace size, length and density selected above.',
       hairOnly: 'The unit is supplied on its own. Installation and styling are not included.',
-      care: 'Separate curls gently with your fingers, refresh with water and a light leave-in product, and avoid brushing the hair dry.'
+      care: 'Separate curls gently with your fingers, refresh with water and a light leave-in product and avoid brushing the hair dry.'
     },
     {
-      id: 'loose-deep-wave-wig', name: 'Loose Deep Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Soft waves', meta: 'Loose deep wave · choose length & density',
-      subtitle: 'Defined waves that keep their shape.',
-      description: 'A loose deep wave unit with a full, flowing pattern. Choose your lace size, length and density before adding it to your bag.',
+      id: 'loose-deep-wave-wig', name: 'Pineapple Wave Wig', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Defined waves', meta: 'Pineapple wave texture · choose length & density',
+      subtitle: 'Full, springy waves with plenty of movement.',
+      description: 'A full pineapple wave unit with a lively, defined pattern. Choose your lace size, length and density before adding it to your bag.',
       options: wigOptions('26 inch', '250%', '13×6'),
-      what: 'One loose deep wave wig unit in the options selected above.',
+      what: 'One pineapple wave wig unit in the options selected above.',
       hairOnly: 'The wig unit only. Styling and installation are not included.',
       care: 'Detangle with your fingers or a wide-tooth comb. Use a little water and leave-in conditioner to refresh the waves.'
     },
@@ -82,11 +82,11 @@
       care: 'Use colour-safe shampoo and conditioner, keep heat to a moderate setting and protect the lighter lengths from excessive sun exposure.'
     },
     {
-      id: 'loose-wave-frontal-unit', name: 'Loose Wave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: 'Full loose waves · lace, length & density options',
-      subtitle: 'Long, voluminous waves with a soft finish.',
-      description: 'A full loose-wave look shown on a client. Choose your lace size, length and density to create a finish that feels right for you.',
+      id: 'loose-wave-frontal-unit', name: 'Body Wave Frontal Unit', category: 'Wigs', categories: ['wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Client look', meta: 'Body wave texture · choose lace, length & density',
+      subtitle: 'Soft body waves with a smooth, full finish.',
+      description: 'A body wave frontal unit with a soft, flowing pattern. Choose your lace size, length and density for the finish you prefer.',
       options: wigOptions('26 inch', '250%', '13×6'),
-      what: 'One loose wave wig unit in the lace size, length and density selected above.',
+      what: 'One body wave frontal unit in the lace size, length and density selected above.',
       hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
       care: 'Brush gently from the ends upward and use heat protection. Refresh the wave pattern with a little water and leave-in conditioner.'
     },
@@ -97,7 +97,7 @@
       options: bundleOptions('22 inch', '3 bundles'),
       what: 'Curly hair bundles in the length and quantity selected above.',
       hairOnly: 'Bundles only. Installation is not included; take them to your stylist.',
-      care: 'Use your fingers to separate the curls. Refresh with water and leave-in conditioner, and allow the hair to dry fully before storing.'
+      care: 'Use your fingers to separate the curls. Refresh with water and leave-in conditioner and allow the hair to dry fully before storing.'
     },
     {
       id: 'bodywave-bundles', name: 'Bodywave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Soft body wave', meta: 'Bodywave texture · choose length & bundle count',
@@ -109,11 +109,15 @@
       care: 'Detangle gently and use heat protection when styling. Wrap or store the hair when you are not wearing it.'
     },
     {
-      id: 'loose-deep-wave-bundles', name: 'Loose Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Colour options', meta: 'Loose deep wave · natural and warm shades',
-      subtitle: 'Loose, defined waves in a range of shades.',
-      description: 'Loose deep wave bundles shown in several tones. Choose your length, bundle count and preferred shade.',
-      options: bundleOptions('22 inch', '3 bundles', ['Natural Black', 'Dark Brown', 'Warm Brown', 'Honey Blonde']),
-      what: 'Loose deep wave bundles in the length, quantity and shade selected above.',
+      id: 'loose-deep-wave-bundles', name: 'Boho Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: '95–98 g per bundle', meta: '95–98 g per bundle · choose length & quantity',
+      subtitle: 'Soft, full bundles with a relaxed wave pattern.',
+      description: 'Each Boho bundle weighs approximately 95–98 g. Choose your length and how many bundles you need.',
+      options: [
+        { label: 'Length', hint: 'Choose your bundle length', values: productLengths, selected: '22 inch' },
+        { label: 'Bundle set', hint: 'Choose how many bundles you need', values: ['1 bundle', '2 bundles', '3 bundles', '4 bundles'], selected: '1 bundle' },
+        { label: 'Shade', hint: 'Choose your colour', values: ['Natural Black', 'Dark Brown', 'Warm Brown', 'Honey Blonde'], selected: 'Natural Black' }
+      ],
+      what: 'Boho hair bundles in the length, quantity and shade selected above.',
       hairOnly: 'Bundles only. Styling and installation are not included.',
       care: 'Detangle from the ends upward and use a little leave-in conditioner to refresh the wave pattern. Use colour-safe products on lighter shades.'
     },
@@ -124,7 +128,7 @@
       options: wigOptions('22 inch', '250%', '13×6'),
       what: 'One kinky curly wig unit in the lace size, length and density selected above.',
       hairOnly: 'The unit is supplied on its own. Styling and installation are not included.',
-      care: 'Work through the curls gently with your fingers. Refresh with water and leave-in conditioner, and avoid heavy brushing.'
+      care: 'Work through the curls gently with your fingers. Refresh with water and leave-in conditioner and avoid heavy brushing.'
     },
     {
       id: 'auburn-bodywave-wig', name: 'Auburn Bodywave Wig', category: 'Colour', categories: ['color', 'wigs'], price: 150, priceLabel: 'Units from $150', badge: 'Warm tone', meta: 'Auburn brown · bodywave texture',
@@ -153,22 +157,14 @@
       hairOnly: 'The wig unit only. Styling and installation are not included.',
       care: 'Separate gently with your fingers, moisturize as needed and avoid brushing the hair dry.'
     },
-    {
-      id: 'deep-wave-bundles', name: 'Deep Wave Bundles', category: 'Extensions', categories: ['extensions'], price: 85, priceLabel: 'Bundles from $85', badge: 'Defined waves', meta: 'Deep wave texture · choose length & bundle count',
-      subtitle: 'A deep wave pattern with plenty of definition.',
-      description: 'Deep wave bundles shown in a close-up movement video. Choose the length and bundle count for your style.',
-      options: bundleOptions('22 inch', '3 bundles'),
-      what: 'Deep wave hair bundles in the length and quantity selected above.',
-      hairOnly: 'Bundles only. Installation is not included.',
-      care: 'Detangle carefully from the ends upward and refresh with water and leave-in conditioner.'
-    }
+
   ];
 
   const clientLooks = [
-    { title: 'Bodywave Frontal Unit', label: '30 inch · 300 density · 13×6', gallery: 'looks.bodywaveGallery', product: 'bodywave-frontal-unit' },
+    { title: 'Long Body Wave Frontal Unit', label: '30 inch · 300 density · 13×6', gallery: 'looks.bodywaveGallery', product: 'bodywave-frontal-unit' },
     { title: 'Straight Hair Sew-In', label: 'Three bundles · 26 inch', gallery: 'looks.straightGallery', product: 'straight-sew-in-look' },
     { title: 'Blonde Ombre Wig', label: '26 inch · 13×6 · 300 density', gallery: 'looks.blondeGallery', product: 'blonde-ombre-wig' },
-    { title: 'Loose Wave Frontal Unit', label: 'Full loose waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' }
+    { title: 'Body Wave Frontal Unit', label: 'Soft body waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' }
   ];
 
   function getImage(path) {
@@ -243,9 +239,23 @@
     return { salePrice: price.salePrice, compareAtPrice: price.compareAtPrice };
   }
 
+  function isBundleSetProduct(product) {
+    return Boolean(product && (product.options || []).some((group) => group.label === 'Bundle set'));
+  }
+
+  function bundleSetCount(options = {}) {
+    const match = String(options['Bundle set'] || '1 bundle').match(/\d+/);
+    return Math.max(1, Number(match?.[0]) || 1);
+  }
+
   function configuredPrice(product, options = {}) {
     if (isWigProduct(product) && wigPricing) return calculateWigPrice(product, options);
-    return product ? { salePrice: Number(product.price) || 0, compareAtPrice: null } : null;
+    if (!product) return null;
+    const basePrice = Number(product.price) || 0;
+    return {
+      salePrice: isBundleSetProduct(product) ? basePrice * bundleSetCount(options) : basePrice,
+      compareAtPrice: null
+    };
   }
 
   function startingPrice(product) {
@@ -271,6 +281,7 @@
       });
       if (lowest) return `<span class="product-card-price-current">From ${money(lowest.salePrice)}</span><del class="product-card-price-was">${money(lowest.compareAtPrice)}</del>`;
     }
+    if (isBundleSetProduct(product)) return `From ${money(product.price)} per bundle`;
     return escapeHtml(product.priceLabel || (product.price ? `From ${money(product.price)}` : 'Price on request'));
   }
 
@@ -313,7 +324,17 @@
   function readCart() {
     try {
       const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-      return Array.isArray(cart) ? cart : [];
+      if (!Array.isArray(cart)) return [];
+      // Keep saved bags in step with the current catalogue names and product links.
+      cart.forEach((line) => {
+        if (line.id === 'deep-wave-bundles') line.id = 'italian-curly-bundles';
+        const product = productById(line.id);
+        if (!product) return;
+        line.title = product.name;
+        line.image = getProductMainMedia(product);
+        line.signature = `${line.id}|${optionText(line.options || {})}`;
+      });
+      return cart;
     } catch (error) {
       return [];
     }
@@ -480,6 +501,10 @@
     const page = document.querySelector('[data-product-page]');
     if (!page) return;
     const params = new URLSearchParams(window.location.search);
+    if (params.get('id') === 'deep-wave-bundles') {
+      window.location.replace('product.html?id=italian-curly-bundles');
+      return;
+    }
     const product = productById(params.get('id'));
     if (!product) {
       document.title = 'Product unavailable | House of Hair';
