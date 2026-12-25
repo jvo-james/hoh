@@ -4,7 +4,7 @@ House of Hair is a static HTML/CSS/JavaScript storefront with Netlify Functions 
 
 ## What is included
 
-- **Firebase / Firestore:** the live product catalogue, customer records, order records, custom requests, social links, newsletter opt-ins and sequential number counters. The first public catalogue request seeds Firestore with the products already in the site.
+- **Firebase / Firestore:** the live product catalogue, customer records, order records, custom requests, social links and sequential number counters. The first public catalogue request seeds Firestore with the products already in the site.
 - **Admin dashboard:** sign-in with Firebase Authentication; sales and fulfilment overview; searchable orders with a full detail drawer; custom-order requests and uploaded reference photos; product create/edit/archive/delete tools; image galleries; customer lists and email campaigns; and editable footer social links.
 - **Stripe:** server-created hosted Checkout Sessions, price validation against Firestore, persistent order records, webhook signature verification, payment-state updates and sequential `HOH-00001` order numbers.
 - **Resend:** customer purchase confirmation, new-purchase admin alert, custom-request confirmation, new-custom-request admin alert, order-status updates, expired-checkout notice and admin-written customer campaigns. Campaigns are limited to customers who explicitly opt in, and every campaign email includes a signed unsubscribe link.
@@ -100,7 +100,6 @@ The **Products** tab supports editing names, IDs, categories, prices, price labe
 - `/api/invoice` — creates a PDF invoice for a paid Stripe session
 - `/api/unsubscribe` — verifies a signed unsubscribe link and updates the customer preference
 - `/api/custom-order` — saves a custom request and sends the two notification emails
-- `/api/newsletter-signup` — records an email address after the visitor explicitly opts in to newsletter updates
 - `/api/admin-auth`, `/api/admin-data`, `/api/admin-products`, `/api/admin-orders`, `/api/admin-email`, `/api/admin-settings` — protected admin endpoints
 - `/api/cloudinary-signature` — returns scoped upload signatures
 
@@ -115,4 +114,4 @@ The **Products** tab supports editing names, IDs, categories, prices, price labe
 
 ## Supplied media
 
-`images.js` and `media-manifest.json` refer to the original images and videos under `images/`. The supplied ZIP did not contain the `images/` directory itself. Copy the existing `images/` folder into the project without renaming its files so the homepage, product galleries and client gallery can load the original media. All image and video paths in the project have been kept intact. New admin product uploads are stored in Cloudinary.
+`images.js` and `MEDIA-MANIFEST.json` refer to the site's original images and videos under `images/`. The ZIP supplied for this update did not contain the `images/` directory itself. Copy the original media folder into the deployed site so existing catalogue and gallery media paths resolve; new admin product uploads are stored in Cloudinary.

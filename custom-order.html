@@ -1,121 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#261b1d">
-  <meta name="description" content="Tell House of Hair what you are looking for and request a custom hair order.">
-  <title>Custom Order | House of Hair</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="images.js" defer></script>
-  <script src="script.js" defer></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F7F3ED">
+  <meta name="description" content="Tell us what you need for a custom House of Hair order.">
+  <title>Custom Order Request | House of Hair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="styles.css">
+  <script src="images.js" defer></script><script src="script.js" defer></script>
   <link rel="icon" type="image/webp" href="images/logo.webp">
+  <link rel="shortcut icon" type="image/webp" href="images/logo.webp">
   <meta property="og:site_name" content="House of Hair">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Custom Order | House of Hair">
-  <meta property="og:description" content="Tell House of Hair what you are looking for and request a custom hair order.">
+  <meta property="og:title" content="Custom Order Request | House of Hair">
+  <meta property="og:description" content="Tell us what you need for a custom House of Hair order.">
   <meta property="og:image" content="images/logo.webp">
+  <meta property="og:image:alt" content="House of Hair logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Custom Order Request | House of Hair">
+  <meta name="twitter:description" content="Tell us what you need for a custom House of Hair order.">
+  <meta name="twitter:image" content="images/logo.webp">
 </head>
-<body id="top" class=""><header class="site-header">
-  <div class="header-inner">
+<body id="top">
+  <header class="site-header"><div class="header-inner">
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
-    <a class="wordmark" href="index.html" aria-label="House of Hair home"><span class="brand-mark"><img src="images/logo.webp" alt=""></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a class="" href="shop.html">Shop</a><a class="" href="shop.html?category=extensions">Bundles</a><a class="" href="shop.html?category=wigs">Wigs</a><a class="" href="shop.html?category=color">Colour</a><a class="" href="shop.html?category=braiding">Braiding hair</a><a class="" href="gallery.html">Gallery</a></nav>
-    <div class="header-actions"><a class="custom-link active" href="custom-order.html">Custom order</a><button class="icon-button cart-toggle" type="button" aria-label="Open shopping bag"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count">0</span></button></div>
-  </div>
-</header>
-<div class="mobile-nav-scrim" data-menu-scrim></div>
-<nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
-  <div class="mobile-nav-head"><a class="wordmark" href="index.html"><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a><button class="menu-close" type="button" data-close-menu aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="mobile-nav-links"><a href="shop.html">Shop</a><a href="shop.html?category=extensions">Bundles</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=color">Colour</a><a href="shop.html?category=braiding">Braiding hair</a><a href="gallery.html">Gallery</a><a href="custom-order.html">Custom order</a></div>
-  <div class="mobile-nav-bottom"><span>HOUSE OF HAIR</span><a href="gallery.html">View photos and videos</a></div>
-</nav>
-<main class="custom-page page-wrap">
-  <section class="custom-masthead">
-    <div class="custom-masthead-copy"><div class="breadcrumbs"><a href="index.html">Home</a><span>/</span><span>Custom order</span></div><span class="eyebrow">A REQUEST MADE FOR YOU</span><h1>Tell us what<br>you have in mind.</h1><p>Share the details you know. We can help with the rest.</p></div>
-    <div class="custom-masthead-image"><img data-image="products.blondeWig" alt="Hair colour and texture inspiration"></div>
-  </section>
-  <div class="custom-layout">
-    <form class="custom-form custom-wizard" data-custom-form novalidate>
-      <div class="custom-stepper" data-custom-stepper aria-label="Request progress"><span class="is-active" data-step-indicator="0">Your hair</span><span data-step-indicator="1">Your reference</span><span data-step-indicator="2">Your details</span></div>
-      <section class="form-section wizard-step" data-wizard-step="0">
-        <div class="form-section-title"><div><span class="eyebrow">YOUR HAIR</span><h2>What are you looking for?</h2><p>Choose the closest match. You can leave the details you are unsure about blank.</p></div></div>
-        <div class="form-grid">
-          <label class="field field-full"><span>Product type <b>*</b></span><select name="productType" required><option value="">Choose a product</option><option value="Wig">A wig</option><option value="Bundles / extensions">Bundles or extensions</option><option value="Braiding hair">Braiding hair</option><option value="Closure or frontal">A closure or frontal</option><option value="Custom colour">Custom colour</option><option value="Other / need advice">Something else or I need advice</option></select></label>
-          <label class="field"><span>Texture</span><select name="texture"><option value="">Choose a texture</option><option>Silky straight</option><option>Bone straight</option><option>Body wave</option><option>Loose wave</option><option>Pineapple wave</option><option>Boho wave</option><option>Italian curly</option><option>Kinky curly</option><option>Afro kinky</option><option>Not sure, please advise</option></select></label>
-          <label class="field"><span>Length</span><select name="length"><option value="">Choose a length</option><option>10 inch</option><option>12 inch</option><option>14 inch</option><option>16 inch</option><option>18 inch</option><option>20 inch</option><option>22 inch</option><option>24 inch</option><option>26 inch</option><option>28 inch</option><option>30 inch</option><option>32 inch</option><option>34 inch</option><option>36 inch</option><option>38 inch</option><option>40 inch</option><option>Not sure yet</option></select></label>
-          <label class="field"><span>Colour</span><input name="colour" type="text" placeholder="Natural black, brown, blonde"></label>
-          <label class="field"><span>Lace or closure size</span><select name="lace"><option value="">Not applicable or not sure</option><option>4×4</option><option>5×5</option><option>6×6</option><option>13×4</option><option>13×6</option><option>360 lace</option></select></label>
-          <label class="field"><span>Density</span><select name="density"><option value="">Not sure yet</option><option>180%</option><option>200%</option><option>250%</option><option>300%</option><option>350%</option></select></label>
-          <label class="field"><span>Hair type or grade</span><select name="hairType"><option value="">Help me choose</option><option>Cambodian raw hair</option><option>Cambodian virgin hair</option><option>100% human hair</option><option>Other or not sure</option></select></label>
-          <label class="field"><span>Quantity</span><input name="quantity" type="number" min="1" max="50" value="1"></label>
-          <label class="field"><span>Budget (optional)</span><input name="budget" type="text" placeholder="Your preferred range"></label>
-          <label class="field"><span>When do you need it?</span><input name="neededBy" type="text" placeholder="A date or no rush"></label>
-        </div>
-        <div class="wizard-actions"><span>Start with what you know.</span><button class="button button-dark" type="button" data-wizard-next>Continue</button></div>
-      </section>
-      <section class="form-section wizard-step" data-wizard-step="1" hidden>
-        <div class="form-section-title"><div><span class="eyebrow">YOUR REFERENCE</span><h2>Show us the look.</h2><p>A photo makes it easier to understand the finish you have in mind. You can upload up to eight images.</p></div></div>
-        <label class="reference-upload"><input type="file" name="referenceImages" accept="image/*" multiple><span class="reference-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span><span><strong>Add reference photos</strong><small>JPG, PNG, WEBP or HEIC · up to 10 MB each</small></span><span class="reference-upload-action">Choose photos</span></label>
-        <div class="upload-preview" data-upload-preview aria-live="polite"></div>
-        <label class="field field-full custom-details-field"><span>Anything else we should know?</span><textarea name="details" rows="5" placeholder="A style you have saved, how you plan to wear it or any other details."></textarea></label>
-        <div class="wizard-actions"><button class="button button-outline" type="button" data-wizard-back>Back</button><button class="button button-dark" type="button" data-wizard-next>Continue</button></div>
-      </section>
-      <section class="form-section wizard-step" data-wizard-step="2" hidden>
-        <div class="form-section-title"><div><span class="eyebrow">YOUR DETAILS</span><h2>Where can we reach you?</h2><p>We will review your request and get in touch to confirm what is possible.</p></div></div>
-        <div class="form-grid">
-          <label class="field"><span>Your name <b>*</b></span><input name="name" type="text" autocomplete="name" required placeholder="Full name"></label>
-          <label class="field"><span>Email address <b>*</b></span><input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-          <label class="field"><span>Phone or WhatsApp <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="Include your country code"></label>
-          <label class="field"><span>Preferred contact</span><select name="contact"><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></label>
-        </div>
-        <label class="custom-marketing-consent"><input type="checkbox" name="marketingConsent" value="yes"><span>I would also like occasional updates about new arrivals and offers.</span></label>
-        <div class="form-submit-row"><p>Sending a request does not commit you to a purchase. We will confirm the price with you first.</p><div class="wizard-submit-actions"><button class="button button-outline" type="button" data-wizard-back>Back</button><button class="button button-dark" type="submit">Send request</button></div></div>
-      </section>
-    </form>
-    <aside class="custom-aside">
-      <div class="custom-aside-image"><img data-image="products.deepCurlyWig" alt="Deep curly hair inspiration"></div>
-      <div class="custom-aside-copy"><span class="eyebrow">NEED A HAND?</span><h3>Not sure what to choose?</h3><p>Send the details you have and a reference photo if you can. We will help you work through the options.</p><a href="shop.html" class="under-link">Browse available hair</a></div>
-      <div class="request-summary" data-order-summary hidden><span class="eyebrow">YOUR BAG</span><div data-order-summary-items></div></div>
-    </aside>
-  </div>
-  <section class="request-success" data-request-success hidden><div class="success-mark"><i class="fa-solid fa-check"></i></div><span class="eyebrow">REQUEST RECEIVED</span><h2>Thank you.</h2><p>We have emailed a confirmation. Someone from House of Hair will review your request and get in touch.</p><textarea readonly data-request-output rows="4" aria-label="Custom request reference"></textarea><button class="button button-dark" type="button" data-copy-request>Copy request reference</button><a class="text-link" href="shop.html">Return to the shop</a></section>
-</main>
-<footer class="site-footer">
-  <div class="footer-newsletter page-wrap">
-    <div class="footer-newsletter-copy"><span class="footer-kicker">HOUSE OF HAIR NOTES</span><h2>News from the House.</h2><p>New arrivals, restocks and occasional offers, sent by email.</p></div>
-    <form class="newsletter-form" data-newsletter-form>
-      <label class="sr-only" for="footer-newsletter-email">Email address</label>
-      <div class="newsletter-input-row"><input id="footer-newsletter-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required><button type="submit">Sign up</button></div>
-      <label class="newsletter-consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to receive occasional emails from House of Hair. I can unsubscribe at any time.</span></label>
-      <input class="newsletter-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="newsletter-message" data-newsletter-message role="status" aria-live="polite"></p>
-    </form>
-  </div>
-  <div class="footer-main page-wrap">
-    <div class="footer-brand"><a class="wordmark footer-wordmark" href="index.html"><span class="brand-mark"><img src="images/logo.webp" alt=""></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a>
-      <div class="footer-social" data-footer-social aria-label="Follow House of Hair">
-        <a href="#" data-social="instagram" aria-label="Instagram" hidden><i class="fa-brands fa-instagram"></i></a>
-        <a href="#" data-social="snapchat" aria-label="Snapchat" hidden><i class="fa-brands fa-snapchat"></i></a>
-        <a href="#" data-social="tiktok" aria-label="TikTok" hidden><i class="fa-brands fa-tiktok"></i></a>
-        <a href="#" data-social="whatsapp" aria-label="WhatsApp" hidden><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="wordmark" href="index.html"><span class="brand-mark"><img src="images/logo.webp" alt="House of Hair logo"></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="shop.html">Shop all</a><a href="shop.html?category=extensions">Bundles</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=color">Colour</a><a href="shop.html?category=braiding">Braiding hair</a><a href="gallery.html">Gallery</a></nav>
+    <div class="header-actions"><a class="custom-link active" href="custom-order.html">Custom order</a><button class="icon-button cart-toggle" aria-label="Open shopping bag"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count">0</span></button></div>
+  </div></header>
+  <div class="mobile-nav-scrim" data-menu-scrim></div>
+    <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+      <div class="mobile-nav-head">
+        <span class="mobile-nav-kicker">TAKE A LOOK AROUND</span>
+        <button class="menu-close" type="button" data-close-menu aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
       </div>
+      <div class="mobile-nav-links">
+        <a href="shop.html"><span>Shop all hair</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="shop.html?category=extensions"><span>Bundles & extensions</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="shop.html?category=wigs"><span>Wigs</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="shop.html?category=color"><span>Colour</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="shop.html?category=braiding"><span>Braiding hair</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="gallery.html"><span>All photos & videos</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="mobile-nav-bottom">
+        <p>Browse wigs, bundles, colour and braiding hair.</p>
+        <a class="button button-dark button-full" href="custom-order.html">Request a custom order <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </nav>
+  <main class="custom-page page-wrap">
+    <div class="custom-intro"><span class="eyebrow">MADE A LITTLE MORE PERSONAL</span><h1>Let’s find<br><em>your hair.</em></h1><p>Looking for a particular texture, length, colour or finish? Tell us what you have in mind. You can leave anything you’re unsure about blank and we’ll help you figure it out.</p></div>
+    <div class="custom-layout">
+      <form class="custom-form" data-custom-form>
+        <div class="form-section">
+          <div class="form-section-title"><div><h2>The look you have in mind</h2><p>Start with the details you know. Nothing here needs to be perfect.</p></div></div>
+          <div class="form-grid">
+            <label class="field"><span>What are you looking for? <b>*</b></span><select name="productType" required><option value="">Choose the closest match</option><option value="Wig">A wig</option><option value="Bundles / extensions">Bundles or extensions</option><option value="Braiding hair">Hair for braids</option><option value="Closure or frontal">A closure or frontal</option><option value="Custom colour">A custom colour</option><option value="Other / need advice">Something else / I need advice</option></select></label>
+            <label class="field"><span>Texture</span><select name="texture"><option value="">Choose a texture</option><option>Silky straight</option><option>Bone straight</option><option>Body wave</option><option>Loose wave</option><option>Pineapple wave</option><option>Boho wave</option><option>Italian curly</option><option>Kinky curly</option><option>Afro kinky</option><option>Not sure, please advise</option></select></label>
+            <label class="field"><span>Length</span><select name="length"><option value="">Choose a length</option><option>10 inch</option><option>12 inch</option><option>14 inch</option><option>16 inch</option><option>18 inch</option><option>20 inch</option><option>22 inch</option><option>24 inch</option><option>26 inch</option><option>28 inch</option><option>30 inch</option><option>32 inch</option><option>34 inch</option><option>36 inch</option><option>38 inch</option><option>40 inch</option><option>Not sure yet</option></select></label>
+            <label class="field"><span>Colour</span><input name="colour" type="text" placeholder="Natural black, chocolate brown, honey blonde…"></label>
+            <label class="field"><span>Lace or closure size</span><select name="lace"><option value="">Not applicable / not sure</option><option>4×4</option><option>5×5</option><option>6×6</option><option>13×4</option><option>13×6</option><option>360 lace</option></select></label>
+            <label class="field"><span>Density</span><select name="density"><option value="">Not sure yet</option><option>200%</option><option>250%</option></select></label>
+            <label class="field"><span>Hair type or grade</span><select name="hairType"><option value="">Help me choose</option><option>Cambodian raw hair</option><option>Cambodian virgin hair</option><option>100% human hair</option><option>Other / not sure</option></select></label>
+            <label class="field"><span>How many would you like?</span><input name="quantity" type="number" min="1" max="50" value="1"></label>
+            <label class="field"><span>Budget (optional)</span><input name="budget" type="text" placeholder="A range you’d like us to work within"></label>
+            <label class="field"><span>When do you need it?</span><input name="neededBy" type="text" placeholder="A date or just ‘no rush’"></label>
+          </div>
+          <label class="field field-full"><span>Anything else about the look?</span><textarea name="details" rows="5" placeholder="A style you’ve been saving, how you plan to wear it, the bundle count you have in mind, or anything you want us to know…"></textarea></label>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title"><div><h2>Show us what you mean</h2><p>Reference photos make it easier for us to understand the finish you’re after. Upload up to eight images.</p></div></div>
+          <label class="reference-upload"><input type="file" name="referenceImages" accept="image/*" multiple><span class="reference-upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span><span><strong>Add reference photos</strong><small>JPG, PNG, WEBP or HEIC · up to 10 MB each</small></span><span class="reference-upload-action">Choose photos</span></label>
+          <div class="upload-preview" data-upload-preview aria-live="polite"></div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title"><div><h2>Where can we reach you?</h2><p>We’ll use these details to follow up about your request.</p></div></div>
+          <div class="form-grid">
+            <label class="field"><span>Your name <b>*</b></span><input name="name" type="text" autocomplete="name" required placeholder="Full name"></label>
+            <label class="field"><span>Email address <b>*</b></span><input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label class="field"><span>Phone or WhatsApp number <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="Include your country code"></label>
+            <label class="field"><span>How should we contact you?</span><select name="contact"><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></label>
+          </div>
+          <label class="custom-marketing-consent"><input type="checkbox" name="marketingConsent" value="yes"><span>I’d like to hear about new arrivals and occasional offers too. I can unsubscribe whenever I like.</span></label>
+        </div>
+        <div class="form-submit-row"><p>Sending this form doesn’t commit you to a purchase. We’ll check what’s possible and confirm the price with you first.</p><button class="button button-dark" type="submit">Send my request <i class="fa-solid fa-arrow-right"></i></button></div>
+      </form>
+      <aside class="custom-aside"><div class="custom-aside-image"><img data-image="products.blondeWig" alt="Blonde ombre hair inspiration"></div><div class="custom-aside-copy"><span class="eyebrow">A LITTLE HELP IS ALWAYS HERE</span><h3>Not sure about the details?</h3><p>That’s completely fine. Send the parts you know and a photo of what you like. We’ll help with the rest.</p><a href="shop.html" class="under-link">Browse the collection <i class="fa-solid fa-arrow-right"></i></a></div><div class="request-summary" data-order-summary hidden><span class="eyebrow">YOUR BAG</span><div data-order-summary-items></div></div></aside>
     </div>
-    <div class="footer-col"><span class="footer-heading">SHOP</span><a href="shop.html">All hair</a><a href="shop.html?category=extensions">Bundles</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=color">Colour</a><a href="shop.html?category=braiding">Braiding hair</a></div>
-    <div class="footer-col"><span class="footer-heading">HELP</span><a href="custom-order.html">Custom order</a><a href="gallery.html">Photos and videos</a><a href="checkout.html">Shopping bag</a></div>
-    <div class="footer-col"><span class="footer-heading">HOUSE OF HAIR</span><a href="index.html">Home</a><a href="shop.html">Shop the collection</a><a href="gallery.html">Client photos</a></div>
+    <section class="request-success" data-request-success hidden><div class="success-mark"><i class="fa-solid fa-check"></i></div><span class="eyebrow">REQUEST SENT</span><h2>We’ve got it.<br><em>Thank you.</em></h2><p>We’ve emailed you a confirmation. Someone from House of Hair will review your request and get in touch.</p><textarea readonly data-request-output rows="4" aria-label="Custom request reference"></textarea><button class="button button-dark" type="button" data-copy-request>Copy request reference <i class="fa-regular fa-copy"></i></button><a class="text-link" href="shop.html">Back to the collection</a></section>
+  </main>
+  <footer class="site-footer"><div class="footer-main page-wrap"><div class="footer-brand"><a class="wordmark footer-wordmark" href="index.html"><span class="brand-mark"><img src="images/logo.webp" alt="House of Hair logo"></span><span class="brand-name">HOUSE OF HAIR<small>PREMIUM HUMAN HAIR</small></span></a><p>Quality human hair for your next style.</p>
+          <div class="footer-social" data-footer-social aria-label="Follow House of Hair">
+            <a href="#" data-social="instagram" aria-label="Instagram" hidden><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" data-social="snapchat" aria-label="Snapchat" hidden><i class="fa-brands fa-snapchat"></i></a>
+            <a href="#" data-social="tiktok" aria-label="TikTok" hidden><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" data-social="whatsapp" aria-label="WhatsApp" hidden><i class="fa-brands fa-whatsapp"></i></a>
+          </div></div><div class="footer-col"><span class="footer-heading">SHOP</span><a href="shop.html">All hair</a><a href="shop.html?category=extensions">Bundles & extensions</a><a href="shop.html?category=wigs">Wigs</a><a href="shop.html?category=color">Colour</a><a href="shop.html?category=braiding">Braiding hair</a></div><div class="footer-col"><span class="footer-heading">HELP & INFORMATION</span><a href="custom-order.html">Custom order</a><a href="index.html#client-looks">Client looks</a><a href="gallery.html">Full photo & video gallery</a><a href="custom-order.html">Contact the House</a></div><div class="footer-note"><span class="eyebrow">PLEASE NOTE</span><p>We supply the hair; your stylist takes care of the styling.</p></div></div><div class="footer-bottom page-wrap">
+      <span>© <span data-year></span> House of Hair</span>
+      <button class="credit-trigger" type="button" data-open-credit>Website by <strong>JVO_WEB</strong></button>
+      <a class="back-to-top" href="#top">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+    </div></footer>
+  <div class="credit-modal" data-credit-modal aria-hidden="true">
+    <button class="credit-modal-backdrop" type="button" data-close-credit aria-label="Close contact window"></button>
+    <section class="credit-dialog" role="dialog" aria-modal="true" aria-labelledby="credit-title">
+      <div class="credit-dialog-top"><span class="eyebrow">LET'S BUILD SOMETHING</span><button class="credit-close" type="button" data-close-credit aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <h2 id="credit-title">Website by<br><em>JVO_WEB.</em></h2>
+      <p>Need a website or have a project in mind? Get in touch through either channel.</p>
+      <a class="credit-contact-link" href="https://wa.me/233594121246" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span><strong>WhatsApp</strong><small>059 412 1246</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <a class="credit-contact-link" href="https://www.snapchat.com/add/jvo_james" target="_blank" rel="noopener"><i class="fa-brands fa-snapchat"></i><span><strong>Snapchat</strong><small>@jvo_james</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </section>
   </div>
-  <div class="footer-bottom page-wrap"><span>© <span data-year></span> House of Hair</span><span>Accra, Ghana</span><a class="back-to-top" href="#top">Back to top</a></div>
-</footer>
-<div class="drawer-scrim" data-drawer-scrim></div>
-<aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true" data-cart-drawer>
-  <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>Your bag <span class="cart-count">0</span></h2></div><button class="icon-button drawer-close" type="button" aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button></div>
-  <div class="cart-items" data-cart-items></div>
-  <div class="drawer-bottom"><div class="cart-total"><span>Subtotal</span><strong data-cart-total>$0</strong></div><p>Delivery and the final amount are confirmed at checkout.</p><a class="button button-dark button-full" href="checkout.html">Continue to checkout</a></div>
-</aside>
-<div class="toast" role="status" aria-live="polite" data-toast></div>
+  <div class="drawer-scrim" data-drawer-scrim></div><aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true" data-cart-drawer><div class="drawer-head"><div><span class="eyebrow">YOUR PICKS</span><h2>Your bag <span class="cart-count">0</span></h2></div><button class="icon-button drawer-close" aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button></div><div class="cart-items" data-cart-items></div><div class="drawer-bottom"><div class="cart-total"><span>Subtotal</span><strong data-cart-total>$0</strong></div><p>Delivery and the final amount will be confirmed before payment.</p><a class="button button-dark button-full" href="checkout.html">Continue to order <i class="fa-solid fa-arrow-right"></i></a></div></aside><div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>
 </html>
