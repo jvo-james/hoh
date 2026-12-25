@@ -441,7 +441,6 @@
       <a class="product-card-media" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
         ${mediaPreviewMarkup(mainMedia, product.name)}
       </a>
-      <button class="product-quick-add" type="button" data-product-options="${escapeHtml(product.id)}">Choose options <i class="fa-solid fa-arrow-right"></i></button>
       <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${productPriceMarkup(product)}</span></div>
     </article>`;
   }
@@ -785,6 +784,24 @@
   }
 
   function setupGlobalInteractions() {
+    document.querySelectorAll('[data-newsletter-form]').forEach((form) => form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = form.querySelector('input[name="email"]');
+      const feedback = form.querySelector('[data-newsletter-feedback]');
+      const button = form.querySelector('button[type="submit"]');
+      if (!input || !input.value.trim()) return;
+      if (button) button.disabled = true;
+      if (feedback) feedback.textContent = 'Adding you…';
+      try {
+        const result = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: input.value.trim(), company: form.querySelector('[name="company"]')?.value || '' }) });
+        const data = await result.json();
+        if (!result.ok || !data.ok) throw new Error(data.error || 'Please try again.');
+        if (feedback) feedback.textContent = data.message || 'Thank you for subscribing.';
+        form.reset();
+      } catch (error) {
+        if (feedback) feedback.textContent = error.message || 'Please try again.';
+      } finally { if (button) button.disabled = false; }
+    }));
     document.querySelectorAll('.cart-toggle').forEach((button) => button.addEventListener('click', openCart));
     document.querySelectorAll('.drawer-close').forEach((button) => button.addEventListener('click', closeCart));
     document.querySelector('[data-drawer-scrim]')?.addEventListener('click', closeCart);
