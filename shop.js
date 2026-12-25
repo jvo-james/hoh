@@ -105,9 +105,7 @@
     dealsOnly = params.get('deals') === '1';
     if (category && requestedCategory) {
       const normalized = requestedCategory.toLowerCase();
-      const aliases = { color: 'colour', extensions: 'extensions', braiding: 'braiding hair' };
-      const target = aliases[normalized] || normalized;
-      const matched = categories.find(name => name.toLowerCase() === target || name.toLowerCase() === normalized || (normalized === 'wholesale' && name.toLowerCase().startsWith('wholesale')));
+      const matched = categories.find(name => name.toLowerCase() === normalized || (normalized === 'wholesale' && name.toLowerCase().startsWith('wholesale')));
       if (matched && (isWholesale() || !matched.toLowerCase().startsWith('wholesale'))) category.value = matched;
     }
     if (availability && params.get('availability')) availability.value = params.get('availability');
