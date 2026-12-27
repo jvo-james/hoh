@@ -1,0 +1,43 @@
+HOUSE OF HAIR STOREFRONT REFRESH
+================================
+
+Apply this patch to the existing project root, preserving the folder paths.
+The ZIP contains only changed and newly added files.
+
+WHAT IS INCLUDED
+----------------
+- Full-height responsive homepage hero and refreshed homepage sections.
+- A calmer shop grid with responsive spacing and no quick-add buttons.
+- Reworked product detail and custom order page styling.
+- A client-look carousel update with three existing client video clips.
+- The brown ombre unit's existing video remains in its product gallery.
+- A new Hair Textures page using the supplied texture reference image.
+- Product naming and category corrections in the fallback and seed catalogues.
+
+CATALOGUE CHANGES
+-----------------
+- Italian Curly Bundles is now Burmese Curly Crochet Bundles.
+- Burmese Curly Crochet Bundles, Bodywave Bundles and Boho Bundles are
+  assigned to Braiding Hair.
+- Pineapple Wave Wig is renamed Loose Deep Wave Wig to match the texture
+  reference and the existing product media.
+
+IMPORTANT MEDIA NOTE
+--------------------
+The three Burmese Curly Crochet client carousel clips are mapped to the
+existing g4.mp4, g5.mp4 and g7.mp4 files already present in the uploaded
+repository. No new video files were included in the upload. Please confirm
+these are the intended Burmese Curly Crochet client videos before launch:
+the visible footage looks like a long, loose-wave client style rather than
+an unmistakable tight Burmese curly crochet texture.
+
+INSTALLATION
+------------
+1. Back up the current project.
+2. Extract this ZIP into the project root and overwrite matching files.
+3. Deploy the site.
+4. Test shop category filters, product options, add-to-bag, checkout and
+   custom-order submission in the deployed environment.
+5. If the live catalogue is stored in Firestore, update those three bundle
+   products there as well. The storefront normalizes the requested names and
+   categories for display, while the fallback and seed records are also fixed.

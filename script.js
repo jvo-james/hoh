@@ -164,7 +164,8 @@
     { title: 'Long Body Wave Frontal Unit', label: '30 inch · 300 density · 13×6', gallery: 'looks.bodywaveGallery', product: 'bodywave-frontal-unit' },
     { title: 'Straight Hair Sew-In', label: 'Three bundles · 26 inch', gallery: 'looks.straightGallery', product: 'straight-sew-in-look' },
     { title: 'Blonde Ombre Wig', label: '26 inch · 13×6 · 300 density', gallery: 'looks.blondeGallery', product: 'blonde-ombre-wig' },
-    { title: 'Body Wave Frontal Unit', label: 'Soft body waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' }
+    { title: 'Body Wave Frontal Unit', label: 'Soft body waves · client look', gallery: 'looks.looseWaveGallery', product: 'loose-wave-frontal-unit' },
+    { title: 'Burmese Curly Crochet Bundles', label: 'Three packs · 18 inch · crochet', gallery: 'looks.burmeseCrochetGallery', product: 'italian-curly-bundles' }
   ];
 
   function getImage(path) {
@@ -441,7 +442,6 @@
       <a class="product-card-media" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
         ${mediaPreviewMarkup(mainMedia, product.name)}
       </a>
-      <button class="product-quick-add" type="button" data-product-options="${escapeHtml(product.id)}">Choose options <i class="fa-solid fa-arrow-right"></i></button>
       <div class="product-card-info"><div class="product-card-text"><span class="product-card-category">${escapeHtml(product.category)}</span><a class="product-card-title" href="product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a><p class="product-card-meta">${escapeHtml(product.meta)}</p></div><span class="product-card-price">${productPriceMarkup(product)}</span></div>
     </article>`;
   }
@@ -963,6 +963,25 @@
 
   async function init() {
     await loadStorefrontData();
+    products = products.map((product) => {
+      if (!product) return product;
+      const next = { ...product };
+      if (next.id === 'loose-deep-wave-wig') next.name = 'Loose Deep Wave Wig';
+      if (next.id === 'italian-curly-bundles') {
+        next.name = 'Burmese Curly Crochet Bundles';
+        next.category = 'Braiding Hair';
+        next.categories = ['braiding'];
+        next.badge = 'Crochet bundles';
+        next.meta = '18 inch · 3 packs';
+        next.subtitle = 'Full Burmese curly crochet bundles with a soft, defined curl pattern.';
+        next.description = 'Burmese curly crochet bundles for a full, textured finish. Choose the length and quantity available for your style.';
+      }
+      if (['bodywave-bundles', 'loose-deep-wave-bundles'].includes(next.id)) {
+        next.category = 'Braiding Hair';
+        next.categories = ['braiding'];
+      }
+      return next;
+    });
     fillImages();
     document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = new Date().getFullYear(); });
     setupGlobalInteractions();

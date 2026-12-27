@@ -13,7 +13,7 @@ window.HOH_IMAGES = {
     "straightLook": "images/b1.jpg",
     "deepCurlyWig": "images/d1.jpg",
     "blondeWig": "images/f1.jpg",
-    "italianCurly": "images/h1.jpg",
+    "burmeseCurlyCrochet": "images/h1.jpg",
     "bodywaveBundles": "images/i1.jpg",
     "kinkyCurly": "images/m1.jpg",
     "auburnBodywaveWig": "images/n1.jpg",
@@ -93,7 +93,9 @@ window.HOH_IMAGES = {
       "main": "images/h1.jpg",
       "thumbnails": [
         "images/h2.jpg",
-        "images/q.mp4"
+        "images/g4.mp4",
+        "images/g5.mp4",
+        "images/g7.mp4"
       ]
     },
     "bodywave-bundles": {
@@ -174,8 +176,10 @@ window.HOH_IMAGES = {
       "images/g5.mp4",
       "images/g6.mp4"
     ],
-    "italianCurlyBundles": [
-      "images/q.mp4"
+    "burmeseCurlyCrochetBundles": [
+      "images/g4.mp4",
+      "images/g5.mp4",
+      "images/g7.mp4"
     ]
   },
   "looks": {
@@ -213,6 +217,11 @@ window.HOH_IMAGES = {
       "images/g4.mp4",
       "images/g5.mp4",
       "images/g6.mp4"
+    ],
+    "burmeseCrochetGallery": [
+      "images/g4.mp4",
+      "images/g5.mp4",
+      "images/g7.mp4"
     ]
   },
   "gallery": {

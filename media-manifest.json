@@ -108,40 +108,40 @@
       "source": "e1.jpg",
       "file": "images/e1.jpg",
       "category": "texture",
-      "title": "Pineapple Wave Wig",
-      "alt": "Pineapple Wave Wig product photo.",
+      "title": "Loose Deep Wave Wig",
+      "alt": "Loose Deep Wave Wig product media.",
       "productId": "loose-deep-wave-wig"
     },
     {
       "source": "e2.jpg",
       "file": "images/e2.jpg",
       "category": "texture",
-      "title": "Pineapple Wave Wig",
-      "alt": "Pineapple Wave Wig product photo.",
+      "title": "Loose Deep Wave Wig",
+      "alt": "Loose Deep Wave Wig product media.",
       "productId": "loose-deep-wave-wig"
     },
     {
       "source": "e3.jpg",
       "file": "images/e3.jpg",
       "category": "texture",
-      "title": "Pineapple Wave Wig",
-      "alt": "Pineapple Wave Wig product photo.",
+      "title": "Loose Deep Wave Wig",
+      "alt": "Loose Deep Wave Wig product media.",
       "productId": "loose-deep-wave-wig"
     },
     {
       "source": "e4.jpg",
       "file": "images/e4.jpg",
       "category": "texture",
-      "title": "Pineapple Wave Wig",
-      "alt": "Pineapple Wave Wig product photo.",
+      "title": "Loose Deep Wave Wig",
+      "alt": "Loose Deep Wave Wig product media.",
       "productId": "loose-deep-wave-wig"
     },
     {
       "source": "e5.jpg",
       "file": "images/e5.jpg",
       "category": "texture",
-      "title": "Pineapple Wave Wig",
-      "alt": "Pineapple Wave Wig product photo.",
+      "title": "Loose Deep Wave Wig",
+      "alt": "Loose Deep Wave Wig product media.",
       "productId": "loose-deep-wave-wig"
     },
     {
@@ -212,16 +212,16 @@
       "source": "h1.jpg",
       "file": "images/h1.jpg",
       "category": "bundles",
-      "title": "Italian Curly Bundles",
-      "alt": "Italian Curly Bundles product photo.",
+      "title": "Burmese Curly Crochet Bundles",
+      "alt": "Burmese Curly Crochet Bundles product photo.",
       "productId": "italian-curly-bundles"
     },
     {
       "source": "h2.jpg",
       "file": "images/h2.jpg",
       "category": "bundles",
-      "title": "Italian Curly Bundles",
-      "alt": "Italian Curly Bundles product photo.",
+      "title": "Burmese Curly Crochet Bundles",
+      "alt": "Burmese Curly Crochet Bundles product photo.",
       "productId": "italian-curly-bundles"
     },
     {
@@ -347,8 +347,8 @@
       "source": "e6.MP4",
       "file": "images/e6.mp4",
       "category": "texture-video",
-      "title": "Pineapple Wave Wig",
-      "alt": "Pineapple Wave Wig shown in a short video.",
+      "title": "Loose Deep Wave Wig",
+      "alt": "Loose Deep Wave Wig product media.",
       "duration_seconds": 11.3,
       "productId": "loose-deep-wave-wig"
     },
@@ -356,8 +356,8 @@
       "source": "e7.MP4",
       "file": "images/e7.mp4",
       "category": "texture-video",
-      "title": "Pineapple Wave Wig",
-      "alt": "Pineapple Wave Wig shown in a short video.",
+      "title": "Loose Deep Wave Wig",
+      "alt": "Loose Deep Wave Wig product media.",
       "duration_seconds": 9,
       "productId": "loose-deep-wave-wig"
     },
@@ -446,9 +446,18 @@
       "source": "q.MP4",
       "file": "images/q.mp4",
       "category": "bundle-video",
-      "title": "Italian Curly Bundles",
-      "alt": "Italian Curly Bundles shown in a short video.",
+      "title": "Burmese Curly Crochet Bundles",
+      "alt": "Burmese curly crochet bundle texture shown in a video.",
       "duration_seconds": 10,
+      "productId": "italian-curly-bundles"
+    },
+    {
+      "source": "g7.MOV",
+      "file": "images/g7.mp4",
+      "category": "client-video",
+      "title": "Burmese Curly Crochet Bundles · client look",
+      "alt": "Client wearing a crochet bundle hairstyle.",
+      "duration_seconds": 7.0,
       "productId": "italian-curly-bundles"
     }
   ]

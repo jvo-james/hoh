@@ -320,7 +320,7 @@
   },
   {
     "id": "loose-deep-wave-wig",
-    "name": "Pineapple Wave Wig",
+    "name": "Loose Deep Wave Wig",
     "category": "Wigs",
     "categories": [
       "wigs"
@@ -329,8 +329,8 @@
     "priceLabel": "Units from $150",
     "badge": "Defined waves",
     "meta": "Pineapple wave texture · choose length & density",
-    "subtitle": "Full, springy waves with plenty of movement.",
-    "description": "A full pineapple wave unit with a lively, defined pattern. Choose your lace size, length and density before adding it to your bag.",
+    "subtitle": "Loose, defined waves with a soft and full finish.",
+    "description": "A loose deep wave unit with an open, flowing curl pattern. Choose the length, lace and density that work for your style.",
     "options": [
       {
         "label": "Lace size",
@@ -579,17 +579,17 @@
   },
   {
     "id": "italian-curly-bundles",
-    "name": "Italian Curly Bundles",
-    "category": "Extensions",
+    "name": "Burmese Curly Crochet Bundles",
+    "category": "Braiding Hair",
     "categories": [
-      "extensions"
+      "braiding"
     ],
     "price": 85,
     "priceLabel": "Bundles from $85",
-    "badge": "Defined curls",
-    "meta": "Curly texture · choose length & bundle count",
-    "subtitle": "A defined curl pattern with natural volume.",
-    "description": "Curly bundles with a full, textured finish. Choose the length and number of bundles you need for your style.",
+    "badge": "Crochet bundles",
+    "meta": "18 inch · 3 packs",
+    "subtitle": "Full Burmese curly crochet bundles with a soft, defined curl pattern.",
+    "description": "Burmese curly crochet bundles for a full, textured finish. Choose the length and quantity available for your style.",
     "options": [
       {
         "label": "Length",
@@ -641,9 +641,9 @@
   {
     "id": "bodywave-bundles",
     "name": "Bodywave Bundles",
-    "category": "Extensions",
+    "category": "Braiding Hair",
     "categories": [
-      "extensions"
+      "braiding"
     ],
     "price": 85,
     "priceLabel": "Bundles from $85",
@@ -706,9 +706,9 @@
   {
     "id": "loose-deep-wave-bundles",
     "name": "Boho Bundles",
-    "category": "Extensions",
+    "category": "Braiding Hair",
     "categories": [
-      "extensions"
+      "braiding"
     ],
     "price": 85,
     "priceLabel": "Bundles from $85",
